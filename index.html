@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<script>/* theme+lang before first paint */
+(function(){try{var q=new URLSearchParams(location.search),l=q.get('lang'),t=q.get('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(l==='ar'||l==='en'){document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');}}catch(e){}})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<!-- الوصف: اللي جوجل بيوريه تحت اسم الموقع في نتائج البحث -->
+<meta name="description" content="Eng Filopater Melad — networking, CCTV and IT solutions: installation, configuration and support.">
+<!-- عنوان الصفحة: بيظهر في تاب المتصفح وفي نتائج جوجل. غيّره من السطر اللي تحت ده -->
+<title>Eng Filopater Melad | Networks, CCTV &amp; IT</title>
+<!-- أيقونة تاب المتصفح -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237F4DF7'/%3E%3Ctext x='50' y='73' font-size='66' font-weight='800' font-family='Arial,sans-serif' text-anchor='middle' fill='%23ffffff'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="preview.jpg">
+<!-- معاينة اللينك لما تبعته على واتساب أو فيسبوك. حط صورة اسمها preview.jpg جنب index.html -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eng Filopater Melad | Networks, CCTV &amp; IT">
+<meta property="og:description" content="تركيب شبكات وكاميرات مراقبة وأنظمة IT — معاينة وسعر واضح قبل ما نبدأ.">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eng Filopater Melad | Networks, CCTV &amp; IT">
+<meta name="twitter:description" content="تركيب شبكات وكاميرات مراقبة وأنظمة IT — معاينة وسعر واضح قبل ما نبدأ.">
+<meta name="twitter:image" content="preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ Filo — التصميم (v4-1) ═══ */
+:root{
+  color-scheme:dark;
+  --bg:#090d16;--bg2:#0e1421;--panel:#111a2a;--panel2:#151f31;
+  --text:#f3f6fb;--muted:#9ba9bd;--line:rgba(255,255,255,.11);
+  --accent:#7F4DF7;--accent2:#6D7BFF;--accent-ink:#ffffff;--accent-text:#A78BFA;
+  --shadow:0 28px 80px rgba(0,0,0,.35);--header:rgba(9,13,22,.78);
+  --grid:rgba(255,255,255,.045);--chip:rgba(139,92,246,.12);--word:rgba(255,255,255,.10);--word-line:rgba(255,255,255,.18);--fade-dir:left;
+  --radius:24px;
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4f6f3;--bg2:#eaf0e9;--panel:#fff;--panel2:#f7faf6;
+  --text:#172219;--muted:#637267;--line:rgba(23,34,25,.12);
+  --accent:#E7B84E;--accent2:#C98A2E;--accent-ink:#231A05;--accent-text:#8A6414;
+  --shadow:0 24px 65px rgba(30,55,35,.11);--header:rgba(244,246,243,.82);
+  --grid:rgba(23,34,25,.055);--chip:rgba(231,184,78,.16);--word:rgba(23,34,25,.10);--word-line:rgba(23,34,25,.16);--fade-dir:right;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic","DM Sans",sans-serif;line-height:1.75;overflow-x:hidden;transition:background .35s,color .35s}
+body::before{content:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{display:block;max-width:100%}
+.container{width:min(1400px,calc(100% - 44px));margin:auto}
+.topbar{position:sticky;top:0;z-index:100;background:var(--header);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;color:var(--accent-ink);background:var(--accent);font-size:21px;box-shadow:0 8px 25px color-mix(in srgb,var(--accent) 25%,transparent)}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:14px}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--accent-text)}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.icon-btn,.menu-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:transform .2s,border-color .2s,background .2s}
+.icon-btn:hover,.menu-btn:hover{transform:translateY(-2px);border-color:var(--accent-text)}
+.menu-btn{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 21px;border:1px solid transparent;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s,border-color .22s;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.25),transparent 70%);transform:translateX(130%);transition:transform .55s}
+.btn:hover::after{transform:translateX(-130%)}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 20%,transparent)}
+.btn-primary:hover{box-shadow:0 15px 35px color-mix(in srgb,var(--accent) 32%,transparent)}
+.btn-secondary{background:var(--panel);border-color:var(--line);color:var(--text)}
+.btn-sm{padding:10px 15px;border-radius:11px;font-size:13px}
+.lang-btn{height:42px;padding:0 13px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);font-size:12px;font-weight:800;cursor:pointer}
+.hero{padding:100px 0 90px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:var(--accent);opacity:.09;filter:blur(110px);top:-170px;inset-inline-end:-130px;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center;position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--chip);border-radius:99px;color:var(--accent-text);font-size:12px;font-weight:700;margin-bottom:15px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 15%,transparent)}
+h1{font-size:clamp(42px,5.5vw,68px);line-height:1.18;letter-spacing:-1.8px;font-weight:800;max-width:700px}
+.gradient-text{color:var(--accent-text)}
+.hero-copy>p{color:var(--muted);font-size:17px;max-width:580px;margin-top:23px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:31px}
+.metrics{display:flex;gap:34px;flex-wrap:wrap;margin-top:48px;padding-top:25px;border-top:1px solid var(--line)}
+.metric strong{display:block;font-size:25px;line-height:1.2}
+.metric span{color:var(--muted);font-size:12px}
+.visual-wrap{position:relative;max-width:510px;margin-inline:auto;width:100%}
+.photo-frame{position:relative;aspect-ratio:4/4.35;border-radius:34px 34px 110px 34px;padding:12px;background:linear-gradient(145deg,var(--accent),transparent 48%,var(--accent2));box-shadow:var(--shadow);transform:rotate(-2deg);transition:transform .5s}
+.photo-frame:hover{transform:rotate(0) translateY(-5px)}
+.photo-inner{width:100%;height:100%;border-radius:26px 26px 100px 26px;overflow:hidden;background:var(--panel2);position:relative}
+.photo-inner img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:2}
+.photo-placeholder{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted);padding:25px;background:radial-gradient(circle at 50% 32%,var(--chip),transparent 58%),radial-gradient(circle at 80% 85%,color-mix(in srgb,var(--accent2) 12%,transparent),transparent 60%),var(--panel2)}
+.photo-placeholder .avatar{width:125px;height:125px;border-radius:38px 38px 38px 8px;border:1px dashed var(--accent);display:grid;place-items:center;font-size:54px;color:var(--accent-text);margin:0 auto 18px}
+.photo-placeholder strong{display:block;color:var(--text);font-size:16px}
+.photo-placeholder small{display:block;margin-top:6px;font-size:11.5px}
+.float-card{position:absolute;z-index:6;bottom:26px;inset-inline-start:-46px;background:var(--panel);border:1px solid var(--line);padding:15px 18px;border-radius:17px;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite}
+.float-card b{display:block;font-size:13px}.float-card span{font-size:11px;color:var(--muted)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.section{padding:92px 0}
+.section-head{max-width:680px;margin-bottom:42px}
+.eyebrow{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px;margin-bottom:12px;display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:18px;height:1px;background:color-mix(in srgb,var(--accent) 70%,transparent)}
+h2{font-size:clamp(30px,4vw,45px);line-height:1.25;font-weight:800;letter-spacing:-.8px}
+.section-head p{color:var(--muted);margin-top:14px;font-size:16px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.service-card{padding:25px 22px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(145deg,var(--panel),var(--panel2));transition:transform .28s,border-color .28s,box-shadow .28s;min-height:230px}
+.service-card:hover{transform:translateY(-8px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:var(--shadow)}
+.service-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:var(--chip);color:var(--accent-text);font-size:22px;margin-bottom:22px}
+.service-card h3{font-size:17px;margin-bottom:8px}
+.service-card p{font-size:13px;color:var(--muted)}
+
+/* ---------- products ---------- */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.product{padding:24px 22px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(145deg,var(--panel),var(--panel2));display:flex;flex-direction:column;gap:12px;transition:transform .28s,border-color .28s,box-shadow .28s}
+.product:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:var(--shadow)}
+.product-top{display:flex;align-items:center;gap:13px}
+.product-icon{width:46px;height:46px;flex:0 0 auto;display:grid;place-items:center;border-radius:14px;background:var(--chip);color:var(--accent-text);font-size:21px}
+.product h3{font-size:16px;line-height:1.4}
+.product p{font-size:13px;color:var(--muted);flex:1}
+.product .btn{align-self:flex-start}
+
+/* ---------- projects ---------- */
+.projects-section{background:var(--bg2);border-block:1px solid var(--line)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:250px;gap:15px}
+.project{position:relative;border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);isolation:isolate}
+.project:first-child{grid-row:span 1}
+.project img{width:100%;height:100%;object-fit:cover;transition:transform .65s;position:absolute;inset:0;z-index:1}
+.project:hover img{transform:scale(1.07)}
+.project-placeholder{height:100%;display:grid;place-items:center;color:var(--muted);background:linear-gradient(145deg,var(--panel),var(--panel2));font-size:14px}
+.project-placeholder span{font-size:38px;color:var(--accent-text);display:block;text-align:center}
+.project-label{position:absolute;inset:auto 0 0;padding:38px 18px 17px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:14px;font-weight:700;z-index:2}
+.project-label small{display:block;font-weight:400;opacity:.78;font-size:11px}
+
+/* ---------- packages ---------- */
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.package{padding:30px 26px;border:1px solid var(--line);border-radius:23px;background:linear-gradient(150deg,var(--panel),var(--panel2));display:flex;flex-direction:column;gap:16px;position:relative;transition:transform .28s,border-color .28s,box-shadow .28s}
+.package:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.package.featured{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:radial-gradient(circle at 100% 0%,var(--chip),transparent 45%),linear-gradient(150deg,var(--panel),var(--panel2))}
+.package-badge{position:absolute;top:-12px;inset-inline-start:26px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:800;padding:5px 12px;border-radius:99px}
+.package h3{font-size:20px}
+.package .price{font-size:14px;color:var(--muted)}
+.package ul{list-style:none;display:flex;flex-direction:column;gap:9px;flex:1;margin-top:2px}
+.package li{font-size:13.5px;color:var(--muted);display:flex;gap:9px;align-items:flex-start}
+.package li::before{content:"✓";color:var(--accent-text);font-weight:800;flex:0 0 auto}
+
+/* ---------- faq ---------- */
+.faq{display:flex;flex-direction:column;gap:11px;max-width:820px}
+.faq details{border:1px solid var(--line);border-radius:17px;background:var(--panel);overflow:hidden;transition:border-color .25s}
+.faq details[open]{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.faq summary{cursor:pointer;padding:18px 22px;font-size:15px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent-text);font-size:21px;font-weight:700;flex:0 0 auto;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 22px 19px;color:var(--muted);font-size:14px}
+
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:center}
+.about-photo{aspect-ratio:1/1.08;border-radius:120px 24px 24px 24px;overflow:hidden;border:1px solid var(--line);background:var(--panel2);box-shadow:var(--shadow);position:relative}
+.about-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:2}
+.about-photo .photo-placeholder{min-height:100%}
+.about-copy p{color:var(--muted);margin-top:17px}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.tag{padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--panel);font-size:12px;color:var(--muted)}
+.contact{padding:55px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:30px;background:radial-gradient(circle at 90% 0%,var(--chip),transparent 40%),var(--panel);display:flex;align-items:center;justify-content:space-between;gap:30px}
+.contact p{color:var(--muted);margin-top:10px}
+.ver{font-size:11px;opacity:.55;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* ---------- sticky whatsapp (mobile) ---------- */
+.wa-bar{display:none}
+@media(max-width:860px){
+  .wa-bar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:90;padding:11px 16px calc(11px + env(safe-area-inset-bottom));background:var(--header);backdrop-filter:blur(16px);border-top:1px solid var(--line);gap:10px;align-items:center;justify-content:center}
+  .wa-bar .btn{flex:1;max-width:420px}
+  body{padding-bottom:78px}
+}
+
+
+/* ---------- how it works ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:st}
+.step{padding:30px 26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,var(--panel),var(--panel2));position:relative;transition:transform .28s,border-color .28s,box-shadow .28s}
+.step:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow)}
+.step .num{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--chip);color:var(--accent-text);font-weight:800;font-size:17px;margin-bottom:18px}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{font-size:13.5px;color:var(--muted)}
+
+/* ---------- lightbox ---------- */
+.project img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.93);display:none;place-items:center;padding:24px}
+.lb.open{display:grid}
+.lb img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb-x{position:absolute;top:18px;inset-inline-end:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb-x:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- floating whatsapp on desktop ---------- */
+.wa-float{display:none}
+@media(min-width:1340px){
+  .wa-float{display:flex;align-items:center;gap:10px;position:fixed;z-index:95;bottom:26px;inset-inline-start:26px;
+    background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:14px;padding:14px 20px;border-radius:99px;
+    box-shadow:0 14px 38px color-mix(in srgb,var(--accent) 32%,transparent);transition:transform .2s,box-shadow .2s}
+  .wa-float:hover{transform:translateY(-3px);box-shadow:0 20px 46px color-mix(in srgb,var(--accent) 42%,transparent)}
+  .wa-float svg{width:20px;height:20px;fill:currentColor}
+}
+
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.mobile-panel{display:none}
+@media(max-width:950px){
+ .hero-grid{gap:38px}.services{grid-template-columns:repeat(2,1fr)}
+ .products{grid-template-columns:repeat(2,1fr)}
+ .packages{grid-template-columns:1fr}
+ .nav-links{gap:15px}.projects{grid-template-columns:1fr 1fr}
+ .project:first-child{grid-row:span 1}
+}
+@media(max-width:700px){
+ .container{width:min(100% - 32px,560px)}
+ .nav{height:68px}.nav-links{display:none}.menu-btn{display:grid}
+ .hero{padding:65px 0 55px}.hero-grid{grid-template-columns:1fr;gap:55px}
+ .hero-copy{text-align:center}.hero-copy>p{margin-inline:auto}
+ .hero-buttons,.metrics{justify-content:center}
+ .visual-wrap{max-width:390px}
+ .float-card{inset-inline-start:-5px;bottom:20px}
+ .section{padding:65px 0}
+ .services{grid-template-columns:1fr 1fr;gap:10px}
+ .service-card{padding:20px 16px;min-height:220px}
+ .products{grid-template-columns:1fr;gap:10px}
+ .projects{grid-template-columns:1fr 1fr;grid-auto-rows:180px;gap:10px}
+ .about-grid{grid-template-columns:1fr;gap:35px}
+ .about-photo{max-width:350px;width:100%;margin:auto}
+ .contact{padding:30px 23px;flex-direction:column;align-items:flex-start}
+ .mobile-panel{position:absolute;top:68px;inset-inline:0;padding:12px 20px 20px;background:var(--panel);border-bottom:1px solid var(--line);display:none;flex-direction:column;gap:5px}
+ .mobile-panel.open{display:flex}
+ .mobile-panel a{padding:10px;border-radius:10px;color:var(--muted)}
+ .mobile-panel a:hover{background:var(--chip);color:var(--accent-text)}
+}
+@media(max-width:420px){
+ h1{font-size:40px}.services{grid-template-columns:1fr}
+ .service-card{min-height:auto}
+ .projects{grid-template-columns:1fr;grid-auto-rows:210px}
+ .metrics{gap:20px}
+ .metric strong{font-size:22px}
+ .brand small{font-size:10px}
+ .lang-btn{padding:0 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+
+/* ===== v3: جدول مقارنة الباقات ===== */
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,var(--panel),var(--panel2))}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;min-width:720px;font-size:14px}
+.cmp th,.cmp td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp thead th{font-size:15px;font-weight:700;color:var(--text);padding-top:22px;padding-bottom:20px}
+.cmp thead th i{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:var(--accent-text);margin-top:6px;letter-spacing:.02em}
+.cmp .cmp-row-h{text-align:start;color:var(--muted);font-weight:600;font-size:13px;width:26%}
+.cmp tbody tr:last-child td{border-bottom:1px solid var(--line)}
+.cmp tfoot td{border-bottom:0;padding-top:18px;padding-bottom:22px;color:var(--muted);font-size:13px}
+.cmp tfoot tr:first-child td{color:var(--text);font-weight:600}
+.cmp .is-featured{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.cmp .yes{color:var(--accent-text);font-weight:800;font-size:16px}
+.cmp .dash{color:var(--muted);opacity:.45}
+.cmp .btn-sm{padding:9px 16px;font-size:12.5px}
+/* ===== v3: شريط الخطوات المدمج ===== */
+.steps{position:relative;gap:0}
+.steps::before{content:"";position:absolute;top:64px;inset-inline:12%;height:1px;background:linear-gradient(to left,transparent,var(--line),transparent);z-index:0}
+.step{background:transparent;border:0;border-radius:0;padding:8px 26px 0;text-align:center}
+.step:hover{transform:none;box-shadow:none;border-color:transparent}
+.step .num{width:52px;height:52px;margin:0 auto 16px;border-radius:50%;background:var(--panel);border:1px solid var(--line);position:relative;z-index:1;font-size:18px}
+.step:hover .num{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent-text)}
+.step h3{font-size:17px;margin-bottom:7px}
+.step p{font-size:13px;max-width:34ch;margin-inline:auto;line-height:1.8}
+@media (max-width:760px){.steps{grid-template-columns:1fr;gap:26px}.steps::before{display:none}.step{text-align:start;padding:0}.step .num{margin-inline:0}}
+
+/* ═══════════ v4 · shared ═══════════ */
+:root{--header-h:76px;--header-h-c:60px}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f7f3ea;--bg2:#efe8d8;--panel:#fffdf8;--panel2:#f4eee1;
+  --text:#1a2318;--muted:#5a6854;--line:rgba(26,35,24,.13);
+  --accent:#E7B84E;--accent2:#C98A2E;--accent-ink:#231A05;--accent-text:#8A6414;
+  --shadow:0 22px 55px rgba(48,62,38,.13);--header:rgba(247,243,234,.86);
+  --grid:rgba(26,35,24,.05);--chip:rgba(231,184,78,.16);
+  --word:rgba(26,35,24,.07);--word-line:rgba(26,35,24,.13);--fade-dir:right;
+}
+html[data-theme="dark"] body{
+  background:radial-gradient(1100px 620px at 86% -10%,rgba(139,92,246,.10),transparent 62%),var(--bg);
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(1100px 640px at 88% -12%,rgba(231,184,78,.26),transparent 62%),
+    radial-gradient(900px 520px at -8% 6%,rgba(201,138,46,.07),transparent 60%),
+    var(--bg);
+}
+body{transition:color .3s ease}
+
+/* ─────────── header ─────────── */
+.topbar{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 70%,transparent);
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+  border-bottom:1px solid transparent;transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+.topbar.is-compact{background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom-color:var(--line);
+  box-shadow:0 16px 34px rgba(0,0,0,.22)}
+html[data-theme="light"] .topbar.is-compact{box-shadow:0 14px 30px rgba(48,62,38,.10)}
+.nav{height:var(--header-h);display:flex;align-items:center;gap:16px;direction:rtl;
+  transition:height .35s cubic-bezier(.33,.9,.35,1)}
+.topbar.is-compact .nav{height:var(--header-h-c)}
+
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;min-width:0}
+.brand-avatar{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:0 0 auto;
+  background:var(--panel2);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent),0 8px 20px rgba(0,0,0,.26);
+  transition:width .35s,height .35s,box-shadow .35s}
+.brand-avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.topbar.is-compact .brand-avatar{width:36px;height:36px}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-text b{font-size:16px;font-weight:800;letter-spacing:-.01em;transition:font-size .3s}
+.topbar.is-compact .brand-text b{font-size:15px}
+.brand-text small{color:var(--muted);font-size:10.5px;font-weight:500;letter-spacing:.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.nav-links{position:relative;display:flex;align-items:center;gap:2px;margin-inline:auto;padding:5px;
+  border-radius:99px;background:color-mix(in srgb,var(--panel) 52%,transparent);border:1px solid var(--line);direction:rtl}
+html[dir="ltr"] .nav-links{direction:ltr}
+.nav-links a{position:relative;z-index:2;padding:8px 12px;border-radius:99px;font-size:13.5px;font-weight:600;
+  color:var(--muted);white-space:nowrap;transition:color .25s ease}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.active{color:var(--accent-ink)}
+.nav-pill{position:absolute;left:0;top:5px;height:calc(100% - 10px);width:0;border-radius:99px;background:var(--accent);
+  box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 32%,transparent);opacity:0;z-index:1;pointer-events:none;
+  transition:transform .44s cubic-bezier(.34,1.1,.4,1),width .44s cubic-bezier(.34,1.1,.4,1),opacity .25s}
+
+.nav-actions{display:flex;align-items:center;gap:8px;direction:ltr;flex:0 0 auto}
+.icon-btn,.lang-btn{height:40px;min-width:40px;border:1px solid var(--line);border-radius:12px;
+  background:color-mix(in srgb,var(--panel) 65%,transparent);color:var(--text);display:grid;place-items:center;cursor:pointer;
+  transition:border-color .25s,transform .25s,background .25s;font-size:12px;font-weight:800}
+.icon-btn:hover,.lang-btn:hover{border-color:color-mix(in srgb,var(--accent) 60%,transparent);transform:translateY(-1px)}
+.lang-btn{padding:0 11px;font-size:11.5px;letter-spacing:.04em}
+.menu-btn{display:none;height:40px;width:40px;border:1px solid var(--line);border-radius:12px;
+  background:color-mix(in srgb,var(--panel) 65%,transparent);color:var(--text);cursor:pointer;place-items:center}
+.nav-cta{padding:10px 15px;border-radius:12px;font-size:12.5px}
+@media(max-width:1180px){.nav-cta{display:none}}
+@media(max-width:1020px){.nav-links{display:none}.menu-btn{display:grid}}
+.mobile-panel{position:absolute;top:100%;inset-inline:0;padding:12px 20px 20px;background:color-mix(in srgb,var(--panel) 97%,transparent);
+  border-bottom:1px solid var(--line);display:none;flex-direction:column;gap:4px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.mobile-panel.open{display:flex}
+.mobile-panel a{padding:11px;border-radius:11px;color:var(--muted);font-weight:600;font-size:14px}
+.mobile-panel a:hover,.mobile-panel a.active{background:var(--chip);color:var(--accent-text)}
+
+html{scroll-padding-top:calc(var(--header-h-c) + 22px)}
+section[id]{scroll-margin-top:calc(var(--header-h-c) + 18px)}
+
+/* ─────────── hero base ─────────── */
+.hero{padding:0;overflow:clip;position:relative;isolation:isolate}
+.hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--accent);opacity:.07;
+  filter:blur(120px);top:-190px;inset-inline-end:-140px;pointer-events:none;z-index:0}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,4vw,60px);align-items:center;
+  min-height:calc(100svh - var(--header-h));padding-block:clamp(34px,4.6vw,64px)}
+.hero-copy{padding:0;max-width:620px;position:relative;z-index:4}
+.hero-copy h1{font-size:clamp(30px,4.25vw,62px);line-height:1.36;letter-spacing:-.02em;font-weight:800;max-width:19ch}
+.hero-copy>p{font-size:16.5px;max-width:44ch;margin-top:14px;line-height:1.85}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.metrics{display:flex;gap:34px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);max-width:520px}
+.metric strong{font-size:25px;color:var(--accent-text);font-weight:700;letter-spacing:.02em}
+.metric span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.hero-stage{position:relative;display:grid;place-items:center;width:100%;min-height:clamp(400px,56vh,580px)}
+.kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);
+  background:var(--chip);border-radius:99px;color:var(--accent-text);font-size:11.5px;font-weight:700;margin-bottom:14px;letter-spacing:.02em}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 6%,transparent)}}
+
+/* ─────────── light-mode surface polish ─────────── */
+html[data-theme="light"] .service-card,
+html[data-theme="light"] .product,
+html[data-theme="light"] .package,
+html[data-theme="light"] .step{border-color:rgba(26,35,24,.10)}
+html[data-theme="light"] .service-card:hover,
+html[data-theme="light"] .product:hover,
+html[data-theme="light"] .package:hover{box-shadow:0 22px 46px rgba(48,62,38,.14)}
+html[data-theme="light"] .project-placeholder{background:linear-gradient(150deg,#f6f0e3,#ece4d3);color:#6c7a63}
+html[data-theme="light"] .project-placeholder span{color:var(--accent-text)}
+html[data-theme="light"] .project-label{background:linear-gradient(transparent,rgba(16,26,12,.82))}
+html[data-theme="light"] .contact{background:radial-gradient(circle at 90% 0%,rgba(231,184,78,.30),transparent 46%),var(--panel)}
+html[data-theme="light"] .cmp .is-featured{background:rgba(231,184,78,.10)}
+html[data-theme="light"] .faq details{background:var(--panel)}
+html[data-theme="light"] .tag{background:var(--panel)}
+html[data-theme="light"] .btn-secondary{background:var(--panel);color:var(--text)}
+html[data-theme="light"] .brand-avatar{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--accent) 60%,transparent),0 8px 18px rgba(48,62,38,.18)}
+
+/* ─────────── floating whatsapp: physical position, same in both languages ─────────── */
+.wa-float{inset-inline-start:auto;inset-inline-end:auto;left:24px;bottom:24px}
+html[data-theme="light"] .wa-float{box-shadow:0 16px 34px rgba(48,62,38,.22)}
+
+/* ─────────── responsive ─────────── */
+@media(max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:34px;min-height:0;padding-block:44px 56px}
+  .hero-copy{text-align:center;margin-inline:auto;max-width:none}
+  .hero-copy h1{max-width:none}
+  .hero-copy>p{margin-inline:auto}
+  .hero-buttons,.metrics{justify-content:center;margin-inline:auto}
+  .hero-stage{min-height:0}
+}
+@media(max-width:700px){
+  :root{--header-h:68px;--header-h-c:58px}
+  .brand-text small{max-width:150px}
+  .nav{gap:8px}
+  .nav-actions{gap:6px}
+}
+@media(max-width:420px){
+  .brand-text small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-a .a-ring.r2{animation:none}
+}
+
+/* ═══════════ النسخة 1 — قصّة الشخص (cutout) — النسخة الأساسية ═══════════ */
+.hero-cut{padding:0;overflow:clip}
+.hero-cut::after{opacity:.045;width:420px;height:420px;top:-120px}
+.hero-cut .hero-inner{width:100%;max-width:none;margin:0;grid-template-columns:1fr 1.16fr;gap:0;
+  min-height:calc(100svh - var(--header-h) - 64px);padding:0;align-items:stretch}
+.hero-cut .hero-copy{align-self:center;max-width:620px;
+  padding-inline-start:max(22px,calc((100vw - 1400px)/2));
+  padding-inline-end:clamp(16px,2vw,34px);padding-block:clamp(40px,6vh,72px) clamp(6px,1.2vh,18px);
+  margin-block-start:clamp(16px,3vh,34px)}
+
+.hero-cut-stage{position:relative;min-height:100%;align-items:end;justify-items:end;overflow:visible}
+
+/* الكلمة الكبيرة ورا الشخص */
+.hero-cut .cut-word{position:absolute;z-index:1;bottom:58%;inset-inline-start:2%;
+  font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif;font-weight:800;line-height:.8;letter-spacing:-.04em;
+  font-size:clamp(96px,12.4vw,190px);white-space:nowrap;user-select:none;pointer-events:none;
+  color:transparent;-webkit-text-stroke:2px var(--word-line)}
+html[data-theme="dark"] .hero-cut .cut-word{-webkit-text-stroke:2px rgba(139,92,246,.30);color:rgba(139,92,246,.05)}
+html[data-theme="light"] .hero-cut .cut-word{-webkit-text-stroke:2px rgba(138,100,20,.22);color:rgba(138,100,20,.05)}
+
+/* هالة تحت الشخص */
+.hero-cut .cut-spot{position:absolute;z-index:0;left:50%;transform:translateX(-50%);
+  width:min(120%,760px);pointer-events:none;
+  bottom:8%;height:60%;
+  background:radial-gradient(ellipse 50% 55% at 50% 55%,rgba(0,0,0,.42),transparent 70%);
+  filter:blur(52px);opacity:.85}
+html[data-theme="light"] .hero-cut .cut-spot{
+  background:radial-gradient(ellipse 50% 55% at 50% 55%,rgba(90,80,50,.13),transparent 70%)}
+
+/* الصورة نفسها: مقطوعة، بتطلع من الحافة، وطويلة قد الهيرو */
+.hero-cut .cut-img{position:relative;z-index:3;height:calc((100svh - var(--header-h) - 64px) * .885);width:auto;
+  max-width:none;margin-inline-end:-12px;align-self:end;
+  object-fit:contain;object-position:bottom}
+html[dir="ltr"] .hero-cut .cut-img{transform:scaleX(-1)}
+
+.hero-cut .cut-badge{position:absolute;z-index:6;bottom:9%;inset-inline-start:2%;display:flex;align-items:center;gap:10px;
+  padding:11px 16px;border-radius:15px;background:color-mix(in srgb,var(--panel) 90%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);
+  box-shadow:var(--shadow);animation:float 5.5s ease-in-out infinite}
+.hero-cut .cut-badge b{display:block;font-size:12.5px;line-height:1.3}
+.hero-cut .cut-badge small{display:block;font-size:10.5px;color:var(--muted);line-height:1.4}
+.hero-cut .cut-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 auto;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent);animation:pulse 2.6s ease-in-out infinite}
+
+@media(max-width:980px){
+  .hero-cut .hero-inner{grid-template-columns:1fr;min-height:0}
+  .hero-cut .hero-copy{padding:44px 22px 0;max-width:none}
+  .hero-cut-stage{min-height:min(78vw,420px);margin-top:6px}
+  .hero-cut .cut-img{height:min(78vw,420px);margin-inline-end:0}
+  .hero-cut .cut-word{font-size:clamp(64px,17vw,120px);bottom:auto;top:6%;inset-inline-end:6%}
+  .hero-cut .cut-badge{bottom:4%;inset-inline-start:4%;animation:none}
+}
+
+.hero-cut .hero-copy h1{max-width:19ch}
+.hero-cut .hero-copy>p{max-width:46ch}
+
+/* ═══ صورة الهيرو حسب الثيم (إضاءة مختلفة) ═══ */
+.cut-img--light{display:none}
+html[data-theme="light"] .cut-img--dark{display:none}
+html[data-theme="light"] .cut-img--light{display:block}
+
+/* ═══════════ قسم الآراء والتعليقات (Testimonials) ═══════════ */
+.quotes-section{background:color-mix(in srgb,var(--accent) 5%,var(--bg));border-block:1px solid var(--line)}
+.quotes-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.quote{display:flex;flex-direction:column;gap:12px;padding:26px 24px 20px;border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(150deg,var(--panel),var(--panel2));position:relative;
+  transition:transform .28s,border-color .28s,box-shadow .28s}
+.quote:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));box-shadow:var(--shadow)}
+.quote-stars{display:flex;gap:3px;color:var(--accent-text);font-size:13px;letter-spacing:1px;line-height:1}
+.quote-text{font-size:14px;line-height:1.9;color:var(--text)}
+.quote-who{display:flex;align-items:center;gap:11px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.quote-av{width:38px;height:38px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--muted);background:var(--chip)}
+.quote-av svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+.quote-who b{display:block;font-size:13.5px;line-height:1.35}
+.quote-who small{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+@media(max-width:980px){.quotes-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .quotes-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin-inline:-22px;padding:4px 22px 12px}
+  .quotes-track::-webkit-scrollbar{display:none}
+  .quote{flex:0 0 min(84%,330px);scroll-snap-align:center}
+}
+
+/* ---------- فورم إرسال رأي ---------- */
+.review-box{margin-top:26px;padding:26px 26px 22px;border:1px solid var(--line);border-radius:24px;
+  background:linear-gradient(150deg,var(--panel),var(--panel2));transition:border-color .28s,box-shadow .28s}
+.review-box:hover{border-color:color-mix(in srgb,var(--accent) 32%,var(--line))}
+.review-box-head{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:18px}
+.review-box-head h3{font-size:19px;letter-spacing:-.3px}
+.review-box-head p{font-size:13px;color:var(--muted);line-height:1.8;flex:1 1 300px;min-width:200px}
+.rf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rf-field{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.rf-grid .rf-field{margin-bottom:0}
+.rf-label{font-size:12.5px;font-weight:700;color:var(--muted)}
+.rf-field input[type="text"],.rf-field textarea{width:100%;font:inherit;font-size:14px;color:var(--text);
+  background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:12px 14px;outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s}
+.rf-field input[type="text"]::placeholder,.rf-field textarea::placeholder{color:color-mix(in srgb,var(--muted) 78%,transparent)}
+.rf-field input[type="text"]:focus,.rf-field textarea:focus{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.rf-field textarea{resize:vertical;min-height:98px;line-height:1.85}
+html[data-theme="light"] .rf-field input[type="text"],html[data-theme="light"] .rf-field textarea{border-color:rgba(26,35,24,.2)}
+.rf-honey{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.rf-stars{display:flex;gap:1px}
+.rf-stars input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.rf-stars label{font-size:26px;line-height:1.1;padding:0 3px;cursor:pointer;
+  color:color-mix(in srgb,var(--muted) 45%,transparent);transition:color .16s,transform .16s}
+.rf-stars[data-value="1"] label:nth-of-type(-n+1),
+.rf-stars[data-value="2"] label:nth-of-type(-n+2),
+.rf-stars[data-value="3"] label:nth-of-type(-n+3),
+.rf-stars[data-value="4"] label:nth-of-type(-n+4),
+.rf-stars[data-value="5"] label:nth-of-type(-n+5),
+.rf-stars label:hover,.rf-stars label:has(~ label:hover){color:var(--accent-text)}
+.rf-stars label:hover{transform:scale(1.12)}
+.rf-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:2px}
+.btn[disabled]{background:color-mix(in srgb,var(--muted) 10%,transparent);color:var(--muted);
+  border:1px dashed color-mix(in srgb,var(--muted) 42%,transparent);box-shadow:none;transform:none;cursor:not-allowed}
+.btn[disabled]::after{display:none}
+.btn[disabled]:hover{transform:none;box-shadow:none}
+.rf-note{margin:0;font-size:12px;line-height:1.7;color:var(--muted);flex:1 1 auto}
+.rf-msg{display:none;margin:12px 0 0;font-size:13px;line-height:1.8}
+.rf-msg.show{display:block}
+.rf-msg.ok{color:var(--accent-text)}
+.rf-msg.err{color:#f0796d}
+html[data-theme="light"] .rf-msg.err{color:#a8321f}
+@media(max-width:760px){
+  .review-box{margin-top:22px;padding:20px 17px 18px;border-radius:20px}
+  .rf-grid{grid-template-columns:1fr;gap:0}
+  .rf-grid .rf-field{margin-bottom:14px}
+  .rf-field input[type="text"],.rf-field textarea{font-size:16px;padding:13px 14px}
+  .rf-stars label{font-size:30px;padding:0 5px}
+  .rf-actions{flex-direction:column;align-items:stretch;gap:10px}
+  .rf-actions .btn{width:100%;padding:15px 21px}
+  .rf-note{text-align:center}
+}
+</style>
+
+
+
+
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     عايز تغيّر صورتك؟ تلات خطوات وخلاص:
+
+     ١. سمّي الصورة  profile.jpg  (أو profile.png)
+     ٢. حطها في نفس الفولدر اللي فيه index.html
+     ٣. اعمل Refresh في المتصفح
+
+     نفس الطريقة لباقي الصور:
+       about.jpg    ← صورتك في قسم "من أنا"
+       preview.jpg  ← الصورة اللي بتظهر لما تبعته لينك على واتساب أو فيسبوك
+
+     صور الأعمال (قسم "الأعمال"): الخمس كروت فاضية دلوقتي وبتوري إطار منقّط.
+     لما يكون عندك صورة، حطها في نفس الفولدر باسم work-1.jpg (و work-2.jpg ... لخ)
+     وافتح الكارت اللي عايزها فيه وضيف السطر ده جوه <article class="project reveal"> قبل <div class="project-placeholder">:
+
+       <img src="work-1.jpg" alt="" loading="lazy">
+
+     الصورة هتغطي الإطار المنقّط تلقائيًا.
+
+     اسمك في الهيدر مكتوب في السطر اللي فيه <span>Filo</span>
+     وعنوان الصفحة مكتوب فوق في <title>
+     ═══════════════════════════════════════════════════════════════ -->
+
+<header class="topbar" id="topbar">
+ <div class="container nav">
+  <a class="brand" href="#home" aria-label="Filo">
+   <span class="brand-avatar"><img src="profile.jpg" alt=""></span>
+   <span class="brand-text"><b>Filo</b><small data-ar="شبكات • كاميرات • تقنية معلومات" data-en="NETWORKS • CCTV • IT">شبكات • كاميرات • تقنية معلومات</small></span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Sections">
+   <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+   <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+   <a href="#products" data-ar="الأجهزة" data-en="Equipment">الأجهزة</a>
+   <a href="#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
+   <a href="#how" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
+   <a href="#quotes" data-ar="الآراء" data-en="Reviews">الآراء</a>
+   <a href="#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
+   <a href="#about" data-ar="من أنا" data-en="About">من أنا</a>
+   <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+  </nav>
+  <div class="nav-actions">
+   <a class="btn btn-primary btn-sm nav-cta" href="#" data-wa="السلام عليكم، عايز أعرف تكلفة تركيب أو صيانة." data-ar="واتساب" data-en="WhatsApp">واتساب</a>
+   <button class="lang-btn" id="langBtn" aria-label="Change language">EN</button>
+   <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼</button>
+   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+ </div>
+ <nav class="mobile-panel" id="mobilePanel">
+  <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+  <a href="#products" data-ar="الأجهزة" data-en="Equipment">الأجهزة</a>
+  <a href="#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
+  <a href="#how" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
+   <a href="#quotes" data-ar="الآراء" data-en="Reviews">الآراء</a>
+  <a href="#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
+  <a href="#about" data-ar="من أنا" data-en="About">من أنا</a>
+  <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+ </nav>
+</header>
+
+
+<main>
+<section class="hero hero-cut" id="home">
+ <div class="container hero-inner">
+  <div class="hero-copy reveal">
+   <div class="kicker"><i></i><span data-ar="شبكات • كاميرات • IT — القاهرة والجيزة" data-en="NETWORKS • CCTV • IT — CAIRO &amp; GIZA">شبكات • كاميرات • IT — القاهرة والجيزة</span></div>
+   <h1 data-ar="نبني اتصالك.&lt;br&gt;&lt;span class=&quot;gradient-text&quot;&gt;ونأمّن عالمك.&lt;/span&gt;" data-en="Build your connection.&lt;br&gt;&lt;span class=&quot;gradient-text&quot;&gt;Secure your world.&lt;/span&gt;">نبني اتصالك.<br><span class="gradient-text">ونأمّن عالمك.</span></h1>
+   <p data-ar="حلول متكاملة للشبكات وكاميرات المراقبة وتقنية المعلومات — من التخطيط والتركيب إلى التشغيل والدعم." data-en="Complete solutions for networking, CCTV and IT — from planning and installation to configuration and support.">حلول متكاملة للشبكات وكاميرات المراقبة وتقنية المعلومات — من التخطيط والتركيب إلى التشغيل والدعم.</p>
+   <div class="hero-buttons">
+    <a class="btn btn-primary" href="#contact" data-ar="ابدأ مشروعك ↖" data-en="Start a project ↗">ابدأ مشروعك ↖</a>
+    <a class="btn btn-secondary" href="#projects" data-ar="شاهد أعمالي" data-en="View my work">شاهد أعمالي</a>
+   </div>
+   <div class="metrics">
+    <div class="metric"><strong>01</strong><span data-ar="حلول مصممة لك" data-en="Tailored solutions">حلول مصممة لك</span></div>
+    <div class="metric"><strong>02</strong><span data-ar="تنفيذ احترافي" data-en="Professional setup">تنفيذ احترافي</span></div>
+    <div class="metric"><strong>03</strong><span data-ar="دعم مستمر" data-en="Ongoing support">دعم مستمر</span></div>
+   </div>
+  </div>
+
+  <div class="hero-stage hero-cut-stage reveal">
+   <span class="cut-word" aria-hidden="true">FILO</span>
+   <span class="cut-spot" aria-hidden="true"></span>
+   <img class="cut-img cut-img--dark" src="filo-cut-dark.png" alt="Filopater Melad">
+   <img class="cut-img cut-img--light" src="filo-cut-light.png" alt="" aria-hidden="true">
+   <div class="cut-badge">
+    <span class="dot" aria-hidden="true"></span>
+    <div><b data-ar="متاح لمشاريع جديدة" data-en="Available for new projects">متاح لمشاريع جديدة</b><small data-ar="القاهرة والجيزة" data-en="Cairo &amp; Giza">القاهرة والجيزة</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section" id="services"><div class="container">
+ <div class="section-head reveal"><div class="eyebrow" data-ar="ماذا أقدم" data-en="WHAT I DO">ماذا أقدم</div><h2 data-ar="كل الأنظمة اللي تحتاجها،&lt;br&gt;في مكان واحد." data-en="The systems you need,&lt;br&gt;all working as one.">كل الأنظمة اللي تحتاجها،<br>في مكان واحد.</h2><p data-ar="من تأسيس البنية التحتية إلى تشغيل الأجهزة وربطها — خدمات عملية تناسب البيوت والشركات والمساحات التجارية." data-en="From infrastructure setup to device configuration and integration — practical services for homes, offices and businesses.">من تأسيس البنية التحتية إلى تشغيل الأجهزة وربطها — خدمات عملية تناسب البيوت والشركات والمساحات التجارية.</p></div>
+ <div class="services">
+  <article class="service-card reveal"><div class="service-icon">⌁</div><h3 data-ar="الشبكات والإنترنت" data-en="Networking &amp; Wi-Fi">الشبكات والإنترنت</h3><p data-ar="تأسيس الشبكات، ضبط الراوترات والسويتشات، وتحسين تغطية الواي فاي." data-en="Network setup, router and switch configuration, and reliable Wi-Fi coverage.">تأسيس الشبكات، ضبط الراوترات والسويتشات، وتحسين تغطية الواي فاي.</p></article>
+  <article class="service-card reveal"><div class="service-icon">◉</div><h3 data-ar="كاميرات المراقبة" data-en="CCTV Systems">كاميرات المراقبة</h3><p data-ar="تركيب كاميرات IP وDVR وربط المشاهدة والمتابعة عن بُعد." data-en="IP and DVR camera installation with remote viewing and monitoring.">تركيب كاميرات IP وDVR وربط المشاهدة والمتابعة عن بُعد.</p></article>
+  <article class="service-card reveal"><div class="service-icon">▣</div><h3 data-ar="الكمبيوتر والـ IT" data-en="Computers &amp; IT">الكمبيوتر والـ IT</h3><p data-ar="تجهيز الأجهزة، تثبيت الأنظمة والبرامج، والصيانة وحل المشكلات." data-en="Device setup, operating systems, software, maintenance and troubleshooting.">تجهيز الأجهزة، تثبيت الأنظمة والبرامج، والصيانة وحل المشكلات.</p></article>
+  <article class="service-card reveal"><div class="service-icon">⌘</div><h3 data-ar="الأنظمة المتكاملة" data-en="Integrated Systems">الأنظمة المتكاملة</h3><p data-ar="ربط البصمة والإنتركم والطابعات وباقي الأجهزة ضمن نظام واحد." data-en="Connecting access control, intercoms, printers and other systems.">ربط البصمة والإنتركم والطابعات وباقي الأجهزة ضمن نظام واحد.</p></article>
+ </div>
+</div></section>
+
+<section class="section" id="products"><div class="container">
+ <div class="section-head reveal"><div class="eyebrow" data-ar="الأجهزة" data-en="EQUIPMENT">الأجهزة</div><h2 data-ar="بجيبلك الأجهزة،&lt;br&gt;وأنا اللي بركّبها." data-en="I source the equipment,&lt;br&gt;and I install it.">بجيبلك الأجهزة،<br>وأنا اللي بركّبها.</h2><p data-ar="مش بتبيع جهاز وتسيب العميل يدبر نفسه. الجهاز والتركيب والضبط من مكان واحد." data-en="Not selling a box and leaving you to figure it out — equipment, installation and setup from one place.">مش بتبيع جهاز وتسيب العميل يدبر نفسه. الجهاز والتركيب والضبط من مكان واحد.</p></div>
+ <div class="products">
+  <article class="product reveal"><div class="product-top"><div class="product-icon">◉</div><h3 data-ar="كاميرات مراقبة" data-en="CCTV Cameras">كاميرات مراقبة</h3></div><p data-ar="داخل وخارج، دقة عالية، رؤية ليلية، ومقاومة للجو." data-en="Indoor and outdoor, high resolution, night vision and weather-resistant.">داخل وخارج، دقة عالية، رؤية ليلية، ومقاومة للجو.</p><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار وأنواع كاميرات المراقبة." data-ar="اطلب ↖" data-en="Ask ↗">اطلب ↖</a></article>
+  <article class="product reveal"><div class="product-top"><div class="product-icon">▤</div><h3 data-ar="أجهزة تسجيل NVR / DVR" data-en="NVR / DVR Recorders">أجهزة تسجيل NVR / DVR</h3></div><p data-ar="تسجيل مستمر، ومتابعة من الموبايل في أي مكان." data-en="Continuous recording with mobile viewing from anywhere.">تسجيل مستمر، ومتابعة من الموبايل في أي مكان.</p><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار أجهزة التسجيل NVR و DVR." data-ar="اطلب ↖" data-en="Ask ↗">اطلب ↖</a></article>
+  <article class="product reveal"><div class="product-top"><div class="product-icon">⌁</div><h3 data-ar="راوترات ونقاط واي فاي" data-en="Routers &amp; Wi-Fi Points">راوترات ونقاط واي فاي</h3></div><p data-ar="تغطية كاملة للمكان، بدون نقط ميتة ولا تقطيع." data-en="Full coverage with no dead spots or dropouts.">تغطية كاملة للمكان، بدون نقط ميتة ولا تقطيع.</p><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار الراوترات ونقاط الواي فاي." data-ar="اطلب ↖" data-en="Ask ↗">اطلب ↖</a></article>
+  <article class="product reveal"><div class="product-top"><div class="product-icon">⇄</div><h3 data-ar="سويتشات وكابلات شبكة" data-en="Switches &amp; Network Cabling">سويتشات وكابلات شبكة</h3></div><p data-ar="تأسيس شبكة سلكية منظمة، بتوزيع وكابلات مرتبة." data-en="Organized wired networks with tidy distribution and cabling.">تأسيس شبكة سلكية منظمة، بتوزيع وكابلات مرتبة.</p><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار السويتشات وكابلات الشبكة." data-ar="اطلب ↖" data-en="Ask ↗">اطلب ↖</a></article>
+  <article class="product reveal"><div class="product-top"><div class="product-icon">◈</div><h3 data-ar="أجهزة بصمة وحضور" data-en="Access Control &amp; Attendance">أجهزة بصمة وحضور</h3></div><p data-ar="تسجيل حضور وربط بالباب، وتقارير للموظفين." data-en="Attendance tracking, door control and staff reports.">تسجيل حضور وربط بالباب، وتقارير للموظفين.</p><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار أجهزة البصمة والحضور." data-ar="اطلب ↖" data-en="Ask ↗">اطلب ↖</a></article>
+  <article class="product reveal"><div class="product-top"><div class="product-icon">⌂</div><h3 data-ar="إنتركم وشاشات وطابعات" data-en="Intercoms, Displays &amp; Printers">إنتركم وشاشات وطابعات</h3></div><p data-ar="أنظمة متكاملة للعمارات والمكاتب، متوصلة وشغالة." data-en="Integrated systems for buildings and offices, connected and working.">أنظمة متكاملة للعمارات والمكاتب، متوصلة وشغالة.</p><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار الإنتركم والشاشات والطابعات." data-ar="اطلب ↖" data-en="Ask ↗">اطلب ↖</a></article>
+ </div>
+</div></section>
+
+<section class="section projects-section" id="projects"><div class="container">
+ <div class="section-head reveal"><div class="eyebrow" data-ar="مختارات من الأعمال" data-en="SELECTED WORK">مختارات من الأعمال</div><h2 data-ar="الشغل الحقيقي&lt;br&gt;يتكلم عن نفسه." data-en="Real work&lt;br&gt;speaks for itself.">الشغل الحقيقي<br>يتكلم عن نفسه.</h2><p data-ar="استبدل المساحات دي بصور من التركيبات والمشاريع اللي نفذتها." data-en="Replace these spaces with photos from your installations and projects.">استبدل المساحات دي بصور من التركيبات والمشاريع اللي نفذتها.</p></div>
+ <div class="projects">
+  <article class="project reveal"><div class="project-placeholder"><div><span>▧</span><small data-ar="أضف صورة work-1.jpg" data-en="Add work-1.jpg">أضف صورة work-1.jpg</small></div></div><div class="project-label" data-ar="أنظمة كاميرات مراقبة&lt;small&gt;تركيب • إعداد • ربط&lt;/small&gt;" data-en="CCTV installation&lt;small&gt;Installation • Setup • Integration&lt;/small&gt;">أنظمة كاميرات مراقبة<small>تركيب • إعداد • ربط</small></div></article>
+  <article class="project reveal"><div class="project-placeholder"><div><span>⌁</span><small data-ar="أضف صورة work-2.jpg" data-en="Add work-2.jpg">أضف صورة work-2.jpg</small></div></div><div class="project-label" data-ar="بنية شبكات&lt;small&gt;تأسيس • تنظيم&lt;/small&gt;" data-en="Network infrastructure&lt;small&gt;Setup • Organization&lt;/small&gt;">بنية شبكات<small>تأسيس • تنظيم</small></div></article>
+  <article class="project reveal"><div class="project-placeholder"><div><span>▣</span><small data-ar="أضف صورة work-3.jpg" data-en="Add work-3.jpg">أضف صورة work-3.jpg</small></div></div><div class="project-label" data-ar="تجهيزات IT&lt;small&gt;أجهزة • صيانة&lt;/small&gt;" data-en="IT solutions&lt;small&gt;Devices • Maintenance&lt;/small&gt;">تجهيزات IT<small>أجهزة • صيانة</small></div></article>
+  <article class="project reveal"><div class="project-placeholder"><div><span>⌘</span><small data-ar="أضف صورة work-4.jpg" data-en="Add work-4.jpg">أضف صورة work-4.jpg</small></div></div><div class="project-label" data-ar="أنظمة متكاملة&lt;small&gt;ربط • اختبار&lt;/small&gt;" data-en="Integrated systems&lt;small&gt;Integration • Testing&lt;/small&gt;">أنظمة متكاملة<small>ربط • اختبار</small></div></article>
+  <article class="project reveal"><div class="project-placeholder"><div><span>◉</span><small data-ar="أضف صورة work-5.jpg" data-en="Add work-5.jpg">أضف صورة work-5.jpg</small></div></div><div class="project-label" data-ar="حلول مراقبة&lt;small&gt;تغطية • متابعة&lt;/small&gt;" data-en="Security solutions&lt;small&gt;Coverage • Monitoring&lt;/small&gt;">حلول مراقبة<small>تغطية • متابعة</small></div></article>
+ </div>
+</div></section>
+
+
+<section class="section" id="how"><div class="container">
+ <div class="section-head reveal"><div class="eyebrow" data-ar="بيتم إيه بالظبط" data-en="HOW IT WORKS">بيتم إيه بالظبط</div><h2 data-ar="تلات خطوات، ومفيش مفاجآت." data-en="Three steps, no surprises.">تلات خطوات، ومفيش مفاجآت.</h2></div>
+ <div class="steps">
+  <div class="step reveal"><div class="num">01</div><h3 data-ar="كلّمني" data-en="Get in touch">كلّمني</h3><p data-ar="ابعتلي صور المكان أو قولّي محتاج إيه. مش محتاج تعرف اسم أي جهاز." data-en="Send me photos of the space or just tell me what you need. You do not need to know any part names.">ابعتلي صور المكان أو قولّي محتاج إيه. مش محتاج تعرف اسم أي جهاز.</p></div>
+  <div class="step reveal"><div class="num">02</div><h3 data-ar="أشوف المكان وأقولك السعر" data-en="I see the space and quote you">أشوف المكان وأقولك السعر</h3><p data-ar="معاينة، وسعر واضح مكتوب قبل ما نبدأ. من غير أي مفاجآت بعدين." data-en="A site visit, and a clear written price before we start. No surprises afterwards.">معاينة، وسعر واضح مكتوب قبل ما نبدأ. من غير أي مفاجآت بعدين.</p></div>
+  <div class="step reveal"><div class="num">03</div><h3 data-ar="أركّب وأظبط" data-en="I install and set it up">أركّب وأظبط</h3><p data-ar="وأسلّمك كل حاجة شغالة ومجرّبة قدامك، ومتابعة على موبايلك." data-en="I hand over everything working and tested in front of you, with viewing set up on your phone.">وأسلّمك كل حاجة شغالة ومجرّبة قدامك، ومتابعة على موبايلك.</p></div>
+ </div>
+</div></section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     قسم الآراء والتعليقات — نصوص مؤقتة (Placeholders)
+
+     ⚠️ الآراء اللي تحت مؤقتة: مكتوبة كمثال، مش آراء عملاء حقيقيين.
+     لازم تتبدّل بآراء حقيقية (بكلام صاحبها وبموافقته) قبل نشر الموقع.
+     الأسماء مختصرة وعامة، ومفيش أسماء شركات ولا أرقام ولا وعود.
+
+     لإضافة رأي جديد: انسخ <article class="quote reveal"> … </article> كامل
+     (فيه كارت رابع جاهز تحت، مقفول بتعليق — شيل التعليق واملا البيانات).
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="section quotes-section" id="quotes"><div class="container">
+ <div class="section-head reveal">
+  <div class="eyebrow" data-ar="توصيات" data-en="TESTIMONIALS">توصيات</div>
+  <h2 data-ar="آراء العملاء" data-en="Client Reviews">آراء العملاء</h2>
+ </div>
+ <div class="quotes-track">
+  <article class="quote reveal">
+   <div class="quote-stars" aria-label="5 / 5">★★★★★</div>
+   <p class="quote-text" data-ar="شغل منظم من أول المعاينة لحد التسليم، وكل خطوة كان بيشرحها قبل ما يعملها." data-en="Tidy work from the first visit to handover, and every step was explained before it happened.">شغل منظم من أول المعاينة لحد التسليم، وكل خطوة كان بيشرحها قبل ما يعملها.</p>
+   <div class="quote-who">
+    <span class="quote-av" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.4"/><path d="M5.6 19.2c1.5-3.1 3.9-4.6 6.4-4.6s4.9 1.5 6.4 4.6"/></svg></span>
+    <span><b>أحمد م.</b><small data-ar="صاحب محل" data-en="Shop owner">صاحب محل</small></span>
+   </div>
+  </article>
+  <article class="quote reveal">
+   <div class="quote-stars" aria-label="5 / 5">★★★★★</div>
+   <p class="quote-text" data-ar="رد على التليفون في نفس اليوم وجالي في الميعاد بالظبط. الشرح كان بسيط ومفيهوش كلام كتير، والمكان اتسلم نضيف زي ما كان." data-en="He answered the same day and came exactly on time. The explanation was simple with no fuss, and the place was handed back as clean as it was.">رد على التليفون في نفس اليوم وجالي في الميعاد بالظبط. الشرح كان بسيط ومفيهوش كلام كتير، والمكان اتسلم نضيف زي ما كان.</p>
+   <div class="quote-who">
+    <span class="quote-av" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.4"/><path d="M5.6 19.2c1.5-3.1 3.9-4.6 6.4-4.6s4.9 1.5 6.4 4.6"/></svg></span>
+    <span><b>مصطفى ع.</b><small data-ar="مدير شركة صغيرة" data-en="Small company manager">مدير شركة صغيرة</small></span>
+   </div>
+  </article>
+  <article class="quote reveal">
+   <div class="quote-stars" aria-label="5 / 5">★★★★★</div>
+   <p class="quote-text" data-ar="أهم حاجة عندي إنه بيشرح اللي بيعمله قبل ما يبدأ، وبيتابع بعد التركيب لو حصل أي حاجة." data-en="What mattered most to me is that he explains what he is doing before starting, and follows up after the install if anything comes up.">أهم حاجة عندي إنه بيشرح اللي بيعمله قبل ما يبدأ، وبيتابع بعد التركيب لو حصل أي حاجة.</p>
+   <div class="quote-who">
+    <span class="quote-av" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.4"/><path d="M5.6 19.2c1.5-3.1 3.9-4.6 6.4-4.6s4.9 1.5 6.4 4.6"/></svg></span>
+    <span><b>كريم س.</b><small data-ar="مهندس" data-en="Engineer">مهندس</small></span>
+   </div>
+  </article>
+  <!-- ── كارت رابع جاهز: شيل التعليق ده واملا النص والاسم والوظيفة ──
+  <article class="quote reveal">
+   <div class="quote-stars" aria-label="5 / 5">★★★★★</div>
+   <p class="quote-text" data-ar="نص الرأي هنا." data-en="Review text here.">نص الرأي هنا.</p>
+   <div class="quote-who">
+    <span class="quote-av" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.4"/><path d="M5.6 19.2c1.5-3.1 3.9-4.6 6.4-4.6s4.9 1.5 6.4 4.6"/></svg></span>
+    <span><b data-ar="اسم العميل" data-en="Client name">اسم العميل</b><small data-ar="صاحب محل" data-en="Shop owner">صاحب محل</small></span>
+   </div>
+  </article>
+  ── نهاية الكارت الرابع -->
+ </div>
+ <!-- ══════════ فورم إرسال رأي ══════════
+      الإيميل اللي بيتبعت عليه موجود في سطر واحد في أول الـ JS: REVIEW_EMAIL
+      ══════════════════════════════════════ -->
+ <div class="review-box reveal">
+  <div class="review-box-head">
+   <h3 data-ar="اكتب رأيك" data-en="Write a review">اكتب رأيك</h3>
+   <p data-ar="اشتغلت معايا؟ اكتب تجربتك هنا، وهتوصلني على طول." data-en="Worked with me? Write your experience here and it comes straight to me.">اشتغلت معايا؟ اكتب تجربتك هنا، وهتوصلني على طول.</p>
+  </div>
+  <form class="review-form" id="reviewForm" method="POST" novalidate>
+   <input type="hidden" name="_subject" value="رأي جديد من الموقع">
+   <input type="hidden" name="_captcha" value="false">
+   <input type="hidden" name="_template" value="table">
+   <input type="text" name="_honey" class="rf-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <div class="rf-grid">
+    <label class="rf-field">
+     <span class="rf-label" data-ar="الاسم *" data-en="Name *">الاسم *</span>
+     <input type="text" name="name" required maxlength="60" autocomplete="name" data-ar-ph="اسمك" data-en-ph="Your name">
+    </label>
+    <label class="rf-field">
+     <span class="rf-label" data-ar="الوظيفة / نوع الشغل (اختياري)" data-en="Job / type of work (optional)">الوظيفة / نوع الشغل (اختياري)</span>
+     <input type="text" name="job" maxlength="60" data-ar-ph="مثال: صاحب محل" data-en-ph="e.g. Shop owner">
+    </label>
+   </div>
+   <div class="rf-field">
+    <span class="rf-label" data-ar="التقييم (اختياري)" data-en="Rating (optional)">التقييم (اختياري)</span>
+    <div class="rf-stars" id="rfStars" role="radiogroup" aria-label="التقييم">
+   <input type="radio" id="rf1" name="rating" value="1"><label for="rf1" title="1 / 5">★</label>
+   <input type="radio" id="rf2" name="rating" value="2"><label for="rf2" title="2 / 5">★</label>
+   <input type="radio" id="rf3" name="rating" value="3"><label for="rf3" title="3 / 5">★</label>
+   <input type="radio" id="rf4" name="rating" value="4"><label for="rf4" title="4 / 5">★</label>
+   <input type="radio" id="rf5" name="rating" value="5"><label for="rf5" title="5 / 5">★</label>
+    </div>
+   </div>
+   <label class="rf-field">
+    <span class="rf-label" data-ar="رأيك *" data-en="Your review *">رأيك *</span>
+    <textarea name="review" rows="4" required maxlength="600" data-ar-ph="اكتب في سطرين عن التجربة: الالتزام، الترتيب، الشرح، السرعة في الرد." data-en-ph="A couple of lines about the experience: punctuality, tidiness, explanation, how fast he replied."></textarea>
+   </label>
+   <div class="rf-actions">
+    <button type="submit" class="btn btn-primary" id="rfSubmit" disabled data-ar="ابعت رأيك" data-en="Send your review">ابعت رأيك</button>
+    <p class="rf-note" id="rfNote"></p>
+   </div>
+   <p class="rf-msg" id="rfMsg" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</div></section>
+
+<section class="section" id="packages"><div class="container">
+ <div class="section-head reveal"><div class="eyebrow" data-ar="الباقات" data-en="PACKAGES">الباقات</div><h2 data-ar="اختار الباقة اللي تشبهك." data-en="Pick the package that fits you.">اختار الباقة اللي تشبهك.</h2><p data-ar="كل باقة بتتظبط على المكان اللي عندك. السعر بيتحدد بعد ما أشوف المكان أو الصور." data-en="Every package is tailored to your space. The price is set after I see the site or the photos.">كل باقة بتتظبط على المكان اللي عندك. السعر بيتحدد بعد ما أشوف المكان أو الصور.</p></div>
+ <div class="cmp-wrap">
+  <table class="cmp">
+   <thead><tr>
+    <th class="cmp-row-h" data-ar="اللي بتشمله" data-en="What's included">اللي بتشمله</th>
+    <th><span data-ar="شقة أو بيت" data-en="Apartment / Home">شقة أو بيت</span></th>
+    <th class="is-featured"><span data-ar="محل أو مكتب" data-en="Shop / Office">محل أو مكتب</span><i data-ar="الأكثر طلباً" data-en="Most requested">الأكثر طلباً</i></th>
+    <th><span data-ar="شركة أو فيلا" data-en="Company / Villa">شركة أو فيلا</span></th>
+   </tr></thead>
+   <tbody>
+    <tr><td data-ar="الكاميرات" data-en="Cameras">الكاميرات</td>
+     <td data-ar="حسب مساحة المكان" data-en="Sized to the space">حسب مساحة المكان</td>
+     <td class="is-featured" data-ar="المداخل والكاشير" data-en="Entrances and the till">المداخل والكاشير</td>
+     <td data-ar="كل المداخل" data-en="Every entrance">كل المداخل</td></tr>
+    <tr><td data-ar="الشبكة والواي فاي" data-en="Network & Wi-Fi">الشبكة والواي فاي</td>
+     <td data-ar="تغطية كل الأوض" data-en="Every room covered">تغطية كل الأوض</td>
+     <td class="is-featured" data-ar="شبكة للمكتب" data-en="Office network">شبكة للمكتب</td>
+     <td data-ar="شبكة كاملة بتوزيع منظم" data-en="Full network, neatly distributed">شبكة كاملة بتوزيع منظم</td></tr>
+    <tr><td data-ar="التسجيل والمتابعة" data-en="Recording & viewing">التسجيل والمتابعة</td>
+     <td data-ar="متابعة من الموبايل" data-en="View from your phone">متابعة من الموبايل</td>
+     <td class="is-featured" data-ar="تسجيل + متابعة" data-en="Recording + viewing">تسجيل + متابعة</td>
+     <td data-ar="تسجيل مركزي" data-en="Central recording">تسجيل مركزي</td></tr>
+    <tr><td data-ar="البصمة والحضور" data-en="Access & attendance">البصمة والحضور</td>
+     <td class="dash">—</td>
+     <td class="is-featured" data-ar="للموظفين" data-en="For staff">للموظفين</td>
+     <td data-ar="بصمة وإنتركم وطابعات" data-en="Access, intercoms, printers">بصمة وإنتركم وطابعات</td></tr>
+    <tr><td data-ar="التركيب والضبط" data-en="Installation & setup">التركيب والضبط</td>
+     <td class="yes">✓</td>
+     <td class="is-featured yes">✓</td>
+     <td class="yes">✓</td></tr>
+    <tr><td data-ar="دعم بعد التركيب" data-en="Support after handover">دعم بعد التركيب</td>
+     <td class="dash">—</td>
+     <td class="is-featured dash">—</td>
+     <td class="yes">✓</td></tr>
+   </tbody>
+   <tfoot><tr><td class="cmp-row-h" data-ar="السعر" data-en="Price">السعر</td>
+     <td data-ar="بعد المعاينة" data-en="After a site visit">بعد المعاينة</td>
+     <td class="is-featured" data-ar="بعد المعاينة" data-en="After a site visit">بعد المعاينة</td>
+     <td data-ar="بعد المعاينة" data-en="After a site visit">بعد المعاينة</td></tr>
+    <tr><td class="cmp-row-h"></td>
+     <td><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف تكلفة باقة شقة أو بيت." data-ar="اطلب عرض سعر" data-en="Request a quote">اطلب عرض سعر</a></td>
+     <td class="is-featured"><a class="btn btn-primary btn-sm" href="#" data-wa="عايز أعرف تكلفة باقة محل أو مكتب." data-ar="اطلب عرض سعر" data-en="Request a quote">اطلب عرض سعر</a></td>
+     <td><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف تكلفة باقة شركة أو فيلا." data-ar="اطلب عرض سعر" data-en="Request a quote">اطلب عرض سعر</a></td></tr>
+   </tfoot>
+  </table>
+ </div>
+</div></section>
+
+<section class="section" id="about"><div class="container about-grid">
+ <div class="about-photo reveal"><img src="about.jpg" alt="" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace(/\.jpg$/,'.png');}else{this.remove();}"><div class="photo-placeholder"><div><div class="avatar">ف</div><strong data-ar="صورتك الشخصية أو صورة أثناء العمل" data-en="Your portrait or a photo at work">صورتك الشخصية أو صورة أثناء العمل</strong><small data-ar="حط ملف اسمه about.jpg" data-en="Add a file named about.jpg">حط ملف اسمه about.jpg</small></div></div></div>
+ <div class="about-copy reveal"><div class="eyebrow" data-ar="نبذة عني" data-en="A LITTLE ABOUT ME">نبذة عني</div><h2 data-ar="أنا فيلو.&lt;br&gt;مهتم بالتفاصيل قبل التوصيلات." data-en="I'm Filo.&lt;br&gt;Details matter as much as connections.">أنا فيلو.<br>مهتم بالتفاصيل قبل التوصيلات.</h2><p data-ar="بقدم حلول الشبكات وكاميرات المراقبة وتقنية المعلومات، مع تركيز على إن التنفيذ يكون منظم، مفهوم، وسهل في الاستخدام والصيانة." data-en="I work across networking, CCTV and IT, focusing on installations that are organized, understandable, and easy to use and maintain.">بقدم حلول الشبكات وكاميرات المراقبة وتقنية المعلومات، مع تركيز على إن التنفيذ يكون منظم، مفهوم، وسهل في الاستخدام والصيانة.</p><p data-ar="هدفي إن كل جزء في النظام يؤدي وظيفته بكفاءة، وإنك تكون فاهم اللي اتنفذ وإزاي تستفيد منه." data-en="My goal is to make every part of the system work reliably — and make sure you understand what has been installed and how to use it.">هدفي إن كل جزء في النظام يؤدي وظيفته بكفاءة، وإنك تكون فاهم اللي اتنفذ وإزاي تستفيد منه.</p><div class="tags"><span class="tag">Networking</span><span class="tag">CCTV</span><span class="tag">IT Support</span><span class="tag">Infrastructure</span></div></div>
+</div></section>
+
+<section class="section" id="faq"><div class="container">
+ <div class="section-head reveal"><div class="eyebrow" data-ar="أسئلة متكررة" data-en="FAQ">أسئلة متكررة</div><h2 data-ar="الأسئلة اللي بتتكرر." data-en="The questions people ask.">الأسئلة اللي بتتكرر.</h2></div>
+ <div class="faq reveal">
+  <details><summary data-ar="التركيب بياخد قد إيه؟" data-en="How long does installation take?">التركيب بياخد قد إيه؟</summary><p data-ar="شقة أو محل صغير عادة يوم واحد. المكان الكبير أو الشركة ممكن يومين أو تلاتة حسب عدد النقاط والكاميرات. بحددلك المدة قبل ما أبدأ." data-en="A flat or small shop is usually one day. A larger site or office can take two or three days depending on the number of points and cameras. I confirm the timeline before starting.">شقة أو محل صغير عادة يوم واحد. المكان الكبير أو الشركة ممكن يومين أو تلاتة حسب عدد النقاط والكاميرات. بحددلك المدة قبل ما أبدأ.</p></details>
+  <details><summary data-ar="فيه ضمان؟" data-en="Is there a warranty?">فيه ضمان؟</summary><p data-ar="أيوه. ضمان على التركيب نفسه، وضمان الشركة على الأجهزة. وبعد التركيب لو حصلت مشكلة، أنا موجود." data-en="Yes. A warranty on the installation itself, plus the manufacturer's warranty on the equipment. And if something goes wrong after installation, I'm reachable.">أيوه. ضمان على التركيب نفسه، وضمان الشركة على الأجهزة. وبعد التركيب لو حصلت مشكلة، أنا موجود.</p></details>
+  <details><summary data-ar="إنت اللي بتجيب الأجهزة ولا أنا؟" data-en="Do you supply the equipment or do I?">إنت اللي بتجيب الأجهزة ولا أنا؟</summary><p data-ar="الاتنين متاحين. الأسهل إني أجيبها، عشان تبقى متوافقة مع بعضها ومضمونة. لو عندك أجهزة جاهزة، بركّبها برضه." data-en="Both work. It's easier if I supply them, so everything is compatible and covered. If you already have equipment, I'll install that too.">الاتنين متاحين. الأسهل إني أجيبها، عشان تبقى متوافقة مع بعضها ومضمونة. لو عندك أجهزة جاهزة، بركّبها برضه.</p></details>
+  <details><summary data-ar="بتشتغل فين؟" data-en="Where do you work?">بتشتغل فين؟</summary><p data-ar="القاهرة والجيزة. ولو المكان بعيد، بنتفق على حاجة تناسبنا." data-en="Cairo and Giza. For locations further out, we can agree on something that works.">القاهرة والجيزة. ولو المكان بعيد، بنتفق على حاجة تناسبنا.</p></details>
+  <details><summary data-ar="أقدر أتابع الكاميرات من بره البلد؟" data-en="Can I view the cameras from abroad?">أقدر أتابع الكاميرات من بره البلد؟</summary><p data-ar="أيوه. بظبطلك المتابعة على موبايلك، وتشوف الكاميرات من أي مكان فيه إنترنت." data-en="Yes. I set up viewing on your phone so you can see the cameras from anywhere with internet.">أيوه. بظبطلك المتابعة على موبايلك، وتشوف الكاميرات من أي مكان فيه إنترنت.</p></details>
+ </div>
+</div></section>
+
+<section class="section" id="contact"><div class="container"><div class="contact reveal"><div><div class="eyebrow" data-ar="خلينا نتكلم" data-en="LET'S TALK">خلينا نتكلم</div><h2 data-ar="عندك مشروع في بالك؟" data-en="Have a project in mind?">عندك مشروع في بالك؟</h2><p data-ar="احكيلي محتاج إيه، ونبدأ نحدد الحل المناسب." data-en="Tell me what you need, and let's find the right solution.">احكيلي محتاج إيه، ونبدأ نحدد الحل المناسب.</p></div><a class="btn btn-primary" href="#" data-wa="السلام عليكم، عايز أعرف تكلفة تركيب أو صيانة." data-ar="تواصل عبر واتساب ↖" data-en="Contact on WhatsApp ↗">تواصل عبر واتساب ↖</a></div></div></section>
+</main>
+
+<div class="wa-bar"><a class="btn btn-primary" href="#" data-wa="السلام عليكم، عايز أعرف تكلفة تركيب أو صيانة." data-ar="كلّمني على واتساب" data-en="Message me on WhatsApp">كلّمني على واتساب</a></div>
+
+<footer><div class="container footer-inner"><span data-ar="© 2026 فيلو. جميع الحقوق محفوظة." data-en="© 2026 Filo. All rights reserved.">© 2026 فيلو. جميع الحقوق محفوظة.</span><span data-ar="صُمم باهتمام بالتفاصيل." data-en="Designed with attention to detail.">صُمم باهتمام بالتفاصيل.</span><span class="ver" title="نسخة الموقع">v4-1</span></div></footer>
+
+
+<div class="lb" id="lb"><button class="lb-x" aria-label="close">&times;</button><img alt=""></div>
+<a class="wa-float" href="#" data-wa="السلام عليكم، عايز أعرف تكلفة تركيب أو صيانة.">
+ <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.8-.6-3.1-1.3-5.1-4.4-5.2-4.6-.2-.2-1.3-1.7-1.3-3.3 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3.1.2.1.7-.1 1.4z"/></svg>
+ <span data-ar="كلّمني على واتساب" data-en="WhatsApp me">كلّمني على واتساب</span>
+</a>
+
+<script>
+/* ═══ Filo — الكود (v4-1) ═══ */
+/* ══════════════════════════════════════════════════════════════
+   الإعدادات — غيّر من هنا وبس
+   ══════════════════════════════════════════════════════════════ */
+
+var WHATSAPP = '201000000000';   // ← رقم الواتساب. من غير + ومن غير مسافات. مثال: 201234567890
+
+/* ⚠️ إيميل استقبال آراء العملاء — بدّل السطر ده وبس.
+   لحد ما تحط إيميل حقيقي، زرار الإرسال بيفضل مقفول ومحدش هيقدر يبعت.
+   مثال: var REVIEW_EMAIL = 'name@gmail.com'; */
+var REVIEW_EMAIL = 'folfolfacebook@gmail.com';
+
+/* ══════════════════════════════════════════════════════════════
+   تحت السطر ده كود. متغيّرش فيه.
+   ══════════════════════════════════════════════════════════════ */
+
+var root=document.documentElement;
+var themeBtn=document.getElementById('themeBtn');
+var langBtn=document.getElementById('langBtn');
+var menuBtn=document.getElementById('menuBtn');
+var mobilePanel=document.getElementById('mobilePanel');
+
+var lang = localStorage.getItem('filo-lang') || 'ar';
+var theme = localStorage.getItem('filo-theme') || 'dark';
+try{var qp=new URLSearchParams(location.search);
+  var ql=qp.get('lang'),qt=qp.get('theme');
+  if(ql==='ar'||ql==='en')lang=ql;
+  if(qt==='dark'||qt==='light')theme=qt;
+}catch(e){}
+
+function setTheme(value){
+  theme=value;
+  root.dataset.theme=value;
+  try{localStorage.setItem('filo-theme',value);}catch(e){}
+  themeBtn.textContent = value==='dark' ? '☼' : '☾';
+}
+
+function setLanguage(value){
+  lang=value;
+  root.lang=value;
+  root.dir = value==='ar' ? 'rtl' : 'ltr';
+  langBtn.textContent = value==='ar' ? 'EN' : 'عربي';
+  document.querySelectorAll('[data-ar][data-en]').forEach(function(el){
+    el.innerHTML = el.dataset[value];
+  });
+  document.querySelectorAll('[data-ar-ph][data-en-ph]').forEach(function(el){
+    el.setAttribute('placeholder', el.dataset[value+'Ph']);
+  });
+  try{localStorage.setItem('filo-lang',value);}catch(e){}
+}
+
+/* كل أزرار الواتساب بتاخد الرقم من فوق، والرسالة من data-wa */
+function applyWhatsApp(){
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    var msg = a.getAttribute('data-wa') || '';
+    a.href = 'https://wa.me/' + WHATSAPP + (msg ? '?text=' + encodeURIComponent(msg) : '');
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+}
+
+themeBtn.addEventListener('click',function(){ setTheme(theme==='dark'?'light':'dark'); });
+langBtn.addEventListener('click',function(){ setLanguage(lang==='ar'?'en':'ar'); });
+menuBtn.addEventListener('click',function(){ mobilePanel.classList.toggle('open'); });
+mobilePanel.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click',function(){ mobilePanel.classList.remove('open'); });
+});
+
+setTheme(theme);
+setLanguage(lang);
+applyWhatsApp();
+
+
+/* تكبير صورة الشغل لما تدوس عليها */
+var lbEl = document.getElementById('lb');
+var lbImg = lbEl ? lbEl.querySelector('img') : null;
+document.querySelectorAll('.project img').forEach(function(img){
+  img.addEventListener('click', function(){
+    if(!lbImg) return;
+    lbImg.src = img.src;
+    lbImg.alt = img.alt || '';
+    lbEl.classList.add('open');
+  });
+});
+if(lbEl){
+  lbEl.addEventListener('click', function(){ lbEl.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lbEl.classList.remove('open'); });
+}
+
+/* الحركات: كل قسم يظهر لما تنزل عليه */
+var revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.12});
+  revealEls.forEach(function(el){ observer.observe(el); });
+  /* أمان: أي حاجة لسه مخفية بعد ٣ ثواني تظهر */
+  setTimeout(function(){
+    revealEls.forEach(function(el){ el.classList.add('visible'); });
+  }, 3000);
+} else {
+  revealEls.forEach(function(el){ el.classList.add('visible'); });
+}
+
+/* ═══════════ v4 · شريط علوي + scroll spy ═══════════ */
+(function(){
+  var topbar=document.getElementById('topbar');
+  var navLinks=document.getElementById('navLinks');
+  var pill=document.getElementById('navPill');
+  var menuBtn=document.getElementById('menuBtn');
+  var panel=document.getElementById('mobilePanel');
+  if(!topbar) return;
+
+  var links=[].slice.call(document.querySelectorAll('#navLinks a[href^="#"]'));
+  var sections=links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+
+  function positionPill(){
+    if(!pill||!navLinks) return;
+    var act=navLinks.querySelector('a.active');
+    if(!act){ pill.style.opacity=0; return; }
+    var cr=navLinks.getBoundingClientRect(), ar=act.getBoundingClientRect();
+    if(!ar.width){ pill.style.opacity=0; return; }
+    pill.style.width=ar.width+'px';
+    pill.style.transform='translateX('+(ar.left-cr.left)+'px)';
+    pill.style.opacity=1;
+  }
+
+  function setActive(id){
+    links.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href')==='#'+id);
+    });
+    [].slice.call(document.querySelectorAll('#mobilePanel a')).forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href')==='#'+id);
+    });
+    positionPill();
+  }
+
+  var ticking=false;
+  function update(){
+    topbar.classList.toggle('is-compact', window.scrollY>26);
+    var mark=window.scrollY + topbar.offsetHeight + 110;
+    var current=null;
+    sections.forEach(function(s){ if(s && s.offsetTop<=mark) current=s; });
+    if(window.innerHeight+window.scrollY >= document.body.scrollHeight-6){
+      current=sections[sections.length-1];
+    }
+    setActive(current?current.id:'');
+  }
+  function onScroll(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){ ticking=false; update(); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',positionPill);
+
+  /* smooth scroll with header offset */
+  links.concat([].slice.call(document.querySelectorAll('.brand[href^="#"]'))).forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');
+      var el=id&&id.length>1?document.querySelector(id):null;
+      if(!el) return;
+      e.preventDefault();
+      var y=el.getBoundingClientRect().top+window.scrollY-(topbar.offsetHeight+14);
+      window.scrollTo({top:y<0?0:y,behavior:'smooth'});
+      history.replaceState(null,'',id);
+    });
+  });
+
+  /* menu */
+  if(menuBtn&&panel){
+    menuBtn.addEventListener('click',function(){
+      var open=panel.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded',open?'true':'false');
+      menuBtn.textContent=open?'✕':'☰';
+    });
+    panel.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){
+        panel.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+        menuBtn.textContent='☰';
+      });
+    });
+    document.addEventListener('click',function(e){
+      if(!panel.classList.contains('open')) return;
+      if(panel.contains(e.target)||menuBtn.contains(e.target)) return;
+      panel.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.textContent='☰';
+    });
+  }
+
+  /* keep the pill right after a language switch */
+  if(typeof window.setLanguage==='function'){
+    var orig=window.setLanguage;
+    window.setLanguage=function(v){
+      orig(v);
+      requestAnimationFrame(function(){ positionPill(); onScroll(); });
+      setTimeout(positionPill,120);
+    };
+  }
+  update();
+  window.addEventListener('load',function(){update();positionPill();});
+  document.fonts&&document.fonts.ready&&document.fonts.ready.then(positionPill);
+  setTimeout(function(){ onScroll(); positionPill(); },260);
+})();
+
+
+/* ══════════════════════════════════════════════════════════════
+   فورم إرسال الآراء (FormSubmit)
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  var form = document.getElementById('reviewForm');
+  if(!form) return;
+  var btn  = document.getElementById('rfSubmit');
+  var note = document.getElementById('rfNote');
+  var msg  = document.getElementById('rfMsg');
+  var stars= document.getElementById('rfStars');
+  var nameEl = form.querySelector('[name="name"]');
+  var textEl = form.querySelector('[name="review"]');
+
+  var TXT = {
+    ar:{noteOff:'الإرسال مش مفعّل لسه.',
+        noteOn:'بيوصل على إيميلي مباشرة، مش بينشر على الموقع.',
+        needName:'اكتب اسمك الأول.',
+        needText:'اكتب رأيك الأول.',
+        sending:'بيتبعت…',
+        ok:'وصلني رأيك، شكراً. هراجعه قبل ما ينشر.',
+        err:'مبعتش. جرّب تاني بعد شوية أو كلمني على واتساب.'},
+    en:{noteOff:'Sending is not enabled yet.',
+        noteOn:'It goes straight to my email, not published on the site.',
+        needName:'Please write your name first.',
+        needText:'Please write your review first.',
+        sending:'Sending…',
+        ok:'Got it, thank you. I will read it before publishing.',
+        err:'It did not send. Try again in a moment or message me on WhatsApp.'}
+  };
+  function t(k){ return TXT[lang][k] || TXT.ar[k]; }
+
+  var ready = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(REVIEW_EMAIL || '');
+  if(ready){
+    form.action = 'https://formsubmit.co/' + REVIEW_EMAIL;
+    btn.disabled = false;
+  }
+  function updateNote(){ if(note) note.textContent = ready ? t('noteOn') : t('noteOff'); }
+  function show(kind,text){
+    if(!msg) return;
+    msg.className = 'rf-msg show ' + kind;
+    msg.textContent = text;
+  }
+  function clearMsg(){ if(msg){ msg.className='rf-msg'; msg.textContent=''; } }
+  updateNote();
+
+  /* النجوم */
+  if(stars){
+    stars.addEventListener('change',function(e){
+      if(e.target && e.target.name==='rating') stars.dataset.value = e.target.value;
+    });
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    clearMsg();
+    var honeypot = form.querySelector('[name="_honey"]');
+    if(honeypot && honeypot.value){ show('ok', t('ok')); return; }   /* بوت */
+    if(!ready){ show('err', t('noteOff')); return; }
+    if(!nameEl.value.trim()){ show('err', t('needName')); nameEl.focus(); return; }
+    if(!textEl.value.trim()){ show('err', t('needText')); textEl.focus(); return; }
+
+    var picked = form.querySelector('input[name="rating"]:checked');
+    var payload = {
+      _subject: 'رأي جديد من الموقع',
+      _captcha: 'false',
+      _template: 'table',
+      name: nameEl.value.trim(),
+      job: (form.querySelector('[name="job"]').value || '').trim(),
+      rating: picked ? picked.value + ' / 5' : '—',
+      review: textEl.value.trim()
+    };
+
+    btn.disabled = true;
+    btn.textContent = t('sending');
+    show('ok', t('sending'));
+
+    fetch('https://formsubmit.co/ajax/' + REVIEW_EMAIL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(data){
+        if(data && String(data.success)==='true'){
+          form.reset();
+          if(stars) stars.removeAttribute('data-value');
+          show('ok', t('ok'));
+        } else {
+          show('err', t('err'));
+        }
+      })
+      .catch(function(){ show('err', t('err')); })
+      .then(function(){
+        btn.disabled = !ready;
+        btn.innerHTML = btn.dataset[lang] || btn.dataset.ar;
+      });
+  });
+
+  /* لو المستخدم بدّل اللغة، رسالة الفورم والملاحظة يتحدثوا */
+  if(typeof window.setLanguage==='function'){
+    var orig = window.setLanguage;
+    window.setLanguage = function(v){
+      orig(v);
+      updateNote();
+      if(msg && !msg.classList.contains('show')) clearMsg();
+      if(!btn.disabled) btn.innerHTML = btn.dataset[v] || btn.dataset.ar;
+    };
+  }
+})();
+</script>
+
+</body>
+</html>
