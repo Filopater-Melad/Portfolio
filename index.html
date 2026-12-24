@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.pcar-stage{display:block!important;height:auto!important;perspective:none!important}.pcard{position:relative!important;left:auto!important;top:auto!important;margin:0 auto 16px!important;width:min(560px,100%)!important;height:340px!important;transform:none!important;opacity:1!important}.pcar-nav,.pcar-dots{display:none!important}</style></noscript>
 <style>
 /* ═══ Filo — التصميم (v4-1) ═══ */
 :root{
@@ -37,7 +38,7 @@
   --accent:#7F4DF7;--accent2:#6D7BFF;--accent-ink:#ffffff;--accent-text:#A78BFA;
   --shadow:0 28px 80px rgba(0,0,0,.35);--header:rgba(9,13,22,.78);
   --grid:rgba(255,255,255,.045);--chip:rgba(139,92,246,.12);--word:rgba(255,255,255,.10);--word-line:rgba(255,255,255,.18);--fade-dir:left;
-  --radius:24px;
+  --radius:24px;--mq-stroke:rgba(255,255,255,.46);--mq-fill:rgba(255,255,255,.22);
 }
 html[data-theme="light"]{
   color-scheme:light;
@@ -45,7 +46,7 @@ html[data-theme="light"]{
   --text:#172219;--muted:#637267;--line:rgba(23,34,25,.12);
   --accent:#E7B84E;--accent2:#C98A2E;--accent-ink:#231A05;--accent-text:#8A6414;
   --shadow:0 24px 65px rgba(30,55,35,.11);--header:rgba(244,246,243,.82);
-  --grid:rgba(23,34,25,.055);--chip:rgba(231,184,78,.16);--word:rgba(23,34,25,.10);--word-line:rgba(23,34,25,.16);--fade-dir:right;
+  --grid:rgba(23,34,25,.055);--chip:rgba(231,184,78,.16);--mq-stroke:rgba(23,34,25,.32);--mq-fill:rgba(23,34,25,.16);--word:rgba(23,34,25,.10);--word-line:rgba(23,34,25,.16);--fade-dir:right;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:hidden}
@@ -124,17 +125,81 @@ h2{font-size:clamp(30px,4vw,45px);line-height:1.25;font-weight:800;letter-spacin
 .product p{font-size:13px;color:var(--muted);flex:1}
 .product .btn{align-self:flex-start}
 
-/* ---------- projects ---------- */
+/* ---------- projects · 3D carousel ---------- */
 .projects-section{background:var(--bg2);border-block:1px solid var(--line)}
-.projects{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:250px;gap:15px}
-.project{position:relative;border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);isolation:isolate}
-.project:first-child{grid-row:span 1}
-.project img{width:100%;height:100%;object-fit:cover;transition:transform .65s;position:absolute;inset:0;z-index:1}
-.project:hover img{transform:scale(1.07)}
-.project-placeholder{height:100%;display:grid;place-items:center;color:var(--muted);background:linear-gradient(145deg,var(--panel),var(--panel2));font-size:14px}
-.project-placeholder span{font-size:38px;color:var(--accent-text);display:block;text-align:center}
-.project-label{position:absolute;inset:auto 0 0;padding:38px 18px 17px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:14px;font-weight:700;z-index:2}
-.project-label small{display:block;font-weight:400;opacity:.78;font-size:11px}
+.pcar{position:relative;overflow:hidden;--pcar-h:520px;--pcar-step:62%;--pcar-rot:26deg;--pcar-fade:.45}
+.pcar-stage{position:relative;height:var(--pcar-h);perspective:1500px;perspective-origin:50% 45%;touch-action:pan-y}
+.pcard{position:absolute;top:0;left:50%;width:min(560px,74%);height:100%;margin-left:calc(min(560px,74%) / -2);border-radius:26px;overflow:hidden;background:var(--panel);border:1px solid var(--line);isolation:isolate;cursor:grab;
+  transition:transform .62s cubic-bezier(.22,.61,.36,1),opacity .5s,filter .5s,box-shadow .5s;will-change:transform;transform-style:preserve-3d;backface-visibility:hidden}
+.pcard.is-active{cursor:grab;box-shadow:var(--shadow)}
+.pcard:not(.is-active){cursor:pointer}
+.pcard.dragging{transition:none}
+.pcard-media{position:absolute;inset:0;z-index:0;background:linear-gradient(150deg,var(--panel),var(--panel2))}
+.pcard-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;transition:transform .7s}
+.pcard.is-active:hover .pcard-media img{transform:scale(1.05)}
+.pcard-ph{position:absolute;inset:0;display:grid;place-items:center;z-index:1;
+  background:
+    radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 55%),
+    radial-gradient(circle at 78% 82%,color-mix(in srgb,var(--accent2) 14%,transparent),transparent 58%),
+    linear-gradient(150deg,var(--panel),var(--panel2))}
+.pcard-ph::before{content:"";position:absolute;inset:14px;border-radius:18px;border:1px dashed color-mix(in srgb,var(--accent) 26%,var(--line))}
+.pcard-ph svg{width:64px;height:64px;stroke:color-mix(in srgb,var(--accent-text) 72%,transparent);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.pcard-shade{position:absolute;inset:auto 0 0;height:58%;z-index:3;background:linear-gradient(transparent,rgba(4,6,12,.82))}
+.pcard:not(.has-img) .pcard-shade{display:none}
+.pcard:not(.has-img) .pcard-label{color:var(--text)}
+.pcard:not(.has-img) .pcard-label small{opacity:.6}
+.pcard-label{position:absolute;inset:auto 0 0;z-index:4;padding:0 22px 20px;color:#fff;font-size:16px;font-weight:800;letter-spacing:-.2px}
+.pcard-label small{display:block;font-weight:400;opacity:.8;font-size:12px;margin-top:2px}
+.pcar-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.pcar-btn{width:52px;height:52px;flex:0 0 auto;direction:ltr;unicode-bidi:isolate;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .2s,border-color .2s,background .2s}
+.pcar-btn:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));transform:translateY(-2px)}
+.pcar-btn:disabled{opacity:.4;cursor:default;transform:none}
+.pcar-meta{min-width:190px;text-align:center;line-height:1.35}
+.pcar-count{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;letter-spacing:.06em;color:var(--text)}
+.pcar-count i{font-style:normal;opacity:.45;margin:0 3px}
+.pcar-name{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.pcar-dots{display:flex;justify-content:center;gap:7px;margin-top:16px}
+.pcar-dot{width:7px;height:7px;border-radius:99px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .3s,background .3s}
+.pcar-dot.is-active{width:22px;background:var(--accent-text)}
+/* mobile: native finger swipe + scroll-snap */
+@media(max-width:760px){
+  .pcar{--pcar-h:auto;--pcar-step:0}
+  .pcar-stage{height:auto;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;perspective:none;padding:4px 0 6px;scrollbar-width:none}
+  .pcar-stage::-webkit-scrollbar{display:none}
+  .pcard{position:relative;left:auto;top:auto;margin-left:0;flex:0 0 84%;height:auto;aspect-ratio:4/3.35;transform:none!important;opacity:1!important;filter:none!important;scroll-snap-align:center;cursor:pointer}
+  .pcar-nav{gap:12px;margin-top:16px}
+  .pcar-btn{width:46px;height:46px}
+  .pcar-meta{min-width:0}
+}
+/* ---------- giant marquee words ---------- */
+.mq{position:relative;padding:30px 0 34px;overflow:hidden;background:var(--bg);border-block:1px solid var(--line);user-select:none;direction:ltr}
+.mq-row{display:flex;width:max-content;gap:0;will-change:transform}
+.mq-row--a{animation:mq-a 34s linear infinite}
+.mq-row--b{animation:mq-b 42s linear infinite;margin-top:2px}
+.mq-track{display:flex;align-items:center;flex:0 0 auto}
+.mq-w{font-size:clamp(42px,8.4vw,104px);font-weight:800;letter-spacing:-.02em;line-height:1.34;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1.9px var(--mq-stroke)}
+.mq-w--fill{color:var(--mq-fill);-webkit-text-stroke:0}
+.mq-sep{font-size:clamp(26px,4.6vw,58px);line-height:1;margin:0 clamp(18px,3vw,42px);color:color-mix(in srgb,var(--accent) 55%,transparent)}
+@keyframes mq-a{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mq-b{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:760px){.mq{padding:24px 0}.mq-w{font-size:clamp(34px,11vw,58px)}}
+/* ---------- word-by-word reveal ---------- */
+.wsplit .w{display:inline-block;opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--wi,0) * 42ms);will-change:opacity,transform}
+.wsplit.in .w{opacity:1;transform:translateY(0)}
+/* ---------- proof numbers ---------- */
+.stats{padding:0}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{padding:34px 26px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,var(--panel),var(--panel2));text-align:center}
+.stat b{display:block;font-size:clamp(38px,5.2vw,60px);font-weight:800;line-height:1;letter-spacing:-2px;color:var(--text);font-variant-numeric:tabular-nums}
+.stat b span{color:var(--accent-text)}
+.stat small{display:block;margin-top:12px;font-size:13.5px;color:var(--muted)}
+@media(max-width:760px){.stats-grid{grid-template-columns:1fr;gap:10px}.stat{padding:26px 20px}}
+@media(prefers-reduced-motion:reduce){
+  .mq-row--a,.mq-row--b{animation:none}
+  .wsplit .w{opacity:1;transform:none;transition:none}
+  .pcard{transition:none}
+}
 
 /* ---------- packages ---------- */
 .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -213,8 +278,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
  .hero-grid{gap:38px}.services{grid-template-columns:repeat(2,1fr)}
  .products{grid-template-columns:repeat(2,1fr)}
  .packages{grid-template-columns:1fr}
- .nav-links{gap:15px}.projects{grid-template-columns:1fr 1fr}
- .project:first-child{grid-row:span 1}
+ .nav-links{gap:15px}
 }
 @media(max-width:700px){
  .container{width:min(100% - 32px,560px)}
@@ -228,7 +292,6 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
  .services{grid-template-columns:1fr 1fr;gap:10px}
  .service-card{padding:20px 16px;min-height:220px}
  .products{grid-template-columns:1fr;gap:10px}
- .projects{grid-template-columns:1fr 1fr;grid-auto-rows:180px;gap:10px}
  .about-grid{grid-template-columns:1fr;gap:35px}
  .about-photo{max-width:350px;width:100%;margin:auto}
  .contact{padding:30px 23px;flex-direction:column;align-items:flex-start}
@@ -240,7 +303,6 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 @media(max-width:420px){
  h1{font-size:40px}.services{grid-template-columns:1fr}
  .service-card{min-height:auto}
- .projects{grid-template-columns:1fr;grid-auto-rows:210px}
  .metrics{gap:20px}
  .metric strong{font-size:22px}
  .brand small{font-size:10px}
@@ -380,9 +442,10 @@ html[data-theme="light"] .step{border-color:rgba(26,35,24,.10)}
 html[data-theme="light"] .service-card:hover,
 html[data-theme="light"] .product:hover,
 html[data-theme="light"] .package:hover{box-shadow:0 22px 46px rgba(48,62,38,.14)}
-html[data-theme="light"] .project-placeholder{background:linear-gradient(150deg,#f6f0e3,#ece4d3);color:#6c7a63}
-html[data-theme="light"] .project-placeholder span{color:var(--accent-text)}
-html[data-theme="light"] .project-label{background:linear-gradient(transparent,rgba(16,26,12,.82))}
+html[data-theme="light"] .pcard{border-color:rgba(26,35,24,.12)}
+html[data-theme="light"] .pcard-ph{background:radial-gradient(circle at 30% 20%,rgba(231,184,78,.22),transparent 55%),radial-gradient(circle at 78% 82%,rgba(201,138,46,.16),transparent 58%),linear-gradient(150deg,#fbf6ea,#efe7d6)}
+html[data-theme="light"] .pcard-shade{background:linear-gradient(transparent,rgba(16,26,12,.8))}
+html[data-theme="light"] .pcar-btn{background:var(--panel)}
 html[data-theme="light"] .contact{background:radial-gradient(circle at 90% 0%,rgba(231,184,78,.30),transparent 46%),var(--panel)}
 html[data-theme="light"] .cmp .is-featured{background:rgba(231,184,78,.10)}
 html[data-theme="light"] .faq details{background:var(--panel)}
@@ -500,6 +563,13 @@ html[data-theme="light"] .cut-img--light{display:block}
   .quote{flex:0 0 min(84%,330px);scroll-snap-align:center}
 }
 
+/* ═══ عدد الآراء + الكروت التجريبية ═══ */
+.quotes-count{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:5px 13px;
+  border:1px solid var(--line);border-radius:999px;background:var(--chip);
+  font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.2px}
+.quotes-count[hidden]{display:none}
+.quotes-track.has-real .quote--demo{display:none}
+
 /* ---------- فورم إرسال رأي ---------- */
 .review-box{margin-top:26px;padding:26px 26px 22px;border:1px solid var(--line);border-radius:24px;
   background:linear-gradient(150deg,var(--panel),var(--panel2));transition:border-color .28s,box-shadow .28s}
@@ -571,13 +641,9 @@ html[data-theme="light"] .rf-msg.err{color:#a8321f}
        about.jpg    ← صورتك في قسم "من أنا"
        preview.jpg  ← الصورة اللي بتظهر لما تبعته لينك على واتساب أو فيسبوك
 
-     صور الأعمال (قسم "الأعمال"): الخمس كروت فاضية دلوقتي وبتوري إطار منقّط.
-     لما يكون عندك صورة، حطها في نفس الفولدر باسم work-1.jpg (و work-2.jpg ... لخ)
-     وافتح الكارت اللي عايزها فيه وضيف السطر ده جوه <article class="project reveal"> قبل <div class="project-placeholder">:
-
-       <img src="work-1.jpg" alt="" loading="lazy">
-
-     الصورة هتغطي الإطار المنقّط تلقائيًا.
+     صور الأعمال (قسم "الأعمال"): الكاروسيل بيدوّر على work-1.jpg … work-5.jpg
+     لو الصورة موجودة بتظهر، ولو مش موجودة بيظهر إطار محايد بدل الصورة.
+     عشان تضيف صورة: حطها في نفس الفولدر باسم work-1.jpg (و work-2.jpg … لخ).
 
      اسمك في الهيدر مكتوب في السطر اللي فيه <span>Filo</span>
      وعنوان الصفحة مكتوب فوق في <title>
@@ -673,13 +739,75 @@ html[data-theme="light"] .rf-msg.err{color:#a8321f}
 </div></section>
 
 <section class="section projects-section" id="projects"><div class="container">
- <div class="section-head reveal"><div class="eyebrow" data-ar="مختارات من الأعمال" data-en="SELECTED WORK">مختارات من الأعمال</div><h2 data-ar="الشغل الحقيقي&lt;br&gt;يتكلم عن نفسه." data-en="Real work&lt;br&gt;speaks for itself.">الشغل الحقيقي<br>يتكلم عن نفسه.</h2><p data-ar="استبدل المساحات دي بصور من التركيبات والمشاريع اللي نفذتها." data-en="Replace these spaces with photos from your installations and projects.">استبدل المساحات دي بصور من التركيبات والمشاريع اللي نفذتها.</p></div>
- <div class="projects">
-  <article class="project reveal"><div class="project-placeholder"><div><span>▧</span><small data-ar="أضف صورة work-1.jpg" data-en="Add work-1.jpg">أضف صورة work-1.jpg</small></div></div><div class="project-label" data-ar="أنظمة كاميرات مراقبة&lt;small&gt;تركيب • إعداد • ربط&lt;/small&gt;" data-en="CCTV installation&lt;small&gt;Installation • Setup • Integration&lt;/small&gt;">أنظمة كاميرات مراقبة<small>تركيب • إعداد • ربط</small></div></article>
-  <article class="project reveal"><div class="project-placeholder"><div><span>⌁</span><small data-ar="أضف صورة work-2.jpg" data-en="Add work-2.jpg">أضف صورة work-2.jpg</small></div></div><div class="project-label" data-ar="بنية شبكات&lt;small&gt;تأسيس • تنظيم&lt;/small&gt;" data-en="Network infrastructure&lt;small&gt;Setup • Organization&lt;/small&gt;">بنية شبكات<small>تأسيس • تنظيم</small></div></article>
-  <article class="project reveal"><div class="project-placeholder"><div><span>▣</span><small data-ar="أضف صورة work-3.jpg" data-en="Add work-3.jpg">أضف صورة work-3.jpg</small></div></div><div class="project-label" data-ar="تجهيزات IT&lt;small&gt;أجهزة • صيانة&lt;/small&gt;" data-en="IT solutions&lt;small&gt;Devices • Maintenance&lt;/small&gt;">تجهيزات IT<small>أجهزة • صيانة</small></div></article>
-  <article class="project reveal"><div class="project-placeholder"><div><span>⌘</span><small data-ar="أضف صورة work-4.jpg" data-en="Add work-4.jpg">أضف صورة work-4.jpg</small></div></div><div class="project-label" data-ar="أنظمة متكاملة&lt;small&gt;ربط • اختبار&lt;/small&gt;" data-en="Integrated systems&lt;small&gt;Integration • Testing&lt;/small&gt;">أنظمة متكاملة<small>ربط • اختبار</small></div></article>
-  <article class="project reveal"><div class="project-placeholder"><div><span>◉</span><small data-ar="أضف صورة work-5.jpg" data-en="Add work-5.jpg">أضف صورة work-5.jpg</small></div></div><div class="project-label" data-ar="حلول مراقبة&lt;small&gt;تغطية • متابعة&lt;/small&gt;" data-en="Security solutions&lt;small&gt;Coverage • Monitoring&lt;/small&gt;">حلول مراقبة<small>تغطية • متابعة</small></div></article>
+ <div class="section-head reveal"><div class="eyebrow" data-ar="مختارات من الأعمال" data-en="SELECTED WORK">مختارات من الأعمال</div><h2 data-ar="الشغل الحقيقي&lt;br&gt;يتكلم عن نفسه." data-en="Real work&lt;br&gt;speaks for itself.">الشغل الحقيقي<br>يتكلم عن نفسه.</h2><p data-ar="اسحب بالماوس أو بإيدك — من أول الكابل لآخر كاميرا." data-en="Drag with the mouse or your finger — from the first cable to the last camera.">اسحب بالماوس أو بإيدك — من أول الكابل لآخر كاميرا.</p></div>
+
+ <div class="pcar reveal" id="pcar">
+  <div class="pcar-stage" id="pcarStage" role="group" aria-roledescription="carousel" aria-label="الأعمال" tabindex="0">
+   <article class="pcard project" data-i="0">
+    <div class="pcard-media"><div class="pcard-ph"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="26" height="22" rx="4"/><circle cx="19" cy="24" r="5"/><path d="M32 20l10-4v16l-10-4"/></svg></div><img data-src="work-1.jpg" alt="" loading="lazy"></div>
+    <div class="pcard-shade"></div>
+    <div class="pcard-label" data-ar="أنظمة كاميرات مراقبة&lt;small&gt;تركيب • إعداد • ربط&lt;/small&gt;" data-en="CCTV installation&lt;small&gt;Installation • Setup • Integration&lt;/small&gt;">أنظمة كاميرات مراقبة<small>تركيب • إعداد • ربط</small></div>
+   </article>
+   <article class="pcard project" data-i="1">
+    <div class="pcard-media"><div class="pcard-ph"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="30" width="10" height="9" rx="2"/><rect x="19" y="30" width="10" height="9" rx="2"/><rect x="33" y="30" width="10" height="9" rx="2"/><path d="M10 30V19h28v11M24 19V9M24 9h10"/></svg></div><img data-src="work-2.jpg" alt="" loading="lazy"></div>
+    <div class="pcard-shade"></div>
+    <div class="pcard-label" data-ar="بنية شبكات&lt;small&gt;تأسيس • تنظيم&lt;/small&gt;" data-en="Network infrastructure&lt;small&gt;Setup • Organization&lt;/small&gt;">بنية شبكات<small>تأسيس • تنظيم</small></div>
+   </article>
+   <article class="pcard project" data-i="2">
+    <div class="pcard-media"><div class="pcard-ph"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="22" rx="3"/><path d="M18 40h12M24 32v8"/></svg></div><img data-src="work-3.jpg" alt="" loading="lazy"></div>
+    <div class="pcard-shade"></div>
+    <div class="pcard-label" data-ar="تجهيزات IT&lt;small&gt;أجهزة • صيانة&lt;/small&gt;" data-en="IT solutions&lt;small&gt;Devices • Maintenance&lt;/small&gt;">تجهيزات IT<small>أجهزة • صيانة</small></div>
+   </article>
+   <article class="pcard project" data-i="3">
+    <div class="pcard-media"><div class="pcard-ph"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="6"/><circle cx="9" cy="10" r="3.4"/><circle cx="39" cy="10" r="3.4"/><circle cx="9" cy="38" r="3.4"/><circle cx="39" cy="38" r="3.4"/><path d="M11.5 12.5l7 6.5M36.5 12.5l-7 6.5M11.5 35.5l7-6.5M36.5 35.5l-7-6.5"/></svg></div><img data-src="work-4.jpg" alt="" loading="lazy"></div>
+    <div class="pcard-shade"></div>
+    <div class="pcard-label" data-ar="أنظمة متكاملة&lt;small&gt;ربط • اختبار&lt;/small&gt;" data-en="Integrated systems&lt;small&gt;Integration • Testing&lt;/small&gt;">أنظمة متكاملة<small>ربط • اختبار</small></div>
+   </article>
+   <article class="pcard project" data-i="4">
+    <div class="pcard-media"><div class="pcard-ph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8l14 6v10c0 9-6 14-14 16-8-2-14-7-14-16V14z"/><path d="M18 24l4 4 8-8"/></svg></div><img data-src="work-5.jpg" alt="" loading="lazy"></div>
+    <div class="pcard-shade"></div>
+    <div class="pcard-label" data-ar="حلول مراقبة&lt;small&gt;تغطية • متابعة&lt;/small&gt;" data-en="Security solutions&lt;small&gt;Coverage • Monitoring&lt;/small&gt;">حلول مراقبة<small>تغطية • متابعة</small></div>
+   </article>
+  </div>
+
+  <div class="pcar-nav">
+   <button class="pcar-btn" type="button" id="pcarPrev" aria-label="السابق">‹</button>
+   <div class="pcar-meta">
+    <b class="pcar-count"><span id="pcarNow">01</span><i>/</i><span id="pcarTotal">05</span></b>
+    <span class="pcar-name" id="pcarName"></span>
+   </div>
+   <button class="pcar-btn" type="button" id="pcarNext" aria-label="التالي">›</button>
+  </div>
+  <div class="pcar-dots" id="pcarDots"></div>
+ </div>
+</div></section>
+
+<!-- شريط الكلمات العملاقة — بين قسمين -->
+<div class="mq" aria-hidden="true">
+ <div class="mq-row mq-row--a"><div class="mq-track">
+  <span class="mq-w">شبكات</span><span class="mq-sep">•</span><span class="mq-w mq-w--fill">كاميرات</span><span class="mq-sep">•</span><span class="mq-w">IT</span><span class="mq-sep">•</span><span class="mq-w mq-w--fill">NETWORKS</span><span class="mq-sep">•</span><span class="mq-w">CCTV</span><span class="mq-sep">•</span>
+ </div><div class="mq-track" aria-hidden="true">
+  <span class="mq-w">شبكات</span><span class="mq-sep">•</span><span class="mq-w mq-w--fill">كاميرات</span><span class="mq-sep">•</span><span class="mq-w">IT</span><span class="mq-sep">•</span><span class="mq-w mq-w--fill">NETWORKS</span><span class="mq-sep">•</span><span class="mq-w">CCTV</span><span class="mq-sep">•</span>
+ </div></div>
+ <div class="mq-row mq-row--b"><div class="mq-track">
+  <span class="mq-w mq-w--fill">تركيب</span><span class="mq-sep">•</span><span class="mq-w">ضبط</span><span class="mq-sep">•</span><span class="mq-w mq-w--fill">دعم</span><span class="mq-sep">•</span><span class="mq-w">INSTALL</span><span class="mq-sep">•</span><span class="mq-w mq-w--fill">SETUP</span><span class="mq-sep">•</span>
+ </div><div class="mq-track" aria-hidden="true">
+  <span class="mq-w mq-w--fill">تركيب</span><span class="mq-sep">•</span><span class="mq-w">ضبط</span><span class="mq-sep">•</span><span class="mq-w mq-w--fill">دعم</span><span class="mq-sep">•</span><span class="mq-w">INSTALL</span><span class="mq-sep">•</span><span class="mq-w mq-w--fill">SETUP</span><span class="mq-sep">•</span>
+ </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     قسم أرقام الإثبات — مخفي دلوقتي
+     الأرقام كلها صفر ولسه مفيش أرقام حقيقية. الأرقام بتتغير من مكان واحد
+     بس: من المصفوفة STATS فوق في الـ JS (تدور على "أرقام الإثبات").
+     أول ما تحط أرقام حقيقية وتشيل display:none من السطر اللي تحت،
+     القسم يظهر والعدّاد يشتغل لوحده.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="section stats" id="stats" style="display:none"><div class="container">
+ <div class="stats-grid" id="statsGrid">
+  <div class="stat"><b data-count="0"><span>0</span></b><small data-ar="تركيبة اتنفذت" data-en="Installations done">تركيبة اتنفذت</small></div>
+  <div class="stat"><b data-count="0"><span>0</span></b><small data-ar="سنين خبرة" data-en="Years of experience">سنين خبرة</small></div>
+  <div class="stat"><b data-count="0"><span>0</span></b><small data-ar="عميل" data-en="Clients">عميل</small></div>
  </div>
 </div></section>
 
@@ -702,11 +830,16 @@ html[data-theme="light"] .rf-msg.err{color:#a8321f}
 
      لإضافة رأي جديد: انسخ <article class="quote reveal"> … </article> كامل
      (فيه كارت رابع جاهز تحت، مقفول بتعليق — شيل التعليق واملا البيانات).
+
+     الكروت دي كروت تجريبية: بتختفي أوتوماتيك أول ما يبقى فيه رأي حقيقي واحد في
+     الشيت، وترجع تظهر تاني لو الشيت فضى. عشان تمسحها خالص: امسح الـ article
+     بتاعتها من هنا (الكود مش محتاجها).
      ═══════════════════════════════════════════════════════════════════════ -->
 <section class="section quotes-section" id="quotes"><div class="container">
  <div class="section-head reveal">
   <div class="eyebrow" data-ar="توصيات" data-en="TESTIMONIALS">توصيات</div>
   <h2 data-ar="آراء العملاء" data-en="Client Reviews">آراء العملاء</h2>
+  <p class="quotes-count" id="quotesCount" hidden></p>
  </div>
  <div class="quotes-track">
   <article class="quote reveal">
@@ -745,7 +878,7 @@ html[data-theme="light"] .rf-msg.err{color:#a8321f}
   ── نهاية الكارت الرابع -->
  </div>
  <!-- ══════════ فورم إرسال رأي ══════════
-      الإيميل اللي بيتبعت عليه موجود في سطر واحد في أول الـ JS: REVIEW_EMAIL
+      لينك سكربت جوجل اللي الرأي بيتبعت عليه موجود في سطر واحد في أول الـ JS: SCRIPT_URL
       ══════════════════════════════════════ -->
  <div class="review-box reveal">
   <div class="review-box-head">
@@ -753,9 +886,6 @@ html[data-theme="light"] .rf-msg.err{color:#a8321f}
    <p data-ar="اشتغلت معايا؟ اكتب تجربتك هنا، وهتوصلني على طول." data-en="Worked with me? Write your experience here and it comes straight to me.">اشتغلت معايا؟ اكتب تجربتك هنا، وهتوصلني على طول.</p>
   </div>
   <form class="review-form" id="reviewForm" method="POST" novalidate>
-   <input type="hidden" name="_subject" value="رأي جديد من الموقع">
-   <input type="hidden" name="_captcha" value="false">
-   <input type="hidden" name="_template" value="table">
    <input type="text" name="_honey" class="rf-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
    <div class="rf-grid">
     <label class="rf-field">
@@ -877,10 +1007,14 @@ html[data-theme="light"] .rf-msg.err{color:#a8321f}
 
 var WHATSAPP = '201000000000';   // ← رقم الواتساب. من غير + ومن غير مسافات. مثال: 201234567890
 
-/* ⚠️ إيميل استقبال آراء العملاء — بدّل السطر ده وبس.
-   لحد ما تحط إيميل حقيقي، زرار الإرسال بيفضل مقفول ومحدش هيقدر يبعت.
-   مثال: var REVIEW_EMAIL = 'name@gmail.com'; */
-var REVIEW_EMAIL = 'folfolfacebook@gmail.com';
+/* ⚠️ آراء العملاء — لينك سكربت جوجل (Apps Script Web app).
+   بدّل السطر ده بلينك الـ /exec بعد ما تنشر السكربت (خطوة ٤ في ورقة التعليمات).
+   مثال: var SCRIPT_URL = 'https://script.google.com/macros/s/AKfy.../exec';
+   لحد ما تحط اللينك: زرار الإرسال بيفضل مقفول، والكروت التجريبية بتفضل زي ما هي. */
+var SCRIPT_URL = '';
+
+/* كام رأي يظهر على الصفحة (الأحدث الأول). */
+var REVIEWS_LIMIT = 6;
 
 /* ══════════════════════════════════════════════════════════════
    تحت السطر ده كود. متغيّرش فيه.
@@ -1083,41 +1217,152 @@ if ('IntersectionObserver' in window) {
 
 
 /* ══════════════════════════════════════════════════════════════
-   فورم إرسال الآراء (FormSubmit)
+   آراء العملاء — قراءة من جوجل شيت + إرسال رأي جديد
    ══════════════════════════════════════════════════════════════ */
 (function(){
+  var track = document.querySelector('#quotes .quotes-track');
+  if(!track) return;
+  var countEl = document.getElementById('quotesCount');
+  var url = String(SCRIPT_URL || '').trim();
+  var limit = Math.max(1, parseInt(REVIEWS_LIMIT, 10) || 6);
+  var shown = 0;
+
+  /* الكروت المكتوبة في الـ HTML = تجريبية. بتختفي أول ما يبقى فيه رأي حقيقي. */
+  [].slice.call(track.querySelectorAll('.quote')).forEach(function(el){
+    el.classList.add('quote--demo');
+  });
+
+  function stars(n){
+    n = Math.max(0, Math.min(5, parseInt(n, 10) || 0));
+    var out = '';
+    for(var i = 0; i < 5; i++) out += (i < n ? '★' : '☆');
+    return out;
+  }
+
+  /* كارت رأي بنفس كلاسات الكروت اللي في الصفحة */
+  function card(r){
+    var art = document.createElement('article');
+    art.className = 'quote reveal visible';
+
+    var rating = parseInt(r.rating, 10) || 0;
+    if(rating > 0){
+      var st = document.createElement('div');
+      st.className = 'quote-stars';
+      st.textContent = stars(rating);
+      st.setAttribute('aria-label', rating + ' / 5');
+      art.appendChild(st);
+    }
+
+    var txt = document.createElement('p');
+    txt.className = 'quote-text';
+    txt.textContent = String(r.review || '');
+    art.appendChild(txt);
+
+    var who = document.createElement('div');
+    who.className = 'quote-who';
+
+    var av = document.createElement('span');
+    av.className = 'quote-av';
+    av.setAttribute('aria-hidden', 'true');
+    av.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.4"/><path d="M5.6 19.2c1.5-3.1 3.9-4.6 6.4-4.6s4.9 1.5 6.4 4.6"/></svg>';
+    who.appendChild(av);
+
+    var meta = document.createElement('span');
+    var b = document.createElement('b');
+    b.textContent = String(r.name || '');
+    meta.appendChild(b);
+    var job = String(r.job || '').trim();
+    if(job){
+      var small = document.createElement('small');
+      small.textContent = job;
+      meta.appendChild(small);
+    }
+    who.appendChild(meta);
+    art.appendChild(who);
+    return art;
+  }
+
+  function setCount(n){
+    shown = n || 0;
+    if(!countEl) return;
+    if(!shown){ countEl.hidden = true; countEl.textContent = ''; return; }
+    countEl.hidden = false;
+    countEl.textContent = lang === 'ar'
+      ? (shown === 1 ? 'رأي واحد' : shown === 2 ? 'رأيان' : shown + ' آراء')
+      : (shown === 1 ? '1 review' : shown + ' reviews');
+  }
+
+  function render(list){
+    [].slice.call(track.querySelectorAll('.quote:not(.quote--demo)')).forEach(function(el){
+      el.parentNode.removeChild(el);
+    });
+    var items = (list || []).slice(0, limit);
+    if(items.length){
+      track.classList.add('has-real');
+      /* الأحدث الأول: بنحط من الآخر للأول فوق الكروت التجريبية */
+      for(var i = items.length - 1; i >= 0; i--){
+        track.insertBefore(card(items[i]), track.firstChild);
+      }
+    } else {
+      track.classList.remove('has-real');
+    }
+    setCount(items.length);
+  }
+
+  /* تحميل الآراء من السكربت */
+  function load(){
+    if(!url) return;
+    var joiner = url.indexOf('?') === -1 ? '?' : '&';
+    fetch(url + joiner + 't=' + Date.now(), {method:'GET', cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(data){
+        if(!data || data.ok !== true || !data.reviews) throw new Error('bad payload');
+        render(data.reviews);
+      })
+      .catch(function(){ /* فشل: نسيب الكروت اللي على الصفحة زي ما هي */ });
+  }
+
+  /* اللغة اتغيرت ← نص العدد يتحدث */
+  if(typeof window.setLanguage === 'function'){
+    var origCount = window.setLanguage;
+    window.setLanguage = function(v){
+      origCount(v);
+      setCount(shown);
+    };
+  }
+
+  load();
+
+  /* ── إرسال رأي جديد ── */
   var form = document.getElementById('reviewForm');
   if(!form) return;
   var btn  = document.getElementById('rfSubmit');
   var note = document.getElementById('rfNote');
   var msg  = document.getElementById('rfMsg');
-  var stars= document.getElementById('rfStars');
+  var starsEl = document.getElementById('rfStars');
   var nameEl = form.querySelector('[name="name"]');
   var textEl = form.querySelector('[name="review"]');
 
   var TXT = {
     ar:{noteOff:'الإرسال مش مفعّل لسه.',
-        noteOn:'بيوصل على إيميلي مباشرة، مش بينشر على الموقع.',
+        noteOn:'رأيك بيظهر على الصفحة على طول بعد ما تدوس إرسال.',
         needName:'اكتب اسمك الأول.',
         needText:'اكتب رأيك الأول.',
         sending:'بيتبعت…',
-        ok:'وصلني رأيك، شكراً. هراجعه قبل ما ينشر.',
+        ok:'شكراً! رأيك اتنشر. لو مش ظاهر تحت، اعمل ريفريش للصفحة.',
         err:'مبعتش. جرّب تاني بعد شوية أو كلمني على واتساب.'},
     en:{noteOff:'Sending is not enabled yet.',
-        noteOn:'It goes straight to my email, not published on the site.',
+        noteOn:'Your review appears on the page as soon as you send it.',
         needName:'Please write your name first.',
         needText:'Please write your review first.',
         sending:'Sending…',
-        ok:'Got it, thank you. I will read it before publishing.',
+        ok:'Thanks! Your review is live. Refresh the page if you do not see it below.',
         err:'It did not send. Try again in a moment or message me on WhatsApp.'}
   };
   function t(k){ return TXT[lang][k] || TXT.ar[k]; }
 
-  var ready = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(REVIEW_EMAIL || '');
-  if(ready){
-    form.action = 'https://formsubmit.co/' + REVIEW_EMAIL;
-    btn.disabled = false;
-  }
+  var ready = /^https?:\/\/\S+$/.test(url);
+  if(ready) btn.disabled = false;
   function updateNote(){ if(note) note.textContent = ready ? t('noteOn') : t('noteOff'); }
   function show(kind,text){
     if(!msg) return;
@@ -1128,9 +1373,9 @@ if ('IntersectionObserver' in window) {
   updateNote();
 
   /* النجوم */
-  if(stars){
-    stars.addEventListener('change',function(e){
-      if(e.target && e.target.name==='rating') stars.dataset.value = e.target.value;
+  if(starsEl){
+    starsEl.addEventListener('change',function(e){
+      if(e.target && e.target.name==='rating') starsEl.dataset.value = e.target.value;
     });
   }
 
@@ -1145,12 +1390,9 @@ if ('IntersectionObserver' in window) {
 
     var picked = form.querySelector('input[name="rating"]:checked');
     var payload = {
-      _subject: 'رأي جديد من الموقع',
-      _captcha: 'false',
-      _template: 'table',
       name: nameEl.value.trim(),
       job: (form.querySelector('[name="job"]').value || '').trim(),
-      rating: picked ? picked.value + ' / 5' : '—',
+      rating: picked ? parseInt(picked.value, 10) : 0,
       review: textEl.value.trim()
     };
 
@@ -1158,16 +1400,23 @@ if ('IntersectionObserver' in window) {
     btn.textContent = t('sending');
     show('ok', t('sending'));
 
-    fetch('https://formsubmit.co/ajax/' + REVIEW_EMAIL, {
+    fetch(url, {
       method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body: JSON.stringify(payload)
-    }).then(function(r){ return r.json().catch(function(){ return {}; }); })
-      .then(function(data){
-        if(data && String(data.success)==='true'){
+      /* text/plain عن قصد: Apps Script مايعملش CORS preflight،
+         فـ application/json كان هيوقف الطلب قبل ما يوصل */
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(payload),
+      redirect:'follow'
+    })
+      .then(function(r){ return r.text(); })
+      .then(function(raw){
+        var data = null;
+        try{ data = JSON.parse(raw); }catch(err){}
+        if(data && data.ok === true){
           form.reset();
-          if(stars) stars.removeAttribute('data-value');
+          if(starsEl) starsEl.removeAttribute('data-value');
           show('ok', t('ok'));
+          setTimeout(load, 900);   /* نجيب الآراء تاني عشان الرأي الجديد يظهر */
         } else {
           show('err', t('err'));
         }
@@ -1180,17 +1429,354 @@ if ('IntersectionObserver' in window) {
   });
 
   /* لو المستخدم بدّل اللغة، رسالة الفورم والملاحظة يتحدثوا */
-  if(typeof window.setLanguage==='function'){
+  if(typeof window.setLanguage === 'function'){
     var orig = window.setLanguage;
     window.setLanguage = function(v){
       orig(v);
       updateNote();
-      if(msg && !msg.classList.contains('show')) clearMsg();
       if(!btn.disabled) btn.innerHTML = btn.dataset[v] || btn.dataset.ar;
     };
   }
 })();
 </script>
 
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════
+   v5 — الكاروسيل ثلاثي الأبعاد + شريط الكلمات + ظهور الكلام + أرقام الإثبات
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ═══════ أرقام الإثبات — كل الأرقام بتتغير من هنا وبس ═══════
+   القيم دلوقتي صفر (مفيش أرقام حقيقية لسه). أول ما تحط الرقم الحقيقي،
+   القسم يظهر لوحده لو شلت display:none من السطر اللي فوق في الـ HTML. */
+var STATS = [
+  0,   /* تركيبة اتنفذت  */
+  0,   /* سنين خبرة      */
+  0    /* عميل           */
+];
+
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ───────────── ١) الكاروسيل ───────────── */
+  var pcar = document.getElementById('pcar');
+  if(pcar){
+    var stage = document.getElementById('pcarStage');
+    var cards = [].slice.call(stage.querySelectorAll('.pcard'));
+    var nowEl = document.getElementById('pcarNow');
+    var totEl = document.getElementById('pcarTotal');
+    var nameEl = document.getElementById('pcarName');
+    var dotsEl = document.getElementById('pcarDots');
+    var prevBtn = document.getElementById('pcarPrev');
+    var nextBtn = document.getElementById('pcarNext');
+    var n = cards.length, active = 0, dragging = false;
+
+    function pad(v){ return (v < 10 ? '0' : '') + v; }
+    function mq(){ return window.matchMedia('(max-width:760px)').matches; }
+    function rtl(){ return document.documentElement.dir === 'rtl'; }
+    function label(card){
+      var el = card.querySelector('.pcard-label');
+      if(!el) return '';
+      var t = '';
+      for(var i = 0; i < el.childNodes.length; i++){
+        if(el.childNodes[i].nodeType === 3) t += el.childNodes[i].nodeValue;
+      }
+      return t.trim();
+    }
+    if(totEl) totEl.textContent = pad(n);
+
+    cards.forEach(function(c, i){
+      c.setAttribute('aria-hidden', i === active ? 'false' : 'true');
+      if(dotsEl){
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'pcar-dot';
+        d.setAttribute('aria-label', String(i + 1));
+        d.addEventListener('click', function(){ go(i); });
+        dotsEl.appendChild(d);
+      }
+    });
+
+    function layout(){
+      var mobile = mq();
+      var dir = rtl() ? -1 : 1;
+      if(prevBtn) prevBtn.textContent = rtl() ? '\u203A' : '\u2039';
+      if(nextBtn) nextBtn.textContent = rtl() ? '\u2039' : '\u203A';
+      if(mobile){
+        cards.forEach(function(c, i){
+          c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; c.style.pointerEvents = '';
+          c.classList.toggle('is-active', i === active);
+        });
+        return;
+      }
+      var w = cards[0].offsetWidth || 520;
+      var step = w * 0.64;
+      var rot = 24;
+      var half = Math.floor(n / 2);
+      cards.forEach(function(c, i){
+        var off = ((i - active + n + half) % n) - half;   /* لف دائري: دايماً كروت على الجانبين */
+        var vx = off * dir;                 /* +1 = ناحية الشمال في العربي */
+        var abs = Math.abs(off);
+        if(abs > 2){
+          c.classList.remove('is-active');
+          c.style.opacity = 0;
+          c.style.pointerEvents = 'none';
+          c.style.zIndex = 1;
+          c.style.transform = 'translateX(' + (vx * step) + 'px) scale(.55)';
+          return;
+        }
+        var scale = abs === 0 ? 1 : (abs === 1 ? .84 : .68);
+        var op = abs === 0 ? 1 : (abs === 1 ? .82 : .5);
+        var rz = abs === 0 ? 0 : -vx / Math.abs(vx || 1) * rot * (abs === 1 ? 1 : .7);
+        c.style.opacity = op;
+        c.style.pointerEvents = abs > 2 ? 'none' : 'auto';
+        c.style.zIndex = 10 - abs;
+        c.style.transform =
+          'translateX(' + (vx * step) + 'px)' +
+          ' translateZ(' + (-abs * 70) + 'px)' +
+          ' rotateY(' + rz + 'deg)' +
+          ' scale(' + scale + ')';
+        c.classList.toggle('is-active', abs === 0);
+      });
+    }
+
+    function paint(){
+      if(nowEl) nowEl.textContent = pad(active + 1);
+      if(nameEl) nameEl.textContent = label(cards[active]);
+      if(dotsEl){
+        [].slice.call(dotsEl.children).forEach(function(d, i){ d.classList.toggle('is-active', i === active); });
+      }
+      cards.forEach(function(c, i){
+        c.setAttribute('aria-hidden', i === active ? 'false' : 'true');
+      });
+    }
+
+    function go(i, fromScroll){
+      active = ((i % n) + n) % n;
+      layout();
+      paint();
+      if(mq() && !fromScroll){
+        var c = cards[active];
+        var left = c.offsetLeft - (stage.clientWidth - c.offsetWidth) / 2;
+        stage.scrollTo({left: left, behavior: reduce ? 'auto' : 'smooth'});
+      }
+    }
+    window.__pcarGo = go;
+    window.__pcarLayout = layout;
+    window.__pcarPaint = paint;
+
+    if(prevBtn) prevBtn.addEventListener('click', function(){ go(active - 1); });
+    if(nextBtn) nextBtn.addEventListener('click', function(){ go(active + 1); });
+
+    stage.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); go(active + (rtl() ? 1 : -1)); }
+      if(e.key === 'ArrowRight'){ e.preventDefault(); go(active + (rtl() ? -1 : 1)); }
+    });
+
+    /* ضغط على كارت جانبي = يروح له */
+    var suppressClick = false;
+    stage.addEventListener('click', function(e){
+      if(suppressClick){ suppressClick = false; e.preventDefault(); e.stopPropagation(); return; }
+      var card = e.target.closest ? e.target.closest('.pcard') : null;
+      if(!card) return;
+      var i = cards.indexOf(card);
+      if(i !== active){
+        e.preventDefault();
+        e.stopPropagation();
+        go(i);
+      }
+    }, true);
+
+    /* سحب بالماوس (كمبيوتر) */
+    var downX = 0, downY = 0, isDown = false, moved = false;
+    stage.addEventListener('pointerdown', function(e){
+      if(mq() || e.button !== 0) return;
+      isDown = true; moved = false;
+      downX = e.clientX; downY = e.clientY;
+      cards.forEach(function(c){ c.classList.add('dragging'); });
+    });
+    stage.addEventListener('pointermove', function(e){
+      if(!isDown) return;
+      var dx = e.clientX - downX, dy = e.clientY - downY;
+      if(!moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)){ moved = true; }
+      if(moved){ stage.style.transform = 'translateX(' + (dx * .22) + 'px)'; }
+    });
+    function endDrag(e){
+      if(!isDown) return;
+      isDown = false;
+      var dx = (e.clientX || downX) - downX;
+      cards.forEach(function(c){ c.classList.remove('dragging'); });
+      stage.style.transform = '';
+      if(moved){
+        suppressClick = true;
+        if(Math.abs(dx) > 45) go(active + (dx < 0 ? 1 : -1));
+        setTimeout(function(){ suppressClick = false; }, 350);
+      }
+      setTimeout(function(){ moved = false; }, 0);
+    }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('pointerleave', function(e){ if(isDown) endDrag(e); });
+    stage.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+    /* سحب بالإصبع (موبايل): التمرير نفسه + scroll-snap، وهنا بنحدّث الكارت النشط */
+    var sTick = false;
+    stage.addEventListener('scroll', function(){
+      if(!mq() || sTick) return;
+      sTick = true;
+      requestAnimationFrame(function(){
+        sTick = false;
+        var mid = stage.scrollLeft + stage.clientWidth / 2;
+        var best = 0, bestD = 1e9;
+        cards.forEach(function(c, i){
+          var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+          if(d < bestD){ bestD = d; best = i; }
+        });
+        if(best !== active){ active = best; paint(); }
+      });
+    }, {passive:true});
+
+    /* الصور بتتحمّل من هنا — لو مش موجودة الكارت بيفضل بشكل محايد */
+    [].slice.call(stage.querySelectorAll('.pcard img[data-src]')).forEach(function(img){
+      img.addEventListener('load', function(){ img.closest('.pcard').classList.add('has-img'); });
+      img.addEventListener('error', function(){ img.style.display = 'none'; });
+      img.src = img.getAttribute('data-src');
+    });
+
+    window.addEventListener('resize', function(){ layout(); });
+    layout();
+    paint();
+    /* الصور بتحمّل بعدين — نعيد الحساب لما الخطوط/الصور تجهز */
+    window.addEventListener('load', function(){ layout(); });
+    setTimeout(layout, 400);
+  }
+
+  /* ───────────── ٢) ظهور الكلام كلمة كلمة ───────────── */
+  var wsEls = [].slice.call(document.querySelectorAll('.section-head h2, .section-head p, .about-copy h2, .about-copy > p'))
+    .filter(function(el){ return !el.closest('#quotes') && !el.closest('#hero'); });
+
+  function split(el){
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], node, idx = 0;
+    while((node = walker.nextNode())){
+      if(node.nodeValue && node.nodeValue.trim()) nodes.push(node);
+    }
+    nodes.forEach(function(tn){
+      var frag = document.createDocumentFragment();
+      tn.nodeValue.split(/(\s+)/).forEach(function(p){
+        if(!p) return;
+        if(/^\s+$/.test(p)){ frag.appendChild(document.createTextNode(p)); return; }
+        var s = document.createElement('span');
+        s.className = 'w';
+        s.style.setProperty('--wi', idx++);
+        s.textContent = p;
+        frag.appendChild(s);
+      });
+      tn.parentNode.replaceChild(frag, tn);
+    });
+    el.classList.add('wsplit');
+    return idx;
+  }
+
+  function splitAll(instant){
+    wsEls.forEach(function(el){
+      if(el.dataset && el.dataset.wsplit === '1'){
+        /* بعد تبديل اللغة الـ innerHTML بيرجع من data-ar/data-en — نعيد التقسيم */
+        el.classList.remove('wsplit', 'in');
+      }
+      split(el);
+      el.dataset.wsplit = '1';
+      if(instant) el.classList.add('in');
+    });
+  }
+
+  var ioOk = ('IntersectionObserver' in window) && !reduce;
+  if(ioOk){
+    var wio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); wio.unobserve(en.target); }
+      });
+    }, {threshold:.25, rootMargin:'0px 0px -8% 0px'});
+    wsEls.forEach(function(el){ wio.observe(el); });
+  }
+  splitAll(!ioOk);
+
+  /* ───────────── ٣) أرقام الإثبات ───────────── */
+  var statsSec = document.getElementById('stats');
+  if(statsSec){
+    var nums = [].slice.call(statsSec.querySelectorAll('.stat b[data-count]'));
+    nums.forEach(function(b, i){
+      var v = parseInt(STATS[i], 10) || 0;
+      b.dataset.count = v;
+      b.innerHTML = '<span>0</span>';
+      b.setAttribute('aria-label', String(v));
+    });
+    function runCounters(){
+      nums.forEach(function(b, i){
+        var target = parseInt(STATS[i], 10) || 0;
+        var span = b.querySelector('span');
+        if(!span || !target) return;
+        if(reduce){ span.textContent = String(target); return; }
+        var t0 = performance.now(), dur = 1500;
+        function step(t){
+          var k = Math.min(1, (t - t0) / dur);
+          var e = 1 - Math.pow(1 - k, 3);
+          span.textContent = String(Math.round(target * e));
+          if(k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+    var shown = getComputedStyle(statsSec).display !== 'none';
+    if(shown && 'IntersectionObserver' in window && !reduce){
+      var sio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ runCounters(); sio.disconnect(); } });
+      }, {threshold:.35});
+      sio.observe(statsSec);
+    } else if(shown){
+      runCounters();
+    }
+  }
+
+  /* ───────────── ٤) تبديل اللغة: نعيد التقسيم والترتيب ───────────── */
+  if(typeof window.setLanguage === 'function'){
+    var origLang = window.setLanguage;
+    window.setLanguage = function(v){
+      origLang(v);
+      setTimeout(function(){
+        splitAll(true);
+        if(window.__pcarLayout) window.__pcarLayout();
+        if(window.__pcarPaint) window.__pcarPaint();
+      }, 0);
+    };
+  }
+})();
+</script>
+
+
+<script>
+/* قفل الكليك يمين — الفتح لنفسك: Ctrl + Alt + Shift + M */
+(function(){
+  var KEY='fm-owner';
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+  function noCtx(e){ e.preventDefault(); }
+  function noKeys(e){
+    var k=(e.key||'').toUpperCase();
+    if(k==='F12'){ e.preventDefault(); return; }
+    if(e.ctrlKey && e.shiftKey && (k==='I'||k==='J'||k==='C')){ e.preventDefault(); return; }
+    if(e.ctrlKey && k==='U'){ e.preventDefault(); return; }
+    if(e.metaKey && e.altKey && (k==='I'||k==='J'||k==='U')){ e.preventDefault(); return; }
+  }
+  document.addEventListener('contextmenu', noCtx);
+  document.addEventListener('keydown', noKeys);
+  document.addEventListener('keydown', function(e){
+    if(e.ctrlKey && e.altKey && e.shiftKey && (e.key==='M'||e.key==='m')){
+      try{ localStorage.setItem(KEY,'1'); }catch(err){}
+      document.removeEventListener('contextmenu', noCtx);
+      document.removeEventListener('keydown', noKeys);
+    }
+  });
+})();
+</script>
 </body>
 </html>
