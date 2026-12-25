@@ -409,6 +409,52 @@ document.addEventListener('DOMContentLoaded',function(){
  setInterval(up,120);
 });
 </script>
+<style id="en-style">
+@font-face{font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+html[lang="en"] body,html[lang="en"] button,html[lang="en"] input,html[lang="en"] textarea,html[lang="en"] summary{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,html[lang="en"] .brand-text b,html[lang="en"] .step h3,html[lang="en"] .service-card h3,html[lang="en"] .product h3,html[lang="en"] .nav-links a,html[lang="en"] .btn,html[lang="en"] .lang-btn,html[lang="en"] .kicker,html[lang="en"] .eyebrow,html[lang="en"] .pcard-label,html[lang="en"] .quote-who b,html[lang="en"] .review-box-head h3,html[lang="en"] .pcar-count{font-family:"Outfit",system-ui,sans-serif;letter-spacing:0}
+html[lang="en"] body{line-height:1.7}
+html[lang="en"] h1{letter-spacing:-.035em;line-height:1.1}
+html[lang="en"] .hero-copy h1{line-height:1.34;max-width:22ch}
+html[lang="en"] h2{letter-spacing:-.025em;line-height:1.15}
+html[lang="en"] .hero-copy>p{line-height:1.75;margin-top:25px}
+html[lang="en"] .cut-word{letter-spacing:-.02em}
+html[lang="en"] .back-link span:first-child{display:inline-block;transform:scaleX(-1)}
+@media(min-width:981px){.hero-cut .cut-img{margin-inline-end:-46px}.hero-cut .cut-word{font-size:clamp(58px,7.2vw,140px)}}
+@media(max-width:980px){html[lang="en"] .hero-copy h1{font-size:clamp(25px,6.6vw,30px);line-height:1.14}}
+/* الشريط العلوي يفضل زي العربي بالظبط في النسخة الإنجليزية */
+html[lang="en"] .topbar,html[lang="en"] .mobile-panel{direction:rtl}
+html[lang="en"] .brand,html[lang="en"] .nav-actions,html[lang="en"] .nav-links{direction:rtl}
+/* الكلمة الكبيرة تبان من جنب الصورة مش مستخبية وراها */
+</style>
+<style id="wa-float-scroll">
+.wa-float{opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .28s ease,transform .28s ease,visibility .28s}
+.wa-float.is-on{opacity:1;visibility:visible;transform:none}
+</style>
+<style id="lang-swap">
+@keyframes langSwapCopy{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes langSwapImg{from{opacity:0;transform:translateX(30px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes langSwapWord{from{opacity:0;letter-spacing:.06em}to{opacity:1}}
+html.lang-swap .hero-copy{animation:langSwapCopy .58s cubic-bezier(.22,.61,.36,1) both}
+html.lang-swap .hero-cut .cut-img{animation:langSwapImg .66s cubic-bezier(.22,.61,.36,1) both}
+html.lang-swap .hero-cut .cut-word{animation:langSwapWord .8s ease both}
+html.lang-swap .kicker{animation:langSwapCopy .5s .04s cubic-bezier(.22,.61,.36,1) both}
+html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
+@keyframes langSwapImgL{from{opacity:0;transform:translateX(-30px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html.lang-swap .hero-copy,html.lang-swap .hero-cut .cut-img,html.lang-swap .hero-cut .cut-word,html.lang-swap .kicker{animation:none}}
+</style>
+<style>/* chooser */
+.chooser{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.ch-card{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:5px;min-height:186px;padding:28px 26px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,var(--panel),var(--panel2));transition:transform .28s,border-color .28s,box-shadow .28s}
+.ch-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--shadow)}
+.ch-card .ch-ico{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--chip);color:var(--accent-text);font-size:21px;margin-bottom:12px}
+.ch-card b{font-size:19px;letter-spacing:-.3px}
+.ch-card small{font-size:13px;color:var(--muted);line-height:1.75;margin-top:auto}
+.ch-card.is-active{border-color:color-mix(in srgb,var(--accent) 58%,var(--line));background:radial-gradient(circle at 88% 0%,var(--chip),transparent 55%),linear-gradient(150deg,var(--panel),var(--panel2))}
+.ch-card.is-active::after{content:"\2713";position:absolute;top:16px;inset-inline-end:16px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:800}
+@media(max-width:760px){.chooser{grid-template-columns:1fr;gap:11px;margin-top:20px}.ch-card{min-height:0;padding:20px 18px;border-radius:20px}.ch-card .ch-ico{width:40px;height:40px;font-size:18px;margin-bottom:8px}.ch-card b{font-size:17px}.ch-card small{font-size:12.5px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
@@ -422,7 +468,6 @@ document.addEventListener('DOMContentLoaded',function(){
    <span class="nav-pill" id="navPill" aria-hidden="true"></span>
    <a href="index.html" data-ar="القائمة الرئيسية" data-en="Home">القائمة الرئيسية</a>
    <a href="services.html" data-ar="الخدمات" data-en="Services">الخدمات</a>
-   <a href="devices.html" data-ar="الأجهزة" data-en="Equipment">الأجهزة</a>
    <a href="index.html#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
    <a href="index.html#how" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
    <a href="index.html#quotes" data-ar="الآراء" data-en="Reviews">الآراء</a>
@@ -437,8 +482,8 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
  </div>
  <div class="nav-strip" id="navStrip" aria-label="Sections">
+  <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
   <a href="services.html" data-ar="الخدمات" data-en="Services">الخدمات</a>
-  <a href="devices.html" data-ar="الأجهزة" data-en="Equipment">الأجهزة</a>
   <a href="index.html#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
   <a href="index.html#how" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
   <a href="index.html#quotes" data-ar="الآراء" data-en="Reviews">الآراء</a>
@@ -447,7 +492,6 @@ document.addEventListener('DOMContentLoaded',function(){
  </div>
  <nav class="mobile-panel" id="mobilePanel" aria-label="Sections">
   <a href="services.html" data-ar="الخدمات" data-en="Services">الخدمات</a>
-  <a href="devices.html" data-ar="الأجهزة" data-en="Equipment">الأجهزة</a>
   <a href="index.html#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
   <a href="index.html#how" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
   <a href="index.html#quotes" data-ar="الآراء" data-en="Reviews">الآراء</a>
@@ -465,8 +509,20 @@ document.addEventListener('DOMContentLoaded',function(){
  <div class="eyebrow" data-ar="الأجهزة" data-en="EQUIPMENT">الأجهزة</div>
  <h1 data-ar="أجهزة أوفّرها وأركّبها وأضمن توافقها" data-en="Equipment I supply, install and make work together">أجهزة أوفّرها وأركّبها وأضمن توافقها</h1>
  <p data-ar="توريد وتركيب من جهة واحدة، بأجهزة مختارة تناسب المكان وحجم الاستخدام." data-en="Supply and installation from one place, with equipment chosen to fit the space and the workload.">توريد وتركيب من جهة واحدة، بأجهزة مختارة تناسب المكان وحجم الاستخدام.</p>
+<div class="chooser">
+ <a class="ch-card" href="services.html">
+  <span class="ch-ico">✦</span>
+  <b data-ar="الخدمات" data-en="Services">الخدمات</b>
+  <small data-ar="شبكات، كاميرات، IT، أنظمة متكاملة" data-en="Networks, CCTV, IT and integrated systems">شبكات، كاميرات، IT، أنظمة متكاملة</small>
+ </a>
+ <a class="ch-card is-active" href="#devices-list">
+  <span class="ch-ico">▣</span>
+  <b data-ar="الأجهزة" data-en="Equipment">الأجهزة</b>
+  <small data-ar="الأجهزة اللي بأوفرها وبأركبها وبضمن توافقها" data-en="The hardware I supply, install and make work together">الأجهزة اللي بأوفرها وبأركبها وبضمن توافقها</small>
+ </a>
+</div>
 </div></section>
-<section class="section"><div class="container">
+<section class="section" id="devices-list"><div class="container">
 <div class="products">
  <article class="product reveal"><div class="product-top"><div class="product-icon">◉</div><h3 data-ar="كاميرات المراقبة" data-en="CCTV Cameras">كاميرات المراقبة</h3></div><p data-ar="داخلية وخارجية، بدقة عالية ورؤية ليلية ومقاومة للظروف الجوية." data-en="Indoor and outdoor, high resolution, night vision and weather-resistant.">داخلية وخارجية، بدقة عالية ورؤية ليلية ومقاومة للظروف الجوية.</p><ul class="plist"><li data-ar="دقة من 2 إلى 8 ميجابكسل" data-en="2MP to 8MP resolution">دقة من 2 إلى 8 ميجابكسل</li><li data-ar="رؤية ليلية حتى 30 متر" data-en="Night vision up to 30 m">رؤية ليلية حتى 30 متر</li><li data-ar="مقاومة الماء والغبار IP66 أو أعلى" data-en="IP66 or higher weather protection">مقاومة الماء والغبار IP66 أو أعلى</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أنواع وأسعار كاميرات المراقبة." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
  <article class="product reveal"><div class="product-top"><div class="product-icon">▤</div><h3 data-ar="أجهزة التسجيل NVR / DVR" data-en="NVR / DVR Recorders">أجهزة التسجيل NVR / DVR</h3></div><p data-ar="تسجيل مستمر وسعة تخزين مناسبة لعدد الكاميرات ومدة الاحتفاظ المطلوبة." data-en="Continuous recording with storage sized to the number of cameras and retention you need.">تسجيل مستمر وسعة تخزين مناسبة لعدد الكاميرات ومدة الاحتفاظ المطلوبة.</p><ul class="plist"><li data-ar="4 / 8 / 16 / 32 قناة" data-en="4 / 8 / 16 / 32 channels">4 / 8 / 16 / 32 قناة</li><li data-ar="أقراص مخصصة للمراقبة حتى 8 تيرا" data-en="Surveillance drives up to 8 TB">أقراص مخصصة للمراقبة حتى 8 تيرا</li><li data-ar="مشاهدة مباشرة من الهاتف" data-en="Live viewing from your phone">مشاهدة مباشرة من الهاتف</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار أجهزة التسجيل NVR و DVR." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
@@ -504,7 +560,7 @@ var lang=localStorage.getItem('filo-lang')||'ar',theme=localStorage.getItem('fil
 try{var qp=new URLSearchParams(location.search);var ql=qp.get('lang'),qt=qp.get('theme');
 if(ql==='ar'||ql==='en')lang=ql;if(qt==='dark'||qt==='light')theme=qt;}catch(e){}
 function setTheme(v){theme=v;root.dataset.theme=v;try{localStorage.setItem('filo-theme',v)}catch(e){}if(themeBtn)themeBtn.textContent=v==='dark'?'\u263C':'\u263E';}
-function setLanguage(v){lang=v;root.lang=v;root.dir='rtl';if(langBtn)langBtn.textContent=v==='ar'?'EN':'\u0639\u0631\u0628\u064A';
+function setLanguage(v){lang=v;root.lang=v;root.dir=(v==='en'?'ltr':'rtl');if(langBtn)langBtn.textContent=v==='ar'?'EN':'\u0639\u0631\u0628\u064A';
 document.querySelectorAll('[data-ar][data-en]').forEach(function(el){el.innerHTML=el.dataset[v]});
 document.querySelectorAll('[data-ar-alt][data-en-alt]').forEach(function(el){var a=el.dataset[v+'Alt'];if(a)el.setAttribute('alt',a)});
 try{localStorage.setItem('filo-lang',v)}catch(e){}}
@@ -520,5 +576,68 @@ else{rev.forEach(function(el){el.classList.add('visible');});}
 setTheme(theme);setLanguage(lang);applyWA();
 })();
 </script>
-</body>
+<script>(function(){function go(){var f=document.querySelector('.wa-float');if(!f)return;var t=function(){f.classList.toggle('is-on',window.scrollY>Math.max(240,window.innerHeight*0.8));};window.addEventListener('scroll',t,{passive:true});window.addEventListener('resize',t);t();}if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
+<script>(function(){
+function replay(){var r=document.documentElement;r.classList.remove('lang-swap');void r.offsetWidth;r.classList.add('lang-swap');clearTimeout(window.__langSwapT);window.__langSwapT=setTimeout(function(){r.classList.remove('lang-swap')},1000);}
+var btn=document.getElementById('langBtn');
+if(btn){btn.addEventListener('click',function(){setTimeout(replay,0);});}
+window.__replayLangSwap=replay;
+})();</script>
+<script>(function(){
+var SL=[461, 461, 386, 361, 329, 305, 284, 280, 269, 266, 255, 258, 258, 256, 258, 260, 269, 281, 293, 304, 314, 325, 336, 343, 349, 353, 351, 347, 342, 333, 316, 279, 244, 218, 185, 153, 123, 98, 79, 63, 45, 26, 11, 0, 0, 0, 0, 0, 0, 0, 0];
+var SR=[670, 670, 782, 826, 878, 873, 878, 880, 876, 856, 855, 865, 872, 885, 909, 926, 925, 922, 919, 911, 929, 929, 889, 893, 892, 888, 876, 860, 860, 848, 699, 688, 675, 671, 664, 688, 736, 773, 807, 828, 843, 855, 865, 872, 872, 865, 865, 865, 865, 865, 865];
+function silAt(t){
+if(t<0)t=0;if(t>1)t=1;
+var idx=t*50,i0=Math.floor(idx),i1=Math.min(50,i0+1),fr=idx-i0;
+return [(SL[i0]+(SL[i1]-SL[i0])*fr)/1000,(SR[i0]+(SR[i1]-SR[i0])*fr)/1000];
+}
+function silSpan(t0,t1){
+var minL=1,maxR=0,n=14,i,t,s;
+for(i=0;i<=n;i++){t=t0+(t1-t0)*i/n;s=silAt(t);if(s[0]<minL)minL=s[0];if(s[1]>maxR)maxR=s[1];}
+return [minL,maxR];
+}
+function fitWord(){
+var st=document.querySelector('.hero-cut-stage');if(!st)return;
+var w=st.querySelector('.cut-word');if(!w)return;
+if(window.innerWidth<981){w.style.fontSize='';w.style.left='';w.style.right='';return;}
+var imgs=st.querySelectorAll('.cut-img'),img=null,i;
+for(i=0;i<imgs.length;i++){if(getComputedStyle(imgs[i]).display!=='none'){img=imgs[i];break;}}
+if(!img)return;
+var iw=img.offsetWidth,ih=img.offsetHeight,il=img.offsetLeft,it=img.offsetTop;
+if(!iw||!ih)return;
+var stw=st.clientWidth;
+var rtl=getComputedStyle(document.documentElement).direction==='rtl';
+var res=parseFloat(w.style.fontSize)||100,k;
+for(k=0;k<7;k++){
+w.style.fontSize=res+'px';
+var ww=w.offsetWidth,wh=w.offsetHeight;
+if(!ww)break;
+var s=silAt((w.offsetTop+wh/2-it)/ih);
+var HW=iw*(s[1]-s[0]);
+var ov=Math.max(16,Math.min(64,Math.round(ww*(rtl?0.10:0.12))));
+var lane=rtl?((stw-14)-(il+iw*s[1])):((il+iw*s[0])-14);
+var want=Math.min(lane+ov,HW*1.05);
+if(want<150)want=Math.min(150,lane+ov);
+var nf=res*want/ww;
+if(nf<60)nf=60;if(nf>300)nf=300;
+if(Math.abs(nf-res)<1.2){res=nf;break;}
+res=nf;
+}
+res=Math.round(res);
+w.style.fontSize=res+'px';
+var wt=w.offsetTop,wh2=w.offsetHeight,ww2=w.offsetWidth;
+var s2=silAt((wt+wh2/2-it)/ih);
+var o2=Math.max(16,Math.min(64,Math.round(ww2*(rtl?0.10:0.12))));
+if(rtl){w.style.right='auto';w.style.left=Math.round(il+iw*s2[1]-o2)+'px';}
+else{w.style.left='auto';w.style.right=Math.round(stw-(il+iw*s2[0]+o2))+'px';}
+}
+function run(){fitWord();setTimeout(fitWord,60);setTimeout(fitWord,900);setTimeout(fitWord,1500);}
+window.addEventListener('load',run);
+window.addEventListener('resize',fitWord);
+document.addEventListener('DOMContentLoaded',fitWord);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitWord);
+var lb=document.getElementById('langBtn');if(lb)lb.addEventListener('click',run);
+document.addEventListener('click',function(e){var el=e.target;if(el&&el.closest&&el.closest('[data-lang],[data-theme],.lang-btn,.icon-btn,.menu-btn'))setTimeout(run,60);});
+if(document.readyState!=='loading')run();
+})();</script></body>
 </html>
