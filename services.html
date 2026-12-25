@@ -382,19 +382,34 @@ html[data-theme="light"] .hero-aurora i:nth-child(3){background:radial-gradient(
 .hero-cut-stage::after{-webkit-mask-image:linear-gradient(to left,transparent 0%,#000 42%);mask-image:linear-gradient(to left,transparent 0%,#000 42%)}
 html[data-theme="dark"] .pi small,html[data-theme="dark"] .pcard-label small{color:#c9d4e3;opacity:1}
 html[data-theme="dark"] .pi b,html[data-theme="dark"] .pcard-label{color:#fff}
-.back-link{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-weight:800;font-size:15px;box-shadow:0 10px 26px rgba(0,0,0,.26);text-decoration:none}
+.back-link{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:99px;background:var(--accent);border:1px solid transparent;color:var(--accent-ink);font-weight:800;font-size:15px;box-shadow:0 12px 28px color-mix(in srgb,var(--accent) 30%,transparent);text-decoration:none}
+.page-hero .back-link{display:flex;width:fit-content;margin-bottom:16px}
 .back-link:hover{border-color:var(--accent);text-decoration:none}
 .place{padding:16px 24px;font-size:16.5px;gap:12px;border-radius:16px}
 .place-i svg{width:22px;height:22px}
 .wa-bar{display:none!important}
 .wa-float{display:inline-flex!important;position:fixed;z-index:95;left:20px;right:auto;bottom:20px;width:auto;height:auto;padding:12px 18px;border-radius:99px;background:var(--accent);color:var(--accent-ink);box-shadow:0 14px 34px rgba(0,0,0,.32);align-items:center;gap:9px;font-weight:700;font-size:13.5px}
 .wa-float svg{width:20px;height:20px;fill:currentColor}
-@media(min-width:1021px){
- .topbar,.topbar.is-stuck,.topbar.is-compact{position:static!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}
- html{scroll-padding-top:24px}
- section[id]{scroll-margin-top:24px}
-}
+.topbar,.topbar.is-stuck,.topbar.is-compact{position:fixed!important;top:0;inset-inline:0;width:100%;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important;z-index:100}
+html{scroll-padding-top:calc(var(--header-h) + 12px)}
+section[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 </style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var tb=document.getElementById('topbar');
+ if(!tb) return;
+ function up(){
+  var y=window.pageYOffset||document.documentElement.scrollTop||0;
+  var nl=document.querySelector('.topbar .nav-links');
+  if(nl) nl.style.transform='translateY('+(-y)+'px)';
+ }
+ up();
+ window.addEventListener('scroll',up,{passive:true});
+ window.addEventListener('wheel',up,{passive:true});
+ (function loop(){ up(); requestAnimationFrame(loop); })();
+ setInterval(up,120);
+});
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>

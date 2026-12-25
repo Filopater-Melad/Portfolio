@@ -248,6 +248,8 @@
 /* ── v7 ───────────────────────────────────────────── */
 .hero{position:relative}
 .hero::before{content:"";position:absolute;inset-inline:0;bottom:-1px;height:150px;background:linear-gradient(to bottom,transparent,var(--bg) 78%);pointer-events:none;z-index:5}
+.pi small{color:#c9d4e3}
+html[data-theme="light"] .pi small{color:#4a5745}
 .hero-cut-stage::after{content:"";position:absolute;inset-inline:0;bottom:0;height:34%;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none;z-index:4;opacity:.55}
 .hero-cut-stage .cut-img{-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,#000 88%,transparent 100%)}
 .xcards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
@@ -389,14 +391,12 @@ html[data-theme="dark"] .pi b,html[data-theme="dark"] .pcard-label{color:#fff}
 .wa-bar{display:none!important}
 .wa-float{display:inline-flex!important;position:fixed;z-index:95;left:20px;right:auto;bottom:20px;width:auto;height:auto;padding:12px 18px;border-radius:99px;background:var(--accent);color:var(--accent-ink);box-shadow:0 14px 34px rgba(0,0,0,.32);align-items:center;gap:9px;font-weight:700;font-size:13.5px}
 .wa-float svg{width:20px;height:20px;fill:currentColor}
+.topbar,.topbar.is-stuck,.topbar.is-compact{position:fixed!important;top:0;inset-inline:0;width:100%;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important;z-index:100}
+.hero-cut{margin-top:0}
 @media(min-width:1021px){
- .topbar,.topbar.is-stuck,.topbar.is-compact{position:relative!important;z-index:20;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}
- .topbar .brand{position:fixed!important;top:16px;inset-inline-start:max(22px,calc((100vw - 1400px)/2));z-index:120;margin:0}
- .topbar .nav-actions{position:fixed!important;top:16px;inset-inline-end:max(22px,calc((100vw - 1400px)/2));z-index:120;margin:0}
- .hero-cut{margin-top:calc(var(--header-h) * -1)}
  .hero-cut .hero-inner{min-height:100svh;padding-top:calc(var(--header-h) + 4px)}
- html{scroll-padding-top:24px}
- section[id]{scroll-margin-top:24px}
+ html{scroll-padding-top:calc(var(--header-h) + 12px)}
+ section[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 }
 </style>
 <style id="fixes-index">
@@ -422,18 +422,22 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
- if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
  var wrap=document.querySelector('.hero-aurora');
  if(!wrap) return;
  var k=0.35;
  function apply(){
   var y=window.pageYOffset||document.documentElement.scrollTop||0;
   wrap.style.transform='translate3d(0,'+(y*k).toFixed(1)+'px,0)';
+  var nl=document.querySelector('.topbar .nav-links');
+  if(nl) nl.style.transform='translateY('+(-y)+'px)';
  }
  apply();
  window.addEventListener('scroll',apply,{passive:true});
  window.addEventListener('resize',apply,{passive:true});
+ window.addEventListener('wheel',apply,{passive:true});
+ window.addEventListener('touchmove',apply,{passive:true});
  (function loop(){ apply(); requestAnimationFrame(loop); })();
+ setInterval(apply,120);
 });
 </script>
 </head>
@@ -602,7 +606,7 @@ document.addEventListener('DOMContentLoaded',function(){
  <div class="section-head reveal"><div class="eyebrow" data-ar="كيف نعمل" data-en="HOW IT WORKS">كيف نعمل</div><h2 data-ar="ثلاث خطوات واضحة، بلا مفاجآت." data-en="Three clear steps, no surprises.">ثلاث خطوات واضحة، بلا مفاجآت.</h2></div>
  <div class="steps">
   <div class="step reveal"><div class="num">01</div><h3 data-ar="تواصل معي" data-en="Get in touch">تواصل معي</h3><p data-ar="أرسل صور المكان وأخبرني بما تحتاجه. لا يلزمك معرفة اسم أي جهاز." data-en="Send photos of the space and tell me what you need. You don't need to know any part names.">أرسل صور المكان وأخبرني بما تحتاجه. لا يلزمك معرفة اسم أي جهاز.</p></div>
-  <div class="step reveal"><div class="num">02</div><h3 data-ar="معاينة وعرض سعر" data-en="Site visit and written quote">معاينة وعرض سعر</h3><p data-ar="معاينة للمكان، وعرض سعر مكتوب وواضح قبل بدء العمل، بلا مفاجآت لاحقة." data-en="A site visit and a clear written quote before work starts. No surprises later.">معاينة للمكان، وعرض سعر مكتوب وواضح قبل بدء العمل، بلا مفاجآت لاحقة.</p></div>
+  <div class="step reveal"><div class="num">02</div><h3 data-ar="معاينة المكان" data-en="Site visit">معاينة المكان</h3><p data-ar="معاينة للمكان قبل بدء العمل، بلا مفاجآت لاحقة." data-en="A site visit before work starts. No surprises later.">معاينة للمكان قبل بدء العمل، بلا مفاجآت لاحقة.</p></div>
   <div class="step reveal"><div class="num">03</div><h3 data-ar="تركيب وضبط" data-en="Installation and setup">تركيب وضبط</h3><p data-ar="تسليم كل شيء مُجرَّبًا أمامك، مع ضبط المتابعة على هاتفك." data-en="Everything tested in front of you at handover, with viewing set up on your phone.">تسليم كل شيء مُجرَّبًا أمامك، مع ضبط المتابعة على هاتفك.</p></div>
  </div>
 </div></section>
