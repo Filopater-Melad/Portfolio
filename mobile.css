@@ -312,3 +312,21 @@
  .nav-strip a{font-size:10.2px!important;padding:7px 4px!important}
  .nav-strip a.is-on{padding:7px 9px!important}
 }
+
+/* ============ 26 ديسمبر 4: البار ينزل مع العميل + مفيش مستطيل ورا الاسم + مفيش خط ============ */
+@media(max-width:1020px){
+ .topbar{display:contents!important;position:static!important;background:transparent!important}
+ .topbar>.nav,.topbar .container.nav{background:transparent!important;box-shadow:none!important;border:0!important}
+ .nav-strip{position:sticky!important;top:0!important;z-index:126!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important}
+ .hero::after{display:none!important}
+ .hero-cut::after{display:none!important}
+}
+
+@media(max-width:1020px){
+ html[data-theme="dark"] body,html[data-theme="light"] body,body{background:var(--bg)!important}
+}
+
+@media(max-width:1020px){
+ .hero-cut-stage::after{display:none!important;content:none!important}
+ .hero-cut .cut-img{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%)!important}
+}
