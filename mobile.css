@@ -173,3 +173,40 @@
  .product{padding:22px 20px}
  .product-top{gap:12px}
 }
+
+/* ============ إصلاحات 25 ديسمبر ============ */
+
+/* أول شاشة في الموبايل: شيل الفراغ الزيادة فوق + خلّي صورة البطل تبان */
+@media(max-width:980px){
+ .hero-cut .hero-inner{padding-top:0}
+ .hero-cut .hero-copy{padding:14px 20px 0}
+ .hero-cut-stage{min-height:min(74vw,360px)!important;margin-top:4px;overflow:hidden;justify-items:center!important;align-items:end!important}
+ .hero-cut .cut-img{height:min(74vw,360px)!important;max-height:none!important;width:auto!important;object-fit:contain!important;object-position:bottom!important;margin-inline-end:0!important}
+ .hero-cut .cut-word{top:2%}
+}
+
+/* شريط لينكات الموبايل: يتزحلق أفقي بدل ما يتقطع */
+@media(max-width:1020px){
+ .nav-strip{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+ .nav-strip::-webkit-scrollbar{display:none;width:0;height:0}
+ .nav-strip>*{flex:0 0 auto}
+}
+
+/* صورة البطل في الثيم الفاتح على الموبايل */
+@media(max-width:980px){
+ html[data-theme="light"] .hero-cut .cut-img--light{display:block!important}
+ html[data-theme="light"] .hero-cut .cut-img--dark{display:none!important}
+ html[data-theme="dark"] .hero-cut .cut-img--dark{display:block!important}
+ html[data-theme="dark"] .hero-cut .cut-img--light{display:none!important}
+}
+
+/* شريط اللينكات على الشاشات الصغيرة: خط أصغر عشان مفيش حاجة تتقطع */
+@media(max-width:430px){
+ .nav-strip{gap:6px}
+ .nav-strip a{font-size:12px;padding-inline:7px;white-space:nowrap}
+}
+
+@media(max-width:380px){
+ .nav-strip{gap:4px}
+ .nav-strip a{font-size:11px;padding-inline:5px}
+}
