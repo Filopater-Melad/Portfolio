@@ -378,6 +378,64 @@ html[data-theme="light"] .hero-aurora i:nth-child(3){background:radial-gradient(
 
 </style>
  <link rel="stylesheet" href="mobile.css">
+<style id="fixes">
+.hero-cut-stage::after{-webkit-mask-image:linear-gradient(to left,transparent 0%,#000 42%);mask-image:linear-gradient(to left,transparent 0%,#000 42%)}
+html[data-theme="dark"] .pi small,html[data-theme="dark"] .pcard-label small{color:#c9d4e3;opacity:1}
+html[data-theme="dark"] .pi b,html[data-theme="dark"] .pcard-label{color:#fff}
+.back-link{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-weight:800;font-size:15px;box-shadow:0 10px 26px rgba(0,0,0,.26);text-decoration:none}
+.back-link:hover{border-color:var(--accent);text-decoration:none}
+.place{padding:16px 24px;font-size:16.5px;gap:12px;border-radius:16px}
+.place-i svg{width:22px;height:22px}
+.wa-bar{display:none!important}
+.wa-float{display:inline-flex!important;position:fixed;z-index:95;left:20px;right:auto;bottom:20px;width:auto;height:auto;padding:12px 18px;border-radius:99px;background:var(--accent);color:var(--accent-ink);box-shadow:0 14px 34px rgba(0,0,0,.32);align-items:center;gap:9px;font-weight:700;font-size:13.5px}
+.wa-float svg{width:20px;height:20px;fill:currentColor}
+@media(min-width:1021px){
+ .topbar,.topbar.is-stuck,.topbar.is-compact{position:relative!important;z-index:20;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}
+ .topbar .brand{position:fixed!important;top:16px;inset-inline-start:max(22px,calc((100vw - 1400px)/2));z-index:120;margin:0}
+ .topbar .nav-actions{position:fixed!important;top:16px;inset-inline-end:max(22px,calc((100vw - 1400px)/2));z-index:120;margin:0}
+ .hero-cut{margin-top:calc(var(--header-h) * -1)}
+ .hero-cut .hero-inner{min-height:100svh;padding-top:calc(var(--header-h) + 4px)}
+ html{scroll-padding-top:24px}
+ section[id]{scroll-margin-top:24px}
+}
+</style>
+<style id="fixes-index">
+.hero-copy h1{max-width:24ch;font-size:clamp(30px,3.9vw,56px)}
+.hero-cut .cut-img{height:calc(100svh - var(--header-h) - 34px);max-height:900px}
+.hero-cut-stage .cut-img{-webkit-mask-image:linear-gradient(to bottom,#000 94%,transparent 100%);mask-image:linear-gradient(to bottom,#000 94%,transparent 100%)}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ if(window.__pcarLoad){ for(var i=0;i<24;i++){ try{ window.__pcarLoad(i); }catch(e){} } }
+ var imgs=document.querySelectorAll('#pcarStage .pcard img[data-src]');
+ for(var k=0;k<imgs.length;k++){ if(!imgs[k].getAttribute('src')) imgs[k].src=imgs[k].getAttribute('data-src'); }
+});
+</script>
+<style id="wordlift">
+@media(min-width:1021px){
+ .hero-cut .cut-word{bottom:64%}
+ .hero-cut .hero-inner{padding-top:calc(var(--header-h) + 10px)}
+}
+</style>
+<style id="aurora-parallax">
+.hero-aurora{bottom:-45%;will-change:transform}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ var wrap=document.querySelector('.hero-aurora');
+ if(!wrap) return;
+ var k=0.35;
+ function apply(){
+  var y=window.pageYOffset||document.documentElement.scrollTop||0;
+  wrap.style.transform='translate3d(0,'+(y*k).toFixed(1)+'px,0)';
+ }
+ apply();
+ window.addEventListener('scroll',apply,{passive:true});
+ window.addEventListener('resize',apply,{passive:true});
+ (function loop(){ apply(); requestAnimationFrame(loop); })();
+});
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
@@ -409,6 +467,7 @@ html[data-theme="light"] .hero-aurora i:nth-child(3){background:radial-gradient(
   </a>
   <nav class="nav-links" id="navLinks" aria-label="Sections">
    <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+   <a href="index.html" data-ar="القائمة الرئيسية" data-en="Home">القائمة الرئيسية</a>
    <a href="services.html" data-ar="الخدمات" data-en="Services">الخدمات</a>
    <a href="devices.html" data-ar="الأجهزة" data-en="Equipment">الأجهزة</a>
    <a href="#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
@@ -616,7 +675,6 @@ html[data-theme="light"] .hero-aurora i:nth-child(3){background:radial-gradient(
 <section class="section places-section" id="places"><div class="container">
  <div class="section-head reveal">
   <div class="eyebrow" data-ar="نطاق العمل" data-en="WHERE I WORK">نطاق العمل</div>
-  <h2 data-ar="شقة، محل، مكتب، شركة، فيلا." data-en="Flats, shops, offices, companies, villas.">شقة، محل، مكتب، شركة، فيلا.</h2>
   <p data-ar="أعمل في كل هذه المساحات. بعد معاينة المكان أحدد حجم النظام المناسب: عدد الكاميرات، ونقاط الشبكة، والمساحة المطلوبة — بما يناسب المكان بدقة." data-en="I work in all of these spaces. After a site visit I size the system to the place: number of cameras, network points and required space, matched precisely to what it needs.">أعمل في كل هذه المساحات. بعد معاينة المكان أحدد حجم النظام المناسب: عدد الكاميرات، ونقاط الشبكة، والمساحة المطلوبة — بما يناسب المكان بدقة.</p>
  </div>
  <div class="places reveal">
@@ -683,7 +741,7 @@ themeBtn.textContent = value==='dark' ? '☼' : '☾';
 function setLanguage(value){
 lang=value;
 root.lang=value;
-root.dir = value==='ar' ? 'rtl' : 'ltr';
+root.dir = 'rtl';
 langBtn.textContent = value==='ar' ? 'EN' : 'عربي';
 document.querySelectorAll('[data-ar][data-en]').forEach(function(el){
 el.innerHTML = el.dataset[value];
@@ -1227,7 +1285,7 @@ cards.forEach(function(c){ c.classList.remove('dragging'); });
 stage.style.transform = '';
 if(moved){
 suppressClick = true;
-if(Math.abs(dx) > 45) go(active + (dx < 0 ? 1 : -1));
+if(Math.abs(dx) > 45) go(active + (dx < 0 ? -1 : 1));
 setTimeout(function(){ suppressClick = false; }, 350);
 }
 setTimeout(function(){ moved = false; }, 0);

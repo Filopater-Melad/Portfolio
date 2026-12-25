@@ -378,6 +378,23 @@ html[data-theme="light"] .hero-aurora i:nth-child(3){background:radial-gradient(
 
 </style>
  <link rel="stylesheet" href="mobile.css">
+<style id="fixes">
+.hero-cut-stage::after{-webkit-mask-image:linear-gradient(to left,transparent 0%,#000 42%);mask-image:linear-gradient(to left,transparent 0%,#000 42%)}
+html[data-theme="dark"] .pi small,html[data-theme="dark"] .pcard-label small{color:#c9d4e3;opacity:1}
+html[data-theme="dark"] .pi b,html[data-theme="dark"] .pcard-label{color:#fff}
+.back-link{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-weight:800;font-size:15px;box-shadow:0 10px 26px rgba(0,0,0,.26);text-decoration:none}
+.back-link:hover{border-color:var(--accent);text-decoration:none}
+.place{padding:16px 24px;font-size:16.5px;gap:12px;border-radius:16px}
+.place-i svg{width:22px;height:22px}
+.wa-bar{display:none!important}
+.wa-float{display:inline-flex!important;position:fixed;z-index:95;left:20px;right:auto;bottom:20px;width:auto;height:auto;padding:12px 18px;border-radius:99px;background:var(--accent);color:var(--accent-ink);box-shadow:0 14px 34px rgba(0,0,0,.32);align-items:center;gap:9px;font-weight:700;font-size:13.5px}
+.wa-float svg{width:20px;height:20px;fill:currentColor}
+@media(min-width:1021px){
+ .topbar,.topbar.is-stuck,.topbar.is-compact{position:static!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}
+ html{scroll-padding-top:24px}
+ section[id]{scroll-margin-top:24px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
@@ -389,6 +406,7 @@ html[data-theme="light"] .hero-aurora i:nth-child(3){background:radial-gradient(
   </a>
   <nav class="nav-links" id="navLinks" aria-label="Sections">
    <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+   <a href="index.html" data-ar="القائمة الرئيسية" data-en="Home">القائمة الرئيسية</a>
    <a href="services.html" data-ar="الخدمات" data-en="Services">الخدمات</a>
    <a href="devices.html" data-ar="الأجهزة" data-en="Equipment">الأجهزة</a>
    <a href="index.html#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
@@ -472,7 +490,7 @@ var lang=localStorage.getItem('filo-lang')||'ar',theme=localStorage.getItem('fil
 try{var qp=new URLSearchParams(location.search);var ql=qp.get('lang'),qt=qp.get('theme');
 if(ql==='ar'||ql==='en')lang=ql;if(qt==='dark'||qt==='light')theme=qt;}catch(e){}
 function setTheme(v){theme=v;root.dataset.theme=v;try{localStorage.setItem('filo-theme',v)}catch(e){}if(themeBtn)themeBtn.textContent=v==='dark'?'\u263C':'\u263E';}
-function setLanguage(v){lang=v;root.lang=v;root.dir=v==='ar'?'rtl':'ltr';if(langBtn)langBtn.textContent=v==='ar'?'EN':'\u0639\u0631\u0628\u064A';
+function setLanguage(v){lang=v;root.lang=v;root.dir='rtl';if(langBtn)langBtn.textContent=v==='ar'?'EN':'\u0639\u0631\u0628\u064A';
 document.querySelectorAll('[data-ar][data-en]').forEach(function(el){el.innerHTML=el.dataset[v]});
 document.querySelectorAll('[data-ar-alt][data-en-alt]').forEach(function(el){var a=el.dataset[v+'Alt'];if(a)el.setAttribute('alt',a)});
 try{localStorage.setItem('filo-lang',v)}catch(e){}}
