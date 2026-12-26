@@ -372,4 +372,7 @@ html[dir="ltr"] .hero-cut-stage{justify-items:end!important}
   html[data-theme="dark"] body,html[data-theme="light"] body,html body{
     background:var(--bg)!important;background-image:none!important}
   .nav-strip{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  /* صورة الهيرو تبدأ من أول الشاشة تحت الهيدر — مفيش شريط خلفية خالص */
+  .hero-cut{margin-top:calc(-1 * var(--header-h) - 30px)!important}
+  .topbar>.nav,.nav-strip{position:relative!important;z-index:60!important}
 }
