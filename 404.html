@@ -875,6 +875,7 @@ html[data-theme="light"] .nf-num{
   .nf-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .nf-actions .btn{width:100%;padding:12px 14px;font-size:13.5px}
   .nf-actions .btn-primary{grid-column:1/-1}
+  .nf-actions .nf-wa{grid-column:1/-1}
 }
 @media(max-width:420px){
   .nf-num{letter-spacing:-.04em}
@@ -944,6 +945,20 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
 @keyframes langSwapImgL{from{opacity:0;transform:translateX(-30px) scale(.985)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html.lang-swap .hero-copy,html.lang-swap .hero-cut .cut-img,html.lang-swap .hero-cut .cut-word,html.lang-swap .kicker{animation:none}}
 </style>
+<style id="nav-strip-404">
+.nav-strip{display:none}
+@media(max-width:1020px){
+ .nav-strip{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:2px;width:fit-content;max-width:calc(100% - 12px);margin:0 auto 8px;padding:5px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 52%,transparent);overflow-x:auto;overflow-y:hidden;box-sizing:border-box;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:0;z-index:126}
+ .nav-strip::-webkit-scrollbar{display:none;width:0;height:0}
+ .nav-strip a{flex:0 0 auto;padding:8px 6px;font-size:11px;line-height:1.2;border-radius:999px;white-space:nowrap;color:var(--muted)}
+ .nav-strip a.is-on{background:var(--accent);color:var(--accent-ink);padding:8px 11px}
+ .menu-btn{display:none!important}
+ .mobile-panel{display:none!important}
+ .topbar,.topbar.is-compact,.topbar.is-stuck{background:transparent!important;border-bottom:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .topbar .nav,.topbar>.nav{background:transparent!important}
+}
+@media(max-width:380px){.nav-strip a{font-size:10.2px;padding:7px 4px}.nav-strip a.is-on{padding:7px 9px}}
+</style>
 </head>
 <body>
 
@@ -956,11 +971,11 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
   </a>
   <nav class="nav-links" id="navLinks" aria-label="Sections">
    <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+   <a href="./" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
    <a href="services.html" data-ar="ما نقدمه" data-en="What I offer">ما نقدمه</a>
    <a href="./#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
    <a href="./#how" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
    <a href="./#quotes" data-ar="الآراء" data-en="Reviews">الآراء</a>
-   <a href="./#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
    <a href="./#about" data-ar="من أنا" data-en="About">من أنا</a>
    <a href="./#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
   </nav>
@@ -972,14 +987,24 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
   </div>
  </div>
  <nav class="mobile-panel" id="mobilePanel">
+  <a href="./" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
   <a href="services.html" data-ar="ما نقدمه" data-en="What I offer">ما نقدمه</a>
   <a href="./#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
   <a href="./#how" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
    <a href="./#quotes" data-ar="الآراء" data-en="Reviews">الآراء</a>
-  <a href="./#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
   <a href="./#about" data-ar="من أنا" data-en="About">من أنا</a>
   <a href="./#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
  </nav>
+
+ <div class="nav-strip" id="navStrip" aria-label="Sections">
+  <a href="./" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+  <a href="services.html" data-ar="ما نقدمه" data-en="What I offer">ما نقدمه</a>
+  <a href="./#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
+  <a href="./#how" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
+  <a href="./#quotes" data-ar="الآراء" data-en="Reviews">الآراء</a>
+  <a href="./#about" data-ar="من أنا" data-en="About">من أنا</a>
+  <a href="./#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+ </div>
 </header>
 
 
@@ -994,7 +1019,6 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
     <a class="btn btn-primary" href="./" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
     <a class="btn btn-secondary" href="services.html" data-ar="ما نقدمه" data-en="What I offer">ما نقدمه</a>
     <a class="btn btn-secondary" href="./#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
-    <a class="btn btn-secondary" href="./#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
     <a class="btn nf-wa" href="#" data-wa="السلام عليكم، عايز أعرف تكلفة تركيب أو صيانة." data-ar="واتساب" data-en="WhatsApp">
      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.8-.6-3.1-1.3-5.1-4.4-5.2-4.6-.2-.2-1.3-1.7-1.3-3.3 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3.1.2.1.7-.1 1.4z"/></svg>
      <span data-ar="واتساب" data-en="WhatsApp">واتساب</span>

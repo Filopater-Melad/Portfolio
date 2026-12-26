@@ -330,3 +330,36 @@
  .hero-cut-stage::after{display:none!important;content:none!important}
  .hero-cut .cut-img{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%)!important}
 }
+
+/* الإنجليزي: الصورة ما تتقصش من ناحية المناخير */
+html[dir="ltr"] .hero-cut .cut-img{margin-inline-end:clamp(2px,1.1vw,20px)!important;margin-inline-start:0!important}
+html[dir="ltr"] .hero-cut-stage{justify-items:end!important}
+
+/* رجّع الإضاءة البنفسجي في الخلفية على الموبايل عشان مفيش منطقة سودة ميتة */
+@media(max-width:1020px){
+ html[data-theme="dark"] body{background:radial-gradient(1100px 620px at 86% -10%,rgba(139,92,246,.10),transparent 62%),var(--bg)!important}
+ html[data-theme="light"] body{background:radial-gradient(1100px 640px at 88% -12%,rgba(231,184,78,.26),transparent 62%),radial-gradient(900px 520px at -8% 6%,rgba(201,138,46,.07),transparent 60%),var(--bg)!important}
+ .hero::after{display:block!important;opacity:.07!important}
+ .hero-cut::after{display:block!important}
+}
+
+/* إضاءة في أعلى الصفحة ورا الهيدر عشان مفيش مستطيل أسود فوق */
+@media(max-width:1020px){
+ body::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+   background:radial-gradient(125% 58% at 72% -12%,rgba(139,92,246,.22),transparent 66%)!important}
+ html[data-theme="light"] body::before{background:radial-gradient(125% 58% at 72% -12%,rgba(231,184,78,.38),transparent 66%)!important}
+}
+
+/* حركة بسيطة جداً: الصورة والاسم بس ناحية نص الصفحة — كل حاجة تانية زي ما هي */
+@media(min-width:1021px){
+ .brand{margin-inline-start:24px}
+
+ html[dir="ltr"] .hero-cut .cut-img{position:relative;left:-14px}
+ html[dir="rtl"] .hero-cut .cut-img{position:relative;left:74px}
+}
+
+/* كلمة FILO الي ورا صورة الهيرو: نفس شكل الإنجليزي في العربي (ديسك توب بس) */
+@media(min-width:1021px){
+ .hero-cut .cut-word{font-size:clamp(96px,10.4vw,190px)!important}
+ html[dir="rtl"] .hero-cut .cut-word{font-family:sans-serif!important}
+}
