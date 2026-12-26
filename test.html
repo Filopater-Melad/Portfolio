@@ -478,6 +478,13 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
 @keyframes langSwapImgL{from{opacity:0;transform:translateX(-30px) scale(.985)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html.lang-swap .hero-copy,html.lang-swap .hero-cut .cut-img,html.lang-swap .hero-cut .cut-word,html.lang-swap .kicker{animation:none}}
 </style>
+<style>
+@media(max-width:1020px){
+  html[data-theme="dark"] body,html[data-theme="light"] body{background-image:none!important}
+  html[data-theme="dark"] body{background-color:#121428!important}
+  html[data-theme="light"] body{background-color:#F1E4C8!important}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
@@ -1527,6 +1534,5 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitWord);
 var lb=document.getElementById('langBtn');if(lb)lb.addEventListener('click',run);
 document.addEventListener('click',function(e){var el=e.target;if(el&&el.closest&&el.closest('[data-lang],[data-theme],.lang-btn,.icon-btn,.menu-btn'))setTimeout(run,60);});
 if(document.readyState!=='loading')run();
-})();</script><div style="position:fixed;top:0;left:0;right:0;height:100px;background:#ff0000;z-index:2147483647;pointer-events:none"></div>
-</body>
+})();</script></body>
 </html>
