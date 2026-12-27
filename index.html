@@ -859,6 +859,11 @@ var panel=document.getElementById('mobilePanel');
 if(!topbar) return;
 var links=[].slice.call(document.querySelectorAll('#navLinks a[href^="#"]'));
 var sections=links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+var exploreSec=document.getElementById('explore');
+if(exploreSec) sections.push(exploreSec);
+var homeSec=document.getElementById('home');
+if(homeSec) sections.push(homeSec);
+sections=sections.filter(Boolean);
 function positionPill(){
 if(!pill||!navLinks) return;
 var act=navLinks.querySelector('a.active');
@@ -877,6 +882,8 @@ a.classList.toggle('active', a.getAttribute('href')==='#'+id);
 if(navLinks){
 var svcLink=navLinks.querySelector('a[href="services.html"]');
 if(svcLink) svcLink.classList.toggle('active', id==='explore');
+var homeLink=navLinks.querySelector('a[href="index.html"]');
+if(homeLink && document.getElementById('home')) homeLink.classList.toggle('active', id==='home');
 }
 [].slice.call(document.querySelectorAll('#mobilePanel a')).forEach(function(a){
 a.classList.toggle('active', a.getAttribute('href')==='#'+id);
@@ -887,17 +894,16 @@ var ticking=false;
 function update(){
 topbar.classList.toggle('is-compact', window.scrollY>26);
 var mark=window.scrollY + topbar.offsetHeight + 110;
-var current=null;
-sections.forEach(function(s){ if(s && s.offsetTop<=mark) current=s; });
+var current=null,bestTop=-1e9;
+sections.forEach(function(s){ if(!s) return; var t=s.offsetTop; if(t<=mark&&t>bestTop){ bestTop=t; current=s; } });
 if(window.innerHeight+window.scrollY >= document.body.scrollHeight-6){
-current=sections[sections.length-1];
+var deep=null,dt=-1e9;
+sections.forEach(function(s){ if(s&&s.offsetTop>dt){ dt=s.offsetTop; deep=s; } });
+current=deep;
 }
 setActive(current?current.id:'');
 }
-function onScroll(){
-if(ticking) return; ticking=true;
-requestAnimationFrame(function(){ ticking=false; update(); });
-}
+function onScroll(){ update(); }
 window.addEventListener('scroll',onScroll,{passive:true});
 window.addEventListener('resize',positionPill);
 links.concat([].slice.call(document.querySelectorAll('.brand[href^="#"]'))).forEach(function(a){
@@ -947,7 +953,7 @@ if(typeof window.setLanguage==='function'){
 var orig=window.setLanguage;
 window.setLanguage=function(v){
 orig(v);
-requestAnimationFrame(function(){ positionPill(); onScroll(); });
+requestAnimationFrame(function(){ positionPill(); onScroll(); if(window.__fitWord) window.__fitWord(); });
 setTimeout(positionPill,120);
 };
 }
@@ -1503,7 +1509,18 @@ return [minL,maxR];
 function fitWord(){
 var st=document.querySelector('.hero-cut-stage');if(!st)return;
 var w=st.querySelector('.cut-word');if(!w)return;
+w.style.removeProperty('left');w.style.removeProperty('right');w.style.removeProperty('inset-inline-start');
+var isRtl=getComputedStyle(document.documentElement).direction==='rtl';
 if(window.innerWidth<981){w.style.fontSize='';w.style.left='';w.style.right='';return;}
+if(!isRtl){
+/* الإنجليزي: نفس مكان الاسم في العربي بالمرايا، بدون ما يتقص من برة الشاشة */
+w.style.fontSize='';w.style.right='auto';w.style.insetInlineStart='auto';
+var stb=st.getBoundingClientRect();
+w.style.setProperty('right','auto','important');
+w.style.setProperty('inset-inline-start','auto','important');
+w.style.setProperty('left',Math.round(stb.width*0.02)+'px','important');
+return;
+}
 var imgs=st.querySelectorAll('.cut-img'),img=null,i;
 for(i=0;i<imgs.length;i++){if(getComputedStyle(imgs[i]).display!=='none'){img=imgs[i];break;}}
 if(!img)return;
@@ -1535,6 +1552,7 @@ var o2=Math.max(16,Math.min(64,Math.round(ww2*(rtl?0.10:0.12))));
 if(rtl){w.style.right='auto';w.style.left=Math.round(il+iw*s2[1]-o2)+'px';}
 else{w.style.left='auto';w.style.right=Math.round(stw-(il+iw*s2[0]+o2))+'px';}
 }
+window.__fitWord=fitWord;
 function run(){fitWord();setTimeout(fitWord,60);setTimeout(fitWord,900);setTimeout(fitWord,1500);}
 window.addEventListener('load',run);
 window.addEventListener('resize',fitWord);
@@ -1597,6 +1615,20 @@ if(document.readyState!=='loading')run();
   .dock,.dock-item,.dock-item span{transition:none}
   .dock-item .rip{animation:none;display:none}
 }
+
+.promise{gap:0;background:var(--panel)}
+.promise .pi+.pi{border-inline-start:1px solid var(--line)}
+@media(max-width:640px){
+  .promise{grid-template-columns:1fr;max-width:none}
+  .promise .pi{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:13px;row-gap:2px;padding:14px 16px;text-align:start}
+  .promise .pi-i{grid-row:1 / span 2;margin-bottom:0}
+  .promise .pi+.pi{border-inline-start:0;border-top:1px solid var(--line)}
+}
+
+/* الاسم ورا صورة الهيرو: نفس المكان في العربي والإنجليزي (مرايا) */
+.hero-cut .cut-word{inset-inline-start:auto}
+html[dir="rtl"] .hero-cut .cut-word{right:2%;left:auto}
+html[dir="ltr"] .hero-cut .cut-word{font-size:clamp(96px,12.4vw,190px)}
 </style>
 
 <nav class="dock" id="dock" aria-label="التنقل السريع">
