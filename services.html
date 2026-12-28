@@ -645,5 +645,78 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitWord);
 var lb=document.getElementById('langBtn');if(lb)lb.addEventListener('click',run);
 document.addEventListener('click',function(e){var el=e.target;if(el&&el.closest&&el.closest('[data-lang],[data-theme],.lang-btn,.icon-btn,.menu-btn'))setTimeout(run,60);});
 if(document.readyState!=='loading')run();
-})();</script></body>
+})();</script><script>
+/* Filo — cursor trail (desktop) + tap ripple (touch). 28 Dec 2026 */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var st=document.createElement('style');
+  st.textContent=
+   'html,body,body *{cursor:default!important}'+
+   'a,button,summary,label[for],[role="button"],.btn,.dock-item,.pcar-btn,.pcar-dot,.lang-btn,.icon-btn,.menu-btn,.pcar-dots{cursor:pointer!important}'+
+   'input,textarea,select{cursor:auto!important}'+
+   '*,*::before,*::after{-webkit-tap-highlight-color:transparent!important}'+
+   '.dock,.dock *,.btn,button,.lang-btn,.icon-btn,.pcar-btn,.pcar-dot{-webkit-user-select:none;user-select:none}'+
+   '.fx-rip{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;pointer-events:none;z-index:9998;'+
+   'transform:translate(-50%,-50%);'+
+   'background:radial-gradient(circle,currentColor 0%,color-mix(in srgb,currentColor 70%,transparent) 30%,transparent 68%);'+
+   'filter:blur(2px);opacity:.55;animation:fxRip .66s cubic-bezier(.18,.75,.32,1) forwards}'+
+   '@keyframes fxRip{0%{width:18px;height:18px;opacity:.6}100%{width:var(--fx-sz,240px);height:var(--fx-sz,240px);opacity:0}}';
+  document.head.appendChild(st);
+
+  var root=document.documentElement, col='#E7B84E';
+  function readCol(){var t=root.getAttribute('data-theme');var v=getComputedStyle(root).getPropertyValue(t==='light'?'--accent2':'--accent').trim(); if(v)col=v;}
+  readCol();
+  new MutationObserver(readCol).observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+  /* ---- desktop: line trail behind the cursor ---- */
+  var cv=document.createElement('canvas');
+  cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9997';
+  document.body.appendChild(cv);
+  var ctx=cv.getContext('2d');
+  function size(){var d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);ctx.setTransform(d,0,0,d,0,0);}
+  size(); addEventListener('resize',size,{passive:true});
+
+  var pts=[], raf=0, LIFE=760, last=0;
+  function loop(){
+    var now=performance.now();
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    while(pts.length && now-pts[0].t>LIFE) pts.shift();
+    if(pts.length>1){
+      ctx.lineCap='round'; ctx.strokeStyle=col;
+      for(var i=1;i<pts.length;i++){
+        var a=1-(now-pts[i].t)/LIFE;
+        if(a<=0) continue;
+        ctx.globalAlpha=a*0.72;
+        ctx.lineWidth=1+4.6*a;
+        ctx.beginPath(); ctx.moveTo(pts[i-1].x,pts[i-1].y); ctx.lineTo(pts[i].x,pts[i].y); ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+    }
+    raf = pts.length ? requestAnimationFrame(loop) : 0;
+  }
+  addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse') return;
+    var now=performance.now();
+    if(now-last<12) return;
+    last=now;
+    pts.push({x:e.clientX,y:e.clientY,t:now});
+    if(pts.length>64) pts.shift();
+    if(!raf) raf=requestAnimationFrame(loop);
+  },{passive:true});
+
+  /* ---- touch: soft ring ripple ---- */
+  addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse') return;
+    var d=document.createElement('div');
+    d.className='fx-rip';
+    d.style.left=e.clientX+'px'; d.style.top=e.clientY+'px';
+    d.style.color=col;
+    d.style.setProperty('--fx-sz',Math.round(Math.min(innerWidth,innerHeight)*0.62)+'px');
+    document.body.appendChild(d);
+    setTimeout(function(){ if(d.parentNode) d.remove(); },600);
+  },{passive:true});
+})();
+</script>
+
+</body>
 </html>
