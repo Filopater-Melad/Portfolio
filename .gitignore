@@ -1,0 +1,14 @@
+# نظام التشغيل
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# محررات وأدوات
+.vscode/
+.idea/
+*.log
+
+# مؤقتات
+*.tmp
+*.bak
+node_modules/
