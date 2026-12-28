@@ -33,7 +33,6 @@
 <meta name="twitter:description" content="تركيب شبكات وكاميرات مراقبة وأنظمة IT — معاينة وسعر واضح قبل ما نبدأ.">
 <meta name="twitter:image" content="https://filopater-melad.github.io/Portfolio/preview.jpg">
 <meta name="twitter:image:alt" content="Eng Filopater Melad — networks, CCTV and IT">
-<link rel="preload" href="fonts/alexandria-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" imagesrcset="filo-cut-dark-420.webp 420w, filo-cut-dark-620.webp 620w, filo-cut-dark.webp 757w" imagesizes="(max-width: 1020px) 57vw, 900px" fetchpriority="high">
 <style>
 @font-face {
@@ -301,7 +300,7 @@ html[data-theme="light"] .pi small{color:#4a5745}
 <style>#topbar,#topbar.is-compact{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.brand-avatar .brand-fallback{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:#7F4DF7;color:#fff;font-size:23px;font-weight:800;line-height:1}.brand-avatar .brand-fallback[hidden]{display:none}</style>
 <style>
 /* حركة دخول صورة الهيرو: مرة واحدة أول ما العميل يفتح الموقع، من تحت لفوق بحركة 3D */
-.hero-entrance .hero-cut-stage .cut-img{animation:cutRise 1150ms cubic-bezier(.16,.84,.24,1) both}
+.hero-entrance .hero-cut-stage .cut-img,.hero-entrance .hero-cut-stage .cut-word{animation:cutRise 1150ms cubic-bezier(.16,.84,.24,1) both}
 .hero-entrance .hero-cut-stage .cut-word{animation:cutWord 1150ms cubic-bezier(.16,.84,.24,1) both}
 @keyframes cutRise{
 0%{transform:perspective(1400px) translate3d(0,74px,-75px) rotateX(11deg) scale(.925,.925)}
@@ -494,12 +493,12 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
 <!-- ═══════════════════════════════════════════════════════════════
      عايز تغيّر صورتك؟ تلات خطوات وخلاص:
 
-     ١. سمّي الصورة  profile.jpg  (أو profile.png)
+     ١. سمّي الصورة  profile.webp  (أو profile.png)
      ٢. حطها في نفس الفولدر اللي فيه index.html
      ٣. اعمل Refresh في المتصفح
 
      نفس الطريقة لباقي الصور:
-       about.jpg    ← صورتك في قسم "من أنا"
+       about.webp    ← صورتك في قسم "من أنا"
        preview.jpg  ← الصورة اللي بتظهر لما تبعته لينك على واتساب أو فيسبوك
 
      صور الأعمال (قسم "الأعمال"): الكاروسيل بيدوّر على work-1.webp … work-5.webp
@@ -515,7 +514,7 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
 <header class="topbar" id="topbar">
  <div class="container nav">
   <a class="brand" href="#home" aria-label="Filo">
-   <span class="brand-avatar"><img src="profile.jpg" alt="" width="300" height="400" decoding="async" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="brand-fallback" aria-hidden="true" hidden>F</span></span>
+   <span class="brand-avatar"><img src="profile.webp" alt="" width="300" height="400" decoding="async" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="brand-fallback" aria-hidden="true" hidden>F</span></span>
    <span class="brand-text"><b>Filo</b><small data-ar="شبكات • كاميرات • تقنية معلومات" data-en="NETWORKS • CCTV • IT">شبكات • كاميرات • تقنية معلومات</small></span>
   </a>
   <nav class="nav-links" id="navLinks" aria-label="Sections">
@@ -606,7 +605,7 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
  <div class="section-head reveal"><div class="eyebrow" data-ar="مختارات من الأعمال" data-en="SELECTED WORK">مختارات من الأعمال</div><h2 data-ar="أعمال تتحدث&lt;br&gt;عن نفسها." data-en="Work that speaks&lt;br&gt;for itself.">أعمال تتحدث<br>عن نفسها.</h2><p data-ar="اسحب لعرض بقية الأعمال — من أول كابل لآخر كاميرا." data-en="Swipe to see the rest — from the first cable to the last camera.">اسحب لعرض بقية الأعمال — من أول كابل لآخر كاميرا.</p></div>
 
  <div class="pcar reveal" id="pcar">
-  <div class="pcar-stage" id="pcarStage" role="group" aria-roledescription="carousel" aria-label="الأعمال" tabindex="0">
+  <div class="pcar-stage" id="pcarStage" role="group" aria-roledescription="carousel" aria-label="الأعمال" data-ar-aria="الأعمال" data-en-aria="Work" tabindex="0">
    <article class="pcard project" data-i="0">
     <div class="pcard-media"><div class="pcard-ph"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="26" height="22" rx="4"/><circle cx="19" cy="24" r="5"/><path d="M32 20l10-4v16l-10-4"/></svg></div><img data-src="work-1.webp" data-srcset="work-1-600.webp 600w, work-1.webp 1000w" sizes="(max-width:700px) 92vw, 560px" alt="تركيب كاميرات مراقبة" data-ar-alt="تركيب كاميرات مراقبة" data-en-alt="CCTV installation" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
     <div class="pcard-shade"></div>
@@ -635,12 +634,12 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
   </div>
 
   <div class="pcar-nav">
-   <button class="pcar-btn" type="button" id="pcarPrev" aria-label="السابق">‹</button>
+   <button class="pcar-btn" type="button" id="pcarPrev" aria-label="السابق" data-ar-aria="السابق" data-en-aria="Previous">‹</button>
    <div class="pcar-meta">
     <b class="pcar-count"><span id="pcarNow">01</span><i>/</i><span id="pcarTotal">05</span></b>
     <span class="pcar-name" id="pcarName"></span>
    </div>
-   <button class="pcar-btn" type="button" id="pcarNext" aria-label="التالي">›</button>
+   <button class="pcar-btn" type="button" id="pcarNext" aria-label="التالي" data-ar-aria="التالي" data-en-aria="Next">›</button>
   </div>
   <div class="pcar-dots" id="pcarDots"></div>
  </div>
@@ -739,7 +738,7 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
 </div></section>
 
 <section class="section" id="about"><div class="container about-grid">
- <div class="about-photo reveal"><img src="about.jpg" alt="فيلو في أثناء العمل" data-ar-alt="فيلو في أثناء العمل" data-en-alt="Filo at work" loading="lazy" decoding="async" onerror="this.style.display='none'"><div class="photo-placeholder"><div><div class="avatar">ف</div><strong data-ar="صورتك الشخصية أو صورة أثناء العمل" data-en="Your portrait or a photo at work">صورتك الشخصية أو صورة أثناء العمل</strong><small data-ar="حط ملف اسمه about.jpg" data-en="Add a file named about.jpg">حط ملف اسمه about.jpg</small></div></div></div>
+ <div class="about-photo reveal"><img src="about.webp" alt="فيلو في أثناء العمل" data-ar-alt="فيلو في أثناء العمل" data-en-alt="Filo at work" loading="lazy" decoding="async" onerror="this.style.display='none'"><div class="photo-placeholder"><div><div class="avatar">ف</div><strong data-ar="صورتك الشخصية أو صورة أثناء العمل" data-en="Your portrait or a photo at work">صورتك الشخصية أو صورة أثناء العمل</strong><small data-ar="حط ملف اسمه about.webp" data-en="Add a file named about.webp">حط ملف اسمه about.webp</small></div></div></div>
  <div class="about-copy reveal"><div class="eyebrow" data-ar="نبذة عني" data-en="A LITTLE ABOUT ME">نبذة عني</div><h2 data-ar="أنا فيلو.&lt;br&gt;دقة في التنفيذ، ووضوح في كل خطوة." data-en="I'm Filo.&lt;br&gt;Precise execution, clarity at every step.">أنا فيلو.<br>دقة في التنفيذ، ووضوح في كل خطوة.</h2><p data-ar="أعمل في الشبكات وكاميرات المراقبة وتقنية المعلومات، مع تركيز على تنفيذ منظم وواضح وسهل الاستخدام والصيانة." data-en="I work in networking, CCTV and IT, with a focus on installations that are organized, clear, easy to use and easy to maintain.">أعمل في الشبكات وكاميرات المراقبة وتقنية المعلومات، مع تركيز على تنفيذ منظم وواضح وسهل الاستخدام والصيانة.</p><p data-ar="هدفي أن يؤدي كل جزء في النظام وظيفته بكفاءة، وأن تعرف بالضبط ما تم تنفيذه وكيف تستفيد منه." data-en="My goal is for every part of the system to do its job reliably, and for you to know exactly what was installed and how to use it.">هدفي أن يؤدي كل جزء في النظام وظيفته بكفاءة، وأن تعرف بالضبط ما تم تنفيذه وكيف تستفيد منه.</p><div class="tags"><span class="tag">Networking</span><span class="tag">CCTV</span><span class="tag">IT Support</span><span class="tag">Infrastructure</span></div></div>
 </div></section>
 
@@ -762,7 +761,7 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
 <footer><div class="container footer-inner"><span data-ar="© 2026 فيلو. جميع الحقوق محفوظة." data-en="© 2026 Filo. All rights reserved.">© 2026 فيلو. جميع الحقوق محفوظة.</span><span data-ar="صُمم باهتمام بالتفاصيل." data-en="Designed with attention to detail.">صُمم باهتمام بالتفاصيل.</span><span class="ver" title="نسخة الموقع">v7-0</span></div></footer>
 
 
-<div class="lb" id="lb"><button class="lb-x" aria-label="close">&times;</button><img alt="" onerror="this.style.display='none'"></div>
+<div class="lb" id="lb"><button class="lb-x" aria-label="إغلاق" data-ar-aria="إغلاق" data-en-aria="Close">&times;</button><img alt="" onerror="this.style.display='none'"></div>
 <a class="wa-float" href="#" data-wa="السلام عليكم، عايز أعرف تكلفة تركيب أو صيانة.">
  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.8-.6-3.1-1.3-5.1-4.4-5.2-4.6-.2-.2-1.3-1.7-1.3-3.3 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3.1.2.1.7-.1 1.4z"/></svg>
  <span data-ar="تواصل عبر واتساب" data-en="WhatsApp me">تواصل عبر واتساب</span>
@@ -804,6 +803,10 @@ document.querySelectorAll('[data-ar-alt][data-en-alt]').forEach(function(el){
 var alt = el.dataset[value+'Alt'];
 if(alt) el.setAttribute('alt', alt);
 });
+document.querySelectorAll('[data-ar-aria][data-en-aria]').forEach(function(el){
+var lab = el.dataset[value+'Aria'];
+if(lab) el.setAttribute('aria-label', lab);
+});
 try{localStorage.setItem('filo-lang',value);}catch(e){}
 }
 function applyWhatsApp(){
@@ -818,6 +821,7 @@ themeBtn.addEventListener('click',function(){ setTheme(theme==='dark'?'light':'d
 langBtn.addEventListener('click',function(){ setLanguage(lang==='ar'?'en':'ar'); });
 setTheme(theme);
 setLanguage(lang);
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setLanguage(lang);});}
 applyWhatsApp();
 var lbEl = document.getElementById('lb');
 var lbImg = lbEl ? lbEl.querySelector('img') : null;
@@ -1506,21 +1510,24 @@ var minL=1,maxR=0,n=14,i,t,s;
 for(i=0;i<=n;i++){t=t0+(t1-t0)*i/n;s=silAt(t);if(s[0]<minL)minL=s[0];if(s[1]>maxR)maxR=s[1];}
 return [minL,maxR];
 }
+function placeWord(){
+if(window.innerWidth<981)return;
+var st=document.querySelector('.hero-cut-stage');if(!st)return;
+var w=st.querySelector('.cut-word');if(!w)return;
+var imgs=st.querySelectorAll('.cut-img'),img=null,i;
+for(i=0;i<imgs.length;i++){if(getComputedStyle(imgs[i]).display!=='none'){img=imgs[i];break;}}
+if(!img)return;
+var ih=img.offsetHeight,it=img.offsetTop;
+if(!ih)return;
+w.style.setProperty('top',Math.round(it+ih*0.23)+'px','important');
+w.style.setProperty('bottom','auto','important');
+}
 function fitWord(){
+placeWord();
 var st=document.querySelector('.hero-cut-stage');if(!st)return;
 var w=st.querySelector('.cut-word');if(!w)return;
 w.style.removeProperty('left');w.style.removeProperty('right');w.style.removeProperty('inset-inline-start');
-var isRtl=getComputedStyle(document.documentElement).direction==='rtl';
 if(window.innerWidth<981){w.style.fontSize='';w.style.left='';w.style.right='';return;}
-if(!isRtl){
-/* الإنجليزي: نفس مكان الاسم في العربي بالمرايا، بدون ما يتقص من برة الشاشة */
-w.style.fontSize='';w.style.right='auto';w.style.insetInlineStart='auto';
-var stb=st.getBoundingClientRect();
-w.style.setProperty('right','auto','important');
-w.style.setProperty('inset-inline-start','auto','important');
-w.style.setProperty('left',Math.round(stb.width*0.02)+'px','important');
-return;
-}
 var imgs=st.querySelectorAll('.cut-img'),img=null,i;
 for(i=0;i<imgs.length;i++){if(getComputedStyle(imgs[i]).display!=='none'){img=imgs[i];break;}}
 if(!img)return;
@@ -1528,6 +1535,29 @@ var iw=img.offsetWidth,ih=img.offsetHeight,il=img.offsetLeft,it=img.offsetTop;
 if(!iw||!ih)return;
 var stw=st.clientWidth;
 var rtl=getComputedStyle(document.documentElement).direction==='rtl';
+/* التابلت بالعرض: الصورة تتزق على الطرف وتسيب مسافة عن الكلام */
+img.style.removeProperty('margin-inline-start');
+if(!rtl){
+/* الإنجليزي: الاسم على شمال الراس وجزء من الـ O داخل الراس زي العربي بالمرايا */
+w.style.fontSize='';
+var wwE=w.offsetWidth;
+if(!wwE)return;
+var headE=il+iw*0.23;
+var leftE=Math.round(headE-wwE*0.78);
+/* الاسم ميجيش تحت الكلام */
+var h1E=(st.closest('.hero-cut')||document).querySelector('.hero-copy h1');
+if(h1E){
+var srE=st.getBoundingClientRect(),teE=-1e9,rcs=null;
+try{var rngE=document.createRange();rngE.selectNodeContents(h1E);rcs=rngE.getClientRects();}catch(e){rcs=null;}
+if(rcs&&rcs.length){for(var qi=0;qi<rcs.length;qi++){if(rcs[qi].right-srE.left>teE)teE=rcs[qi].right-srE.left;}}
+if(!teE){teE=h1E.getBoundingClientRect().right-srE.left;}
+if(leftE<teE+20)leftE=Math.round(teE+20);
+}
+w.style.setProperty('right','auto','important');
+w.style.setProperty('inset-inline-start','auto','important');
+w.style.setProperty('left',leftE+'px','important');
+return;
+}
 var res=parseFloat(w.style.fontSize)||100,k;
 for(k=0;k<7;k++){
 w.style.fontSize=res+'px';
@@ -1535,8 +1565,8 @@ var ww=w.offsetWidth,wh=w.offsetHeight;
 if(!ww)break;
 var s=silAt((w.offsetTop+wh/2-it)/ih);
 var HW=iw*(s[1]-s[0]);
-var ov=Math.max(16,Math.min(64,Math.round(ww*(rtl?0.10:0.12))));
-var lane=rtl?((stw-14)-(il+iw*s[1])):((il+iw*s[0])-14);
+var ov=Math.max(16,Math.min(64,Math.round(ww*0.10)));
+var lane=(stw-14)-(il+iw*s[1]);
 var want=Math.min(lane+ov,HW*1.05);
 if(want<150)want=Math.min(150,lane+ov);
 var nf=res*want/ww;
@@ -1548,10 +1578,11 @@ res=Math.round(res);
 w.style.fontSize=res+'px';
 var wt=w.offsetTop,wh2=w.offsetHeight,ww2=w.offsetWidth;
 var s2=silAt((wt+wh2/2-it)/ih);
-var o2=Math.max(16,Math.min(64,Math.round(ww2*(rtl?0.10:0.12))));
-if(rtl){w.style.right='auto';w.style.left=Math.round(il+iw*s2[1]-o2)+'px';}
-else{w.style.left='auto';w.style.right=Math.round(stw-(il+iw*s2[0]+o2))+'px';}
+var o2=Math.max(16,Math.min(64,Math.round(ww2*0.10)));
+w.style.right='auto';
+w.style.left=Math.round(il+iw*s2[1]-o2)+'px';
 }
+
 window.__fitWord=fitWord;
 function run(){fitWord();setTimeout(fitWord,60);setTimeout(fitWord,900);setTimeout(fitWord,1500);}
 window.addEventListener('load',run);
@@ -1629,9 +1660,51 @@ if(document.readyState!=='loading')run();
 .hero-cut .cut-word{inset-inline-start:auto}
 html[dir="rtl"] .hero-cut .cut-word{right:2%;left:auto}
 html[dir="ltr"] .hero-cut .cut-word{font-size:clamp(96px,12.4vw,190px)}
+
+/* الاسم ورا الهيرو: تباعد أوسع على الشاشات الأصغر عشان الحروف ما تتداخلش */
+@media(max-width:1280px){.hero-cut .cut-word{letter-spacing:-.005em}}
+/* صورة الهيرو ما تتقصش من عند الضهر */
+.hero-cut .cut-img{max-width:100%}
+html[dir="ltr"] .hero-cut .cut-img{margin-inline-end:0}
+@media(max-width:1100px){
+ .hero-cut .cut-img{margin-inline:0!important;justify-self:center}
+ .hero-cut-stage{justify-content:center}
+}
+/* حرف صورة الهيرو: تلطيف بسيط جدًا عند الحد الشمال عشان القص ما يبانش خط */
+.hero-cut .cut-img{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,rgba(0,0,0,1) 2.5%,rgba(0,0,0,1) 100%);mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,rgba(0,0,0,1) 2.5%,rgba(0,0,0,1) 100%)}
+@media(max-width:1100px){.hero-cut .cut-img{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,rgba(0,0,0,1) 4%,rgba(0,0,0,1) 100%);mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,rgba(0,0,0,1) 4%,rgba(0,0,0,1) 100%)}}
+
+/* الإنجليزي: العنوان سطرين زي ما اتفقنا */
+/* التابلت بالعرض: الصورة على الطرف ومش لازقة في الكلام */
+@media(min-width:641px) and (max-width:1100px){
+ .hero-cut-stage{display:block}
+ .hero-cut .cut-img{position:absolute;top:0;bottom:auto;left:10px;right:auto;margin:0!important;height:calc((100svh - var(--header-h) - 64px)*.86)}
+ html[dir="ltr"] .hero-cut .cut-img{left:auto;right:10px}
+ /* الإنجليزي على التابلت: نفس حجم العربي وملزوق في الطرف اليمين */
+ html[dir="ltr"] .hero-cut .cut-img{position:absolute!important;top:0!important;bottom:auto!important;height:calc((100svh - var(--header-h) - 64px)*.86)!important;left:auto!important;right:0!important;margin:0!important}
+ html[dir="rtl"] .hero-cut .cut-img{position:absolute!important;top:0!important;bottom:auto!important;height:calc((100svh - var(--header-h) - 64px)*.86)!important;right:auto!important;left:0!important;margin:0!important}
+}
+/* المربعات التلاتة: أقصر وكلامها منسق */
+@media(min-width:641px){.promise{width:max-content;max-width:100%;grid-template-columns:repeat(3,auto)}}
+/* الموبايل: صورة الهيرو زي ما كانت بالظبط (10px من الطرف، طول المسرح، عرض تلقائي) */
+@media(max-width:640px){
+ .hero-cut .cut-img{position:absolute;bottom:0;left:10px;right:auto;margin:0!important;height:100%;width:auto;max-width:none}
+ html[dir="ltr"] .hero-cut .cut-img{left:auto;right:10px}
+}
+.hero-cut .hero-copy{min-width:0}
+.pi{padding:11px 12px 10px;gap:1px}
+.pi b{font-size:12px;line-height:1.38}
+.pi small{font-size:10.5px;line-height:1.45}
+/* المربعات التلاتة: نفس الشكل، والنص متساوي ومترتب */
+@media(min-width:641px){
+ .promise .pi{display:flex;flex-direction:column}
+ .promise .pi-i{margin:0 0 6px}
+ .promise .pi b{font-size:12.5px;line-height:1.45}
+ .promise .pi small{font-size:11px;line-height:1.5}
+}
 </style>
 
-<nav class="dock" id="dock" aria-label="التنقل السريع">
+<nav class="dock" id="dock" aria-label="التنقل السريع" data-ar-aria="التنقل السريع" data-en-aria="Quick navigation">
   <a class="dock-item is-on" href="#home" data-spy="home">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
     <span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
