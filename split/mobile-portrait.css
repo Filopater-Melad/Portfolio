@@ -1,9 +1,0 @@
-/* 1) موبايل بالطول — لحد 620px عرض */
-@media(max-width:620px){
- .hero-cut{overflow:visible!important}
- .hero-cut .hero-aurora{top:-40px!important}
- /* الصورة والكلام: الزرار يبان كامل تحت الصورة على الموبايل */
- .hero-cut-stage{height:53svh!important;min-height:0!important}
- .hero-cut .hero-copy>p{margin-top:10px!important}
- .hero-cut .hero-buttons{margin-top:12px!important}
-}
