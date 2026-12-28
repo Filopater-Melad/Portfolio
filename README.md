@@ -1,15 +1,6 @@
 Filopater Melad — Portfolio
 Personal site for network, CCTV and IT work in Egypt. Arabic-first with a full English version, light and dark themes.
-Live: https://filopater-melad.github.io/Portfolio/
-Static HTML, CSS and vanilla JavaScript. No build step, no framework, no dependencies.
-Structure
-index.html        Home
-services.html     Services
-devices.html      Devices
-404.html          Not found
-src/css/          Stylesheets
-assets/images/    Photos and preview image
-assets/fonts/     Self-hosted fonts
+Live: https://filopater-melad.github.io/
 
 Editing
 Text — every element carries data-ar and data-en. Change both, never one.
