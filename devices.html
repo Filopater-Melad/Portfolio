@@ -685,18 +685,18 @@ if(document.readyState!=='loading')run();
     while(pts.length && now-pts[0].t>LIFE) pts.shift();
     if(pts.length>1){
       ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=col;
-      /* soft tail: whole path, wide and faint */
-      ctx.globalAlpha=0.12; ctx.lineWidth=5;
+      /* soft glow: whole path, wide, blurred */
+      ctx.filter='blur(4px)'; ctx.globalAlpha=0.16; ctx.lineWidth=7;
       ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
       for(var i=1;i<pts.length;i++) ctx.lineTo(pts[i].x,pts[i].y);
       ctx.stroke();
-      /* bright head: newest part of the path only */
+      /* bright head: newest part, gently blurred */
       var s0=Math.max(1,Math.floor(pts.length*0.55));
-      ctx.globalAlpha=0.38; ctx.lineWidth=2.2;
+      ctx.filter='blur(1.6px)'; ctx.globalAlpha=0.34; ctx.lineWidth=2.6;
       ctx.beginPath(); ctx.moveTo(pts[s0-1].x,pts[s0-1].y);
       for(var j=s0;j<pts.length;j++) ctx.lineTo(pts[j].x,pts[j].y);
       ctx.stroke();
-      ctx.globalAlpha=1;
+      ctx.filter='none'; ctx.globalAlpha=1;
     }
     raf = pts.length ? requestAnimationFrame(loop) : 0;
   }
@@ -710,7 +710,23 @@ if(document.readyState!=='loading')run();
     if(!raf) raf=requestAnimationFrame(loop);
   },{passive:true});
 
-  /* ---- touch: soft ring ripple ---- */
+  /* ---- nav / dock: light up the item the pointer passes over ---- */
+  var dock=document.getElementById('dock');
+  if(dock){
+    var hot=null;
+    function setHot(el){ if(el===hot) return; if(hot) hot.classList.remove('fx-hot'); hot=el; if(hot) hot.classList.add('fx-hot'); }
+    addEventListener('pointermove',function(e){
+      if(e.pointerType==='mouse'){ setHot(null); return; }
+      var r=dock.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){ setHot(null); return; }
+      var el=document.elementFromPoint(e.clientX,e.clientY);
+      setHot(el && el.closest ? el.closest('.dock-item') : null);
+    },{passive:true});
+    addEventListener('pointerup',function(){setHot(null);},{passive:true});
+    addEventListener('pointercancel',function(){setHot(null);},{passive:true});
+  }
+
+  /* ---- touch: soft ripple ---- */
   addEventListener('pointerdown',function(e){
     if(e.pointerType==='mouse') return;
     var d=document.createElement('div');
