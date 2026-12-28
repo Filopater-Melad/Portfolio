@@ -376,3 +376,14 @@ html[dir="ltr"] .hero-cut-stage{justify-items:end!important}
 /* 28 ديسمبر — بار التنقل في الموبايل: نفس الترتيب من اليمين للشمال في العربي والإنجليزي */
 html[lang="en"] .dock{direction:rtl}
 html[lang="en"] .dock .dock-item{direction:ltr}
+
+/* 28 ديسمبر — صورة الهيرو في الموبايل: في نص الشاشة بالظبط، في العربي والإنجليزي */
+@media(max-width:640px){
+  .hero-cut .hero-cut-stage{justify-items:center!important;justify-content:center!important}
+  .hero-cut .cut-img{position:relative!important;left:auto!important;right:auto!important;
+    inset-inline:auto!important;margin-inline:auto!important;display:block!important}
+}
+
+/* 28 ديسمبر — منع تحديد النص بالماوس (السحب بيدّي تحديد أزرق) */
+html,body,body *{-webkit-user-select:none!important;-moz-user-select:none!important;user-select:none!important}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text!important;-moz-user-select:text!important;user-select:text!important}

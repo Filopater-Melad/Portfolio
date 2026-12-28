@@ -682,14 +682,18 @@ if(document.readyState!=='loading')run();
     ctx.clearRect(0,0,innerWidth,innerHeight);
     while(pts.length && now-pts[0].t>LIFE) pts.shift();
     if(pts.length>1){
-      ctx.lineCap='round'; ctx.strokeStyle=col;
-      for(var i=1;i<pts.length;i++){
-        var a=1-(now-pts[i].t)/LIFE;
-        if(a<=0) continue;
-        ctx.globalAlpha=a*0.72;
-        ctx.lineWidth=1+4.6*a;
-        ctx.beginPath(); ctx.moveTo(pts[i-1].x,pts[i-1].y); ctx.lineTo(pts[i].x,pts[i].y); ctx.stroke();
-      }
+      ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=col;
+      /* soft tail: whole path, wide and faint */
+      ctx.globalAlpha=0.12; ctx.lineWidth=5;
+      ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
+      for(var i=1;i<pts.length;i++) ctx.lineTo(pts[i].x,pts[i].y);
+      ctx.stroke();
+      /* bright head: newest part of the path only */
+      var s0=Math.max(1,Math.floor(pts.length*0.55));
+      ctx.globalAlpha=0.38; ctx.lineWidth=2.2;
+      ctx.beginPath(); ctx.moveTo(pts[s0-1].x,pts[s0-1].y);
+      for(var j=s0;j<pts.length;j++) ctx.lineTo(pts[j].x,pts[j].y);
+      ctx.stroke();
       ctx.globalAlpha=1;
     }
     raf = pts.length ? requestAnimationFrame(loop) : 0;
