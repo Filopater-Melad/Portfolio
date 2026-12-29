@@ -486,6 +486,203 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
 <link rel="stylesheet" href="split/desktop.css">
 <link rel="stylesheet" href="split/large.css">
 <link rel="stylesheet" href="split/tv.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style id="liquid-glass">
+/* ── Liquid Glass (regular variant) + human-craft tokens ──────────────
+   Mobile (<=640px) is strictly frozen: all visual/glass/spacing rules
+   below live inside @media (min-width:641px). */
+:root{
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
+  --ease-glass:cubic-bezier(.22,.61,.36,1);
+  --dur-fast:180ms;--dur-mid:260ms;--dur-slow:320ms;
+  --glass-bg:color-mix(in srgb,var(--panel) 72%,transparent);
+  --glass-bg-strong:color-mix(in srgb,var(--bg) 82%,transparent);
+  --glass-border:rgba(255,255,255,.14);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.18);
+  --glass-shadow:0 12px 32px rgba(0,0,0,.28),var(--glass-highlight);
+  --glass-blur:blur(18px) saturate(165%);
+}
+html[data-theme="light"]{
+  /* Regular variant + neutral dim scrim over bright backgrounds for >=4.5:1 legibility */
+  --glass-bg:rgba(255,253,248,.78);
+  --glass-bg-strong:rgba(247,243,234,.86);
+  --glass-scrim:rgba(26,35,24,.35);
+  --glass-border:rgba(26,35,24,.14);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.82);
+  --glass-shadow:0 10px 28px rgba(30,44,24,.10),var(--glass-highlight);
+}
+
+/* Crisp SVG icon sizing (single stroke-width icon system) */
+.xcard-ico svg,.product-icon svg,.service-icon svg{
+  width:22px;height:22px;display:block;fill:none;stroke:currentColor;
+  stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* Consistent focus-visible ring & disabled state across all viewports */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent-text);outline-offset:2px;
+}
+button:disabled,.btn:disabled{
+  opacity:.55;cursor:not-allowed;transform:none!important;box-shadow:none!important;
+}
+
+/* Mirror directional arrow inside Explore cards when viewing in English (LTR) */
+html[dir="ltr"] .xcard-go i{display:inline-block;transform:scaleX(-1)}
+html[dir="ltr"] .xcard:hover .xcard-go i{transform:scaleX(-1) translateX(-4px)}
+
+/* Desktop & Tablet only (<=640px mobile is frozen pixel-for-pixel) */
+@media (min-width:641px){
+  /* Functional layer ONLY: sticky header (no glass-on-glass on inner nav-links) */
+  .topbar{
+    background:var(--glass-bg-strong)!important;
+    backdrop-filter:var(--glass-blur)!important;
+    -webkit-backdrop-filter:var(--glass-blur)!important;
+    border-bottom:1px solid var(--glass-border)!important;
+    box-shadow:var(--glass-highlight)!important;
+    transition:background var(--dur-mid) var(--ease-glass),border-color var(--dur-mid) var(--ease-glass),box-shadow var(--dur-mid) var(--ease-glass)!important;
+  }
+  .topbar.is-compact,.topbar.is-stuck{
+    background:var(--glass-bg-strong)!important;
+    backdrop-filter:var(--glass-blur)!important;
+    -webkit-backdrop-filter:var(--glass-blur)!important;
+    border-bottom-color:var(--glass-border)!important;
+    box-shadow:var(--glass-shadow)!important;
+  }
+  /* Inner nav capsule uses subtle solid tint — avoids glass-on-glass */
+  .nav-links{
+    background:color-mix(in srgb,var(--panel) 88%,transparent)!important;
+    border:1px solid var(--glass-border)!important;
+    box-shadow:var(--glass-highlight)!important;
+    padding:var(--sp-1)!important;
+    gap:var(--sp-1)!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  .nav-links a{
+    padding:var(--sp-2) var(--sp-3)!important;
+    transition:color var(--dur-fast) var(--ease-glass)!important;
+  }
+
+  /* Functional controls: icon/lang buttons & secondary button */
+  .icon-btn,.lang-btn{
+    background:var(--glass-bg)!important;
+    border:1px solid var(--glass-border)!important;
+    box-shadow:var(--glass-highlight)!important;
+    transition:transform var(--dur-fast) var(--ease-glass),border-color var(--dur-fast) var(--ease-glass),background var(--dur-fast) var(--ease-glass)!important;
+  }
+  .icon-btn:hover,.lang-btn:hover{
+    transform:translateY(-2px)!important;
+    border-color:color-mix(in srgb,var(--accent) 55%,var(--glass-border))!important;
+  }
+  .icon-btn:active,.lang-btn:active{transform:translateY(1px) scale(.97)!important}
+
+  .btn{
+    padding:var(--sp-3) var(--sp-5)!important;
+    transition:transform var(--dur-fast) var(--ease-glass),box-shadow var(--dur-mid) var(--ease-glass),background var(--dur-fast) var(--ease-glass),border-color var(--dur-fast) var(--ease-glass)!important;
+  }
+  .btn:hover{transform:translateY(-2px)!important}
+  .btn:active{transform:translateY(1px) scale(.985)!important}
+  .btn-primary{
+    box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.28)!important;
+  }
+  .btn-secondary{
+    background:var(--glass-bg)!important;
+    backdrop-filter:var(--glass-blur)!important;-webkit-backdrop-filter:var(--glass-blur)!important;
+    border:1px solid var(--glass-border)!important;
+    box-shadow:var(--glass-shadow)!important;
+  }
+
+  /* Badges & floating status card (functional glass layer) */
+  .hero-cut .cut-badge{
+    background:var(--glass-bg)!important;
+    backdrop-filter:var(--glass-blur)!important;-webkit-backdrop-filter:var(--glass-blur)!important;
+    border:1px solid var(--glass-border)!important;
+    box-shadow:var(--glass-shadow)!important;
+    padding:var(--sp-3) var(--sp-4)!important;
+    gap:var(--sp-3)!important;
+  }
+  .kicker{
+    background:var(--glass-bg)!important;
+    backdrop-filter:var(--glass-blur)!important;-webkit-backdrop-filter:var(--glass-blur)!important;
+    border:1px solid color-mix(in srgb,var(--accent) 42%,var(--glass-border))!important;
+    box-shadow:var(--glass-highlight)!important;
+    padding:var(--sp-2) var(--sp-4)!important;
+    gap:var(--sp-2)!important;
+    margin-bottom:var(--sp-4)!important;
+  }
+
+  /* Content layer stays solid & legible (never glass-on-glass) */
+  .xcard{
+    background:var(--panel)!important;
+    border:1px solid var(--line)!important;
+    box-shadow:var(--glass-highlight)!important;
+    padding:var(--sp-6)!important;
+    gap:var(--sp-6)!important;
+    transition:transform var(--dur-mid) var(--ease-glass),border-color var(--dur-mid) var(--ease-glass),box-shadow var(--dur-mid) var(--ease-glass)!important;
+  }
+  .xcard:hover{
+    transform:translateY(-4px)!important;
+    border-color:color-mix(in srgb,var(--accent) 50%,var(--line))!important;
+    box-shadow:0 16px 36px rgba(0,0,0,.20),var(--glass-highlight)!important;
+  }
+  html[data-theme="light"] .xcard:hover{
+    box-shadow:0 16px 36px rgba(30,44,24,.10),var(--glass-highlight)!important;
+  }
+  .xcard:active{transform:translateY(-1px) scale(.99)!important}
+  .xcard p,.section-head p,.about-copy p{max-width:65ch}
+
+  .product,.service-card{
+    background:var(--panel)!important;
+    border:1px solid var(--line)!important;
+    padding:var(--sp-5)!important;
+    gap:var(--sp-3)!important;
+    transition:transform var(--dur-mid) var(--ease-glass),border-color var(--dur-mid) var(--ease-glass),box-shadow var(--dur-mid) var(--ease-glass)!important;
+  }
+  .product:hover,.service-card:hover{
+    transform:translateY(-4px)!important;
+    border-color:color-mix(in srgb,var(--accent) 50%,var(--line))!important;
+  }
+  .xcards,.products,.services{gap:var(--sp-4)!important}
+
+  /* Consistent one-time reveal (transform + opacity only, 12px slide, 280ms) */
+  .reveal{
+    transform:translateY(12px)!important;
+    transition:opacity 280ms var(--ease-glass),transform 280ms var(--ease-glass)!important;
+  }
+  .reveal.visible{transform:translateY(0)!important}
+
+  /* Consistent section spacing on the 4/8/12/16/24/32/48/64 scale */
+  .section{padding-block:var(--sp-8)!important}
+  .section-head{margin-bottom:var(--sp-6)!important}
+  .lb-x{
+    background:rgba(15,20,30,.72)!important;
+    backdrop-filter:var(--glass-blur)!important;-webkit-backdrop-filter:var(--glass-blur)!important;
+    border:1px solid rgba(255,255,255,.28)!important;
+    box-shadow:var(--glass-highlight)!important;
+  }
+}
+
+/* Light-theme backdrop dim scrim for lightbox overlay readability */
+html[data-theme="light"] .lb{background:rgba(26,35,24,.78)}
+
+/* Accessibility: Reduce Transparency / Increase Contrast → solid opaque surfaces */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .topbar,.topbar.is-compact,.topbar.is-stuck,
+  .nav-links,.icon-btn,.lang-btn,.btn-secondary,
+  .hero-cut .cut-badge,.kicker,.lb-x,.dock{
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    background:var(--panel)!important;
+    border-color:var(--text)!important;
+    box-shadow:none!important;
+  }
+  html[data-theme="light"] .lb{background:rgba(0,0,0,.92)!important}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal,.xcard,.product,.service-card,.btn,.icon-btn,.lang-btn,.topbar,.hero-cut .cut-badge{
+    transition:none!important;animation:none!important;transform:none!important;
+  }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
@@ -579,7 +776,7 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
    <span class="cut-word" aria-hidden="true">FILO</span>
    <span class="cut-spot" aria-hidden="true"></span>
    <img class="cut-img cut-img--dark" src="filo-cut-dark.webp" srcset="filo-cut-dark-420.webp 420w, filo-cut-dark-620.webp 620w, filo-cut-dark.webp 757w" sizes="(max-width: 1020px) 57vw, 900px" alt="فيلو — مهندس شبكات وكاميرات مراقبة" data-ar-alt="فيلو — مهندس شبكات وكاميرات مراقبة" data-en-alt="Filo — network and CCTV engineer" fetchpriority="high" decoding="async" width="757" height="1040" onerror="this.style.display='none'">
-   <img class="cut-img cut-img--light" src="filo-cut-light.webp" srcset="filo-cut-light-420.webp 420w, filo-cut-light-620.webp 620w, filo-cut-light.webp 757w" sizes="(max-width: 1020px) 57vw, 900px" alt="" aria-hidden="true" loading="lazy" decoding="async" width="757" height="1040" onerror="this.style.display='none'">
+   <img class="cut-img cut-img--light" src="filo-cut-light.webp" srcset="filo-cut-light-420.webp 420w, filo-cut-light-620.webp 620w, filo-cut-light.webp 757w" sizes="(max-width: 1020px) 57vw, 900px" alt="فيلو — مهندس شبكات وكاميرات مراقبة" data-ar-alt="فيلو — مهندس شبكات وكاميرات مراقبة" data-en-alt="Filo — network and CCTV engineer" loading="lazy" decoding="async" width="757" height="1040" onerror="this.style.display='none'">
    <div class="cut-badge">
     <span class="dot" aria-hidden="true"></span>
     <div><b data-ar="متاح لمشاريع جديدة" data-en="Available for new projects">متاح لمشاريع جديدة</b></div>
@@ -591,11 +788,11 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
  <div class="section-head reveal"><div class="eyebrow" data-ar="تصفّح الموقع" data-en="EXPLORE">تصفّح الموقع</div><h2 data-ar="كل قسم في صفحة مستقلة." data-en="Every section on its own page.">كل قسم في صفحة مستقلة.</h2><p data-ar="اختار اللي يهمك وافتحه على طول — من غير ما تنزل في صفحة طويلة على الموبايل." data-en="Pick what matters and open it directly — no long scrolling on mobile.">اختار اللي يهمك وافتحه على طول — من غير ما تنزل في صفحة طويلة على الموبايل.</p></div>
  <div class="xcards">
   <a class="xcard reveal" href="services.html">
-   <div><span class="xcard-ico">◈</span><h3 data-ar="الخدمات" data-en="Services">الخدمات</h3><p data-ar="الشبكات، كاميرات المراقبة، وتقنية المعلومات — كل خدمة بتفصيلها." data-en="Networking, CCTV and IT — each service in detail.">الشبكات، كاميرات المراقبة، وتقنية المعلومات — كل خدمة بتفصيلها.</p></div>
+   <div><span class="xcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3 data-ar="الخدمات" data-en="Services">الخدمات</h3><p data-ar="الشبكات، كاميرات المراقبة، وتقنية المعلومات — كل خدمة بتفصيلها." data-en="Networking, CCTV and IT — each service in detail.">الشبكات، كاميرات المراقبة، وتقنية المعلومات — كل خدمة بتفصيلها.</p></div>
    <span class="xcard-go"><span data-ar="افتح الصفحة" data-en="Open the page">افتح الصفحة</span><i>←</i></span>
   </a>
   <a class="xcard reveal" href="devices.html">
-   <div><span class="xcard-ico">▣</span><h3 data-ar="الأجهزة" data-en="Equipment">الأجهزة</h3><p data-ar="الكاميرات، أجهزة التسجيل، الشبكات، والبصمة — أوفّرها وأركّبها." data-en="Cameras, recorders, networking and access control — supplied and installed.">الكاميرات، أجهزة التسجيل، الشبكات، والبصمة — أوفّرها وأركّبها.</p></div>
+   <div><span class="xcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg></span><h3 data-ar="الأجهزة" data-en="Equipment">الأجهزة</h3><p data-ar="الكاميرات، أجهزة التسجيل، الشبكات، والبصمة — أوفّرها وأركّبها." data-en="Cameras, recorders, networking and access control — supplied and installed.">الكاميرات، أجهزة التسجيل، الشبكات، والبصمة — أوفّرها وأركّبها.</p></div>
    <span class="xcard-go"><span data-ar="افتح الصفحة" data-en="Open the page">افتح الصفحة</span><i>←</i></span>
   </a>
  </div>
@@ -775,39 +972,44 @@ var themeBtn=document.getElementById('themeBtn');
 var langBtn=document.getElementById('langBtn');
 var menuBtn=document.getElementById('menuBtn');
 var mobilePanel=document.getElementById('mobilePanel');
-var lang = localStorage.getItem('filo-lang') || 'ar';
-var theme = localStorage.getItem('filo-theme') || 'dark';
+var lang = 'ar', theme = 'dark';
+try{
+ var sl = localStorage.getItem('filo-lang'), st = localStorage.getItem('filo-theme');
+ if(sl==='ar'||sl==='en') lang=sl;
+ if(st==='dark'||st==='light') theme=st;
+}catch(e){}
 try{var qp=new URLSearchParams(location.search);
 var ql=qp.get('lang'),qt=qp.get('theme');
 if(ql==='ar'||ql==='en')lang=ql;
 if(qt==='dark'||qt==='light')theme=qt;
 }catch(e){}
 function setTheme(value){
-theme=value;
-root.dataset.theme=value;
-try{localStorage.setItem('filo-theme',value);}catch(e){}
-themeBtn.textContent = value==='dark' ? '☼' : '☾';
+theme=(value==='light'?'light':'dark');
+root.dataset.theme=theme;
+try{localStorage.setItem('filo-theme',theme);}catch(e){}
+themeBtn.textContent = theme==='dark' ? '☼' : '☾';
 }
 function setLanguage(value){
-lang=value;
-root.lang=value;
-root.dir = (value==='en' ? 'ltr' : 'rtl');
-langBtn.textContent = value==='ar' ? 'EN' : 'عربي';
+lang=(value==='en'?'en':'ar');
+root.lang=lang;
+root.dir = (lang==='en' ? 'ltr' : 'rtl');
+document.title = lang==='en' ? 'Eng Filopater Melad | Networks, CCTV & IT' : 'المهندس فيلوباتير ميلاد | شبكات وكاميرات وتقنية معلومات';
+langBtn.textContent = lang==='ar' ? 'EN' : 'عربي';
 document.querySelectorAll('[data-ar][data-en]').forEach(function(el){
-el.innerHTML = el.dataset[value];
+el.innerHTML = el.dataset[lang];
 });
 document.querySelectorAll('[data-ar-ph][data-en-ph]').forEach(function(el){
-el.setAttribute('placeholder', el.dataset[value+'Ph']);
+el.setAttribute('placeholder', el.dataset[lang+'Ph']);
 });
 document.querySelectorAll('[data-ar-alt][data-en-alt]').forEach(function(el){
-var alt = el.dataset[value+'Alt'];
+var alt = el.dataset[lang+'Alt'];
 if(alt) el.setAttribute('alt', alt);
 });
 document.querySelectorAll('[data-ar-aria][data-en-aria]').forEach(function(el){
-var lab = el.dataset[value+'Aria'];
+var lab = el.dataset[lang+'Aria'];
 if(lab) el.setAttribute('aria-label', lab);
 });
-try{localStorage.setItem('filo-lang',value);}catch(e){}
+try{localStorage.setItem('filo-lang',lang);}catch(e){}
 }
 function applyWhatsApp(){
 document.querySelectorAll('[data-wa]').forEach(function(a){
@@ -1550,7 +1752,7 @@ if(h1E){
 var srE=st.getBoundingClientRect(),teE=-1e9,rcs=null;
 try{var rngE=document.createRange();rngE.selectNodeContents(h1E);rcs=rngE.getClientRects();}catch(e){rcs=null;}
 if(rcs&&rcs.length){for(var qi=0;qi<rcs.length;qi++){if(rcs[qi].right-srE.left>teE)teE=rcs[qi].right-srE.left;}}
-if(!teE){teE=h1E.getBoundingClientRect().right-srE.left;}
+if(teE===-1e9){teE=h1E.getBoundingClientRect().right-srE.left;}
 if(leftE<teE+20)leftE=Math.round(teE+20);
 }
 w.style.setProperty('right','auto','important');

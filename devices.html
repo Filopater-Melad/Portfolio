@@ -463,6 +463,203 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
 <link rel="stylesheet" href="split/desktop.css">
 <link rel="stylesheet" href="split/large.css">
 <link rel="stylesheet" href="split/tv.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style id="liquid-glass">
+/* ── Liquid Glass (regular variant) + human-craft tokens ──────────────
+   Mobile (<=640px) is strictly frozen: all visual/glass/spacing rules
+   below live inside @media (min-width:641px). */
+:root{
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
+  --ease-glass:cubic-bezier(.22,.61,.36,1);
+  --dur-fast:180ms;--dur-mid:260ms;--dur-slow:320ms;
+  --glass-bg:color-mix(in srgb,var(--panel) 72%,transparent);
+  --glass-bg-strong:color-mix(in srgb,var(--bg) 82%,transparent);
+  --glass-border:rgba(255,255,255,.14);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.18);
+  --glass-shadow:0 12px 32px rgba(0,0,0,.28),var(--glass-highlight);
+  --glass-blur:blur(18px) saturate(165%);
+}
+html[data-theme="light"]{
+  /* Regular variant + neutral dim scrim over bright backgrounds for >=4.5:1 legibility */
+  --glass-bg:rgba(255,253,248,.78);
+  --glass-bg-strong:rgba(247,243,234,.86);
+  --glass-scrim:rgba(26,35,24,.35);
+  --glass-border:rgba(26,35,24,.14);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.82);
+  --glass-shadow:0 10px 28px rgba(30,44,24,.10),var(--glass-highlight);
+}
+
+/* Crisp SVG icon sizing (single stroke-width icon system) */
+.xcard-ico svg,.product-icon svg,.service-icon svg{
+  width:22px;height:22px;display:block;fill:none;stroke:currentColor;
+  stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* Consistent focus-visible ring & disabled state across all viewports */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent-text);outline-offset:2px;
+}
+button:disabled,.btn:disabled{
+  opacity:.55;cursor:not-allowed;transform:none!important;box-shadow:none!important;
+}
+
+/* Mirror directional arrow inside Explore cards when viewing in English (LTR) */
+html[dir="ltr"] .xcard-go i{display:inline-block;transform:scaleX(-1)}
+html[dir="ltr"] .xcard:hover .xcard-go i{transform:scaleX(-1) translateX(-4px)}
+
+/* Desktop & Tablet only (<=640px mobile is frozen pixel-for-pixel) */
+@media (min-width:641px){
+  /* Functional layer ONLY: sticky header (no glass-on-glass on inner nav-links) */
+  .topbar{
+    background:var(--glass-bg-strong)!important;
+    backdrop-filter:var(--glass-blur)!important;
+    -webkit-backdrop-filter:var(--glass-blur)!important;
+    border-bottom:1px solid var(--glass-border)!important;
+    box-shadow:var(--glass-highlight)!important;
+    transition:background var(--dur-mid) var(--ease-glass),border-color var(--dur-mid) var(--ease-glass),box-shadow var(--dur-mid) var(--ease-glass)!important;
+  }
+  .topbar.is-compact,.topbar.is-stuck{
+    background:var(--glass-bg-strong)!important;
+    backdrop-filter:var(--glass-blur)!important;
+    -webkit-backdrop-filter:var(--glass-blur)!important;
+    border-bottom-color:var(--glass-border)!important;
+    box-shadow:var(--glass-shadow)!important;
+  }
+  /* Inner nav capsule uses subtle solid tint — avoids glass-on-glass */
+  .nav-links{
+    background:color-mix(in srgb,var(--panel) 88%,transparent)!important;
+    border:1px solid var(--glass-border)!important;
+    box-shadow:var(--glass-highlight)!important;
+    padding:var(--sp-1)!important;
+    gap:var(--sp-1)!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  .nav-links a{
+    padding:var(--sp-2) var(--sp-3)!important;
+    transition:color var(--dur-fast) var(--ease-glass)!important;
+  }
+
+  /* Functional controls: icon/lang buttons & secondary button */
+  .icon-btn,.lang-btn{
+    background:var(--glass-bg)!important;
+    border:1px solid var(--glass-border)!important;
+    box-shadow:var(--glass-highlight)!important;
+    transition:transform var(--dur-fast) var(--ease-glass),border-color var(--dur-fast) var(--ease-glass),background var(--dur-fast) var(--ease-glass)!important;
+  }
+  .icon-btn:hover,.lang-btn:hover{
+    transform:translateY(-2px)!important;
+    border-color:color-mix(in srgb,var(--accent) 55%,var(--glass-border))!important;
+  }
+  .icon-btn:active,.lang-btn:active{transform:translateY(1px) scale(.97)!important}
+
+  .btn{
+    padding:var(--sp-3) var(--sp-5)!important;
+    transition:transform var(--dur-fast) var(--ease-glass),box-shadow var(--dur-mid) var(--ease-glass),background var(--dur-fast) var(--ease-glass),border-color var(--dur-fast) var(--ease-glass)!important;
+  }
+  .btn:hover{transform:translateY(-2px)!important}
+  .btn:active{transform:translateY(1px) scale(.985)!important}
+  .btn-primary{
+    box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.28)!important;
+  }
+  .btn-secondary{
+    background:var(--glass-bg)!important;
+    backdrop-filter:var(--glass-blur)!important;-webkit-backdrop-filter:var(--glass-blur)!important;
+    border:1px solid var(--glass-border)!important;
+    box-shadow:var(--glass-shadow)!important;
+  }
+
+  /* Badges & floating status card (functional glass layer) */
+  .hero-cut .cut-badge{
+    background:var(--glass-bg)!important;
+    backdrop-filter:var(--glass-blur)!important;-webkit-backdrop-filter:var(--glass-blur)!important;
+    border:1px solid var(--glass-border)!important;
+    box-shadow:var(--glass-shadow)!important;
+    padding:var(--sp-3) var(--sp-4)!important;
+    gap:var(--sp-3)!important;
+  }
+  .kicker{
+    background:var(--glass-bg)!important;
+    backdrop-filter:var(--glass-blur)!important;-webkit-backdrop-filter:var(--glass-blur)!important;
+    border:1px solid color-mix(in srgb,var(--accent) 42%,var(--glass-border))!important;
+    box-shadow:var(--glass-highlight)!important;
+    padding:var(--sp-2) var(--sp-4)!important;
+    gap:var(--sp-2)!important;
+    margin-bottom:var(--sp-4)!important;
+  }
+
+  /* Content layer stays solid & legible (never glass-on-glass) */
+  .xcard{
+    background:var(--panel)!important;
+    border:1px solid var(--line)!important;
+    box-shadow:var(--glass-highlight)!important;
+    padding:var(--sp-6)!important;
+    gap:var(--sp-6)!important;
+    transition:transform var(--dur-mid) var(--ease-glass),border-color var(--dur-mid) var(--ease-glass),box-shadow var(--dur-mid) var(--ease-glass)!important;
+  }
+  .xcard:hover{
+    transform:translateY(-4px)!important;
+    border-color:color-mix(in srgb,var(--accent) 50%,var(--line))!important;
+    box-shadow:0 16px 36px rgba(0,0,0,.20),var(--glass-highlight)!important;
+  }
+  html[data-theme="light"] .xcard:hover{
+    box-shadow:0 16px 36px rgba(30,44,24,.10),var(--glass-highlight)!important;
+  }
+  .xcard:active{transform:translateY(-1px) scale(.99)!important}
+  .xcard p,.section-head p,.about-copy p{max-width:65ch}
+
+  .product,.service-card{
+    background:var(--panel)!important;
+    border:1px solid var(--line)!important;
+    padding:var(--sp-5)!important;
+    gap:var(--sp-3)!important;
+    transition:transform var(--dur-mid) var(--ease-glass),border-color var(--dur-mid) var(--ease-glass),box-shadow var(--dur-mid) var(--ease-glass)!important;
+  }
+  .product:hover,.service-card:hover{
+    transform:translateY(-4px)!important;
+    border-color:color-mix(in srgb,var(--accent) 50%,var(--line))!important;
+  }
+  .xcards,.products,.services{gap:var(--sp-4)!important}
+
+  /* Consistent one-time reveal (transform + opacity only, 12px slide, 280ms) */
+  .reveal{
+    transform:translateY(12px)!important;
+    transition:opacity 280ms var(--ease-glass),transform 280ms var(--ease-glass)!important;
+  }
+  .reveal.visible{transform:translateY(0)!important}
+
+  /* Consistent section spacing on the 4/8/12/16/24/32/48/64 scale */
+  .section{padding-block:var(--sp-8)!important}
+  .section-head{margin-bottom:var(--sp-6)!important}
+  .lb-x{
+    background:rgba(15,20,30,.72)!important;
+    backdrop-filter:var(--glass-blur)!important;-webkit-backdrop-filter:var(--glass-blur)!important;
+    border:1px solid rgba(255,255,255,.28)!important;
+    box-shadow:var(--glass-highlight)!important;
+  }
+}
+
+/* Light-theme backdrop dim scrim for lightbox overlay readability */
+html[data-theme="light"] .lb{background:rgba(26,35,24,.78)}
+
+/* Accessibility: Reduce Transparency / Increase Contrast → solid opaque surfaces */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .topbar,.topbar.is-compact,.topbar.is-stuck,
+  .nav-links,.icon-btn,.lang-btn,.btn-secondary,
+  .hero-cut .cut-badge,.kicker,.lb-x,.dock{
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    background:var(--panel)!important;
+    border-color:var(--text)!important;
+    box-shadow:none!important;
+  }
+  html[data-theme="light"] .lb{background:rgba(0,0,0,.92)!important}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal,.xcard,.product,.service-card,.btn,.icon-btn,.lang-btn,.topbar,.hero-cut .cut-badge{
+    transition:none!important;animation:none!important;transform:none!important;
+  }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
@@ -532,12 +729,12 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
 </div></section>
 <section class="section" id="devices-list"><div class="container">
 <div class="products">
- <article class="product reveal"><div class="product-top"><div class="product-icon">◉</div><h3 data-ar="كاميرات المراقبة" data-en="CCTV Cameras">كاميرات المراقبة</h3></div><p data-ar="داخلية وخارجية، بدقة عالية ورؤية ليلية ومقاومة للظروف الجوية." data-en="Indoor and outdoor, high resolution, night vision and weather-resistant.">داخلية وخارجية، بدقة عالية ورؤية ليلية ومقاومة للظروف الجوية.</p><ul class="plist"><li data-ar="دقة من 2 إلى 8 ميجابكسل" data-en="2MP to 8MP resolution">دقة من 2 إلى 8 ميجابكسل</li><li data-ar="رؤية ليلية حتى 30 متر" data-en="Night vision up to 30 m">رؤية ليلية حتى 30 متر</li><li data-ar="مقاومة الماء والغبار IP66 أو أعلى" data-en="IP66 or higher weather protection">مقاومة الماء والغبار IP66 أو أعلى</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أنواع وأسعار كاميرات المراقبة." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
- <article class="product reveal"><div class="product-top"><div class="product-icon">▤</div><h3 data-ar="أجهزة التسجيل NVR / DVR" data-en="NVR / DVR Recorders">أجهزة التسجيل NVR / DVR</h3></div><p data-ar="تسجيل مستمر وسعة تخزين مناسبة لعدد الكاميرات ومدة الاحتفاظ المطلوبة." data-en="Continuous recording with storage sized to the number of cameras and retention you need.">تسجيل مستمر وسعة تخزين مناسبة لعدد الكاميرات ومدة الاحتفاظ المطلوبة.</p><ul class="plist"><li data-ar="4 / 8 / 16 / 32 قناة" data-en="4 / 8 / 16 / 32 channels">4 / 8 / 16 / 32 قناة</li><li data-ar="أقراص مخصصة للمراقبة حتى 8 تيرا" data-en="Surveillance drives up to 8 TB">أقراص مخصصة للمراقبة حتى 8 تيرا</li><li data-ar="مشاهدة مباشرة من الهاتف" data-en="Live viewing from your phone">مشاهدة مباشرة من الهاتف</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار أجهزة التسجيل NVR و DVR." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
- <article class="product reveal"><div class="product-top"><div class="product-icon">⌁</div><h3 data-ar="راوترات ونقاط واي فاي" data-en="Routers & Wi-Fi Points">راوترات ونقاط واي فاي</h3></div><p data-ar="تغطية كاملة للمكان بدون نقط ميتة أو تقطيع." data-en="Full coverage for the space with no dead spots or dropouts.">تغطية كاملة للمكان بدون نقط ميتة أو تقطيع.</p><ul class="plist"><li data-ar="راوترات منزلية ومكتبية" data-en="Home and office routers">راوترات منزلية ومكتبية</li><li data-ar="نقاط وصول لتغطية المساحات الكبيرة" data-en="Access points for larger spaces">نقاط وصول لتغطية المساحات الكبيرة</li><li data-ar="شبكة ضيوف منفصلة عن شبكة العمل" data-en="Separate guest network">شبكة ضيوف منفصلة عن شبكة العمل</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار الراوترات ونقاط الواي فاي." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
- <article class="product reveal"><div class="product-top"><div class="product-icon">⇄</div><h3 data-ar="سويتشات وكابلات شبكة" data-en="Switches & Network Cabling">سويتشات وكابلات شبكة</h3></div><p data-ar="شبكة سلكية منظمة بكابلات وتوزيع مرتب يسهل صيانته." data-en="An organized wired network with tidy cabling and distribution.">شبكة سلكية منظمة بكابلات وتوزيع مرتب يسهل صيانته.</p><ul class="plist"><li data-ar="سويتشات 8 / 16 / 24 / 48 منفذ" data-en="8 / 16 / 24 / 48 port switches">سويتشات 8 / 16 / 24 / 48 منفذ</li><li data-ar="كابلات Cat6 داخل الحوائط" data-en="Cat6 cabling in walls">كابلات Cat6 داخل الحوائط</li><li data-ar="بانل تنظيم وكابينت شبكة" data-en="Patch panel and network cabinet">بانل تنظيم وكابينت شبكة</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار السويتشات وكابلات الشبكة." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
- <article class="product reveal"><div class="product-top"><div class="product-icon">◈</div><h3 data-ar="أجهزة بصمة وحضور" data-en="Access Control & Attendance">أجهزة بصمة وحضور</h3></div><p data-ar="تسجيل حضور دقيق وربط بالباب مع تقارير للموظفين." data-en="Accurate attendance records, linked to the door, with staff reports.">تسجيل حضور دقيق وربط بالباب مع تقارير للموظفين.</p><ul class="plist"><li data-ar="بصمة وكارت ورمز" data-en="Fingerprint, card and code">بصمة وكارت ورمز</li><li data-ar="ربط بقفل الباب الكهربائي" data-en="Linked to the electric door lock">ربط بقفل الباب الكهربائي</li><li data-ar="تقارير حضور وانصراف" data-en="Attendance and departure reports">تقارير حضور وانصراف</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار أجهزة البصمة والحضور." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
- <article class="product reveal"><div class="product-top"><div class="product-icon">⌂</div><h3 data-ar="إنتركم وشاشات وطابعات" data-en="Intercoms, Displays & Printers">إنتركم وشاشات وطابعات</h3></div><p data-ar="أنظمة إنتركم وشاشات عرض وطابعات، متوصلة وجاهزة للتشغيل." data-en="Intercoms, displays and printers, connected and ready to use.">أنظمة إنتركم وشاشات عرض وطابعات، متوصلة وجاهزة للتشغيل.</p><ul class="plist"><li data-ar="إنتركم للعمارات والشقق" data-en="Intercoms for buildings and flats">إنتركم للعمارات والشقق</li><li data-ar="شاشات عرض للمكاتب" data-en="Displays for offices">شاشات عرض للمكاتب</li><li data-ar="طابعات شبكية ومشاركة" data-en="Network printers and sharing">طابعات شبكية ومشاركة</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار الإنتركم والشاشات والطابعات." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
+ <article class="product reveal"><div class="product-top"><div class="product-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg></div><h3 data-ar="كاميرات المراقبة" data-en="CCTV Cameras">كاميرات المراقبة</h3></div><p data-ar="داخلية وخارجية، بدقة عالية ورؤية ليلية ومقاومة للظروف الجوية." data-en="Indoor and outdoor, high resolution, night vision and weather-resistant.">داخلية وخارجية، بدقة عالية ورؤية ليلية ومقاومة للظروف الجوية.</p><ul class="plist"><li data-ar="دقة من 2 إلى 8 ميجابكسل" data-en="2MP to 8MP resolution">دقة من 2 إلى 8 ميجابكسل</li><li data-ar="رؤية ليلية حتى 30 متر" data-en="Night vision up to 30 m">رؤية ليلية حتى 30 متر</li><li data-ar="مقاومة الماء والغبار IP66 أو أعلى" data-en="IP66 or higher weather protection">مقاومة الماء والغبار IP66 أو أعلى</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أنواع وأسعار كاميرات المراقبة." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
+ <article class="product reveal"><div class="product-top"><div class="product-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="6" rx="1.5"/><rect x="2" y="13" width="20" height="6" rx="1.5"/><circle cx="6" cy="8" r=".8" fill="currentColor"/><circle cx="6" cy="16" r=".8" fill="currentColor"/></svg></div><h3 data-ar="أجهزة التسجيل NVR / DVR" data-en="NVR / DVR Recorders">أجهزة التسجيل NVR / DVR</h3></div><p data-ar="تسجيل مستمر وسعة تخزين مناسبة لعدد الكاميرات ومدة الاحتفاظ المطلوبة." data-en="Continuous recording with storage sized to the number of cameras and retention you need.">تسجيل مستمر وسعة تخزين مناسبة لعدد الكاميرات ومدة الاحتفاظ المطلوبة.</p><ul class="plist"><li data-ar="4 / 8 / 16 / 32 قناة" data-en="4 / 8 / 16 / 32 channels">4 / 8 / 16 / 32 قناة</li><li data-ar="أقراص مخصصة للمراقبة حتى 8 تيرا" data-en="Surveillance drives up to 8 TB">أقراص مخصصة للمراقبة حتى 8 تيرا</li><li data-ar="مشاهدة مباشرة من الهاتف" data-en="Live viewing from your phone">مشاهدة مباشرة من الهاتف</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار أجهزة التسجيل NVR و DVR." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
+ <article class="product reveal"><div class="product-top"><div class="product-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></div><h3 data-ar="راوترات ونقاط واي فاي" data-en="Routers & Wi-Fi Points">راوترات ونقاط واي فاي</h3></div><p data-ar="تغطية كاملة للمكان بدون نقط ميتة أو تقطيع." data-en="Full coverage for the space with no dead spots or dropouts.">تغطية كاملة للمكان بدون نقط ميتة أو تقطيع.</p><ul class="plist"><li data-ar="راوترات منزلية ومكتبية" data-en="Home and office routers">راوترات منزلية ومكتبية</li><li data-ar="نقاط وصول لتغطية المساحات الكبيرة" data-en="Access points for larger spaces">نقاط وصول لتغطية المساحات الكبيرة</li><li data-ar="شبكة ضيوف منفصلة عن شبكة العمل" data-en="Separate guest network">شبكة ضيوف منفصلة عن شبكة العمل</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار الراوترات ونقاط الواي فاي." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
+ <article class="product reveal"><div class="product-top"><div class="product-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg></div><h3 data-ar="سويتشات وكابلات شبكة" data-en="Switches & Network Cabling">سويتشات وكابلات شبكة</h3></div><p data-ar="شبكة سلكية منظمة بكابلات وتوزيع مرتب يسهل صيانته." data-en="An organized wired network with tidy cabling and distribution.">شبكة سلكية منظمة بكابلات وتوزيع مرتب يسهل صيانته.</p><ul class="plist"><li data-ar="سويتشات 8 / 16 / 24 / 48 منفذ" data-en="8 / 16 / 24 / 48 port switches">سويتشات 8 / 16 / 24 / 48 منفذ</li><li data-ar="كابلات Cat6 داخل الحوائط" data-en="Cat6 cabling in walls">كابلات Cat6 داخل الحوائط</li><li data-ar="بانل تنظيم وكابينت شبكة" data-en="Patch panel and network cabinet">بانل تنظيم وكابينت شبكة</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار السويتشات وكابلات الشبكة." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
+ <article class="product reveal"><div class="product-top"><div class="product-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3 data-ar="أجهزة بصمة وحضور" data-en="Access Control & Attendance">أجهزة بصمة وحضور</h3></div><p data-ar="تسجيل حضور دقيق وربط بالباب مع تقارير للموظفين." data-en="Accurate attendance records, linked to the door, with staff reports.">تسجيل حضور دقيق وربط بالباب مع تقارير للموظفين.</p><ul class="plist"><li data-ar="بصمة وكارت ورمز" data-en="Fingerprint, card and code">بصمة وكارت ورمز</li><li data-ar="ربط بقفل الباب الكهربائي" data-en="Linked to the electric door lock">ربط بقفل الباب الكهربائي</li><li data-ar="تقارير حضور وانصراف" data-en="Attendance and departure reports">تقارير حضور وانصراف</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار أجهزة البصمة والحضور." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
+ <article class="product reveal"><div class="product-top"><div class="product-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></div><h3 data-ar="إنتركم وشاشات وطابعات" data-en="Intercoms, Displays & Printers">إنتركم وشاشات وطابعات</h3></div><p data-ar="أنظمة إنتركم وشاشات عرض وطابعات، متوصلة وجاهزة للتشغيل." data-en="Intercoms, displays and printers, connected and ready to use.">أنظمة إنتركم وشاشات عرض وطابعات، متوصلة وجاهزة للتشغيل.</p><ul class="plist"><li data-ar="إنتركم للعمارات والشقق" data-en="Intercoms for buildings and flats">إنتركم للعمارات والشقق</li><li data-ar="شاشات عرض للمكاتب" data-en="Displays for offices">شاشات عرض للمكاتب</li><li data-ar="طابعات شبكية ومشاركة" data-en="Network printers and sharing">طابعات شبكية ومشاركة</li></ul><a class="btn btn-secondary btn-sm" href="#" data-wa="عايز أعرف أسعار الإنتركم والشاشات والطابعات." data-ar="استفسر ↖" data-en="Ask ↗">استفسر ↖</a></article>
 </div>
 </div></section>
 
@@ -564,11 +761,11 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
 var WHATSAPP='201224887377';
 var root=document.documentElement;
 var themeBtn=document.getElementById('themeBtn'),langBtn=document.getElementById('langBtn'),menuBtn=document.getElementById('menuBtn'),panel=document.getElementById('mobilePanel');
-var lang=localStorage.getItem('filo-lang')||'ar',theme=localStorage.getItem('filo-theme')||'dark';
+var lang='ar',theme='dark';try{var sl=localStorage.getItem('filo-lang'),st=localStorage.getItem('filo-theme');if(sl==='ar'||sl==='en')lang=sl;if(st==='dark'||st==='light')theme=st;}catch(e){}
 try{var qp=new URLSearchParams(location.search);var ql=qp.get('lang'),qt=qp.get('theme');
 if(ql==='ar'||ql==='en')lang=ql;if(qt==='dark'||qt==='light')theme=qt;}catch(e){}
-function setTheme(v){theme=v;root.dataset.theme=v;try{localStorage.setItem('filo-theme',v)}catch(e){}if(themeBtn)themeBtn.textContent=v==='dark'?'\u263C':'\u263E';}
-function setLanguage(v){lang=v;root.lang=v;root.dir=(v==='en'?'ltr':'rtl');if(langBtn)langBtn.textContent=v==='ar'?'EN':'\u0639\u0631\u0628\u064A';
+function setTheme(v){theme=(v==='light'?'light':'dark');root.dataset.theme=theme;try{localStorage.setItem('filo-theme',theme)}catch(e){}if(themeBtn)themeBtn.textContent=theme==='dark'?'\u263C':'\u263E';}
+function setLanguage(v){lang=(v==='en'?'en':'ar');v=lang;root.lang=lang;root.dir=(lang==='en'?'ltr':'rtl');document.title=lang==='en'?'Equipment | Filo — Networks, CCTV & IT':'الأجهزة | فيلو — شبكات وكاميرات وتقنية معلومات';if(langBtn)langBtn.textContent=v==='ar'?'EN':'\u0639\u0631\u0628\u064A';
 document.querySelectorAll('[data-ar][data-en]').forEach(function(el){el.innerHTML=el.dataset[v]});
 document.querySelectorAll('[data-ar-alt][data-en-alt]').forEach(function(el){var a=el.dataset[v+'Alt'];if(a)el.setAttribute('alt',a)});
 try{localStorage.setItem('filo-lang',v)}catch(e){}}
