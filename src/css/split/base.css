@@ -48,3 +48,24 @@ html,body{max-width:100%;overflow-x:clip}
 /* (ب) تابلت بالعرض (1021–1194): الاسم كان عرضه صفر فمش باين */
 /* (ج) موبايل بالعرض (أقل من 1021 وعرض قصير): الاسم والبار والمربعات رجعوا */
 /* (د) تابلت بالطول (621–1020): الصورة تكبر شوية */
+
+/* ── ترتيب أزرار البار: واتساب أقصى الشمال، وبعده زرار اللغة والوضع على يمينه ── */
+.nav-actions{direction:ltr}
+.nav-actions > .nav-cta{order:1}
+.nav-actions > .glass-seg{order:2}
+.nav-actions > .menu-btn{order:3}
+.glass-seg{direction:ltr}
+
+/* زرار «العودة للرئيسية»: يبقى عايم زي باقي الأزرار البنفسجية */
+.back-link{
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.14),0 16px 34px color-mix(in srgb,var(--accent) 42%,transparent)!important;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.back-link:hover{transform:translateY(-3px)}
+.back-link:active{transform:translateY(0) scale(.97)}
+
+/* الرئيسية تندمج في اللي تحتها بتلاشي ناعم بدل حد حاد */
+#home{
+  -webkit-mask-image:linear-gradient(to bottom,#000 85%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,#000 85%,rgba(0,0,0,0) 100%);
+}

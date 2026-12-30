@@ -10,7 +10,7 @@
 <meta name="description" content="الأجهزة التي أوفّرها وأركّبها: كاميرات مراقبة، أجهزة تسجيل، راوترات، سويتشات، بصمة وإنتركم.">
 <link rel="canonical" href="https://filopater-melad.github.io/Portfolio/devices.html">
 <!-- عنوان الصفحة: بيظهر في تاب المتصفح وفي نتائج جوجل. غيّره من السطر اللي تحت ده -->
-<title>الأجهزة | فيلو — شبكات وكاميرات وتقنية معلومات</title>
+<title>الأجهزة | فيلو — شبكات وكاميرات و IT</title>
 <!-- أيقونة تاب المتصفح -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237F4DF7'/%3E%3Ctext x='50' y='73' font-size='66' font-weight='800' font-family='Arial,sans-serif' text-anchor='middle' fill='%23ffffff'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/images/preview.jpg">
@@ -463,6 +463,7 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
 <link rel="stylesheet" href="src/css/split/desktop.css">
 <link rel="stylesheet" href="src/css/split/large.css">
 <link rel="stylesheet" href="src/css/split/tv.css">
+<link rel="stylesheet" href="src/css/split/topbar.css">
 <style id="toggle4">
 #themeBtn{width:70px!important;height:38px!important;min-width:70px!important;border-radius:999px!important;position:relative!important;padding:0!important;overflow:hidden;
 background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 40%,transparent),color-mix(in srgb,var(--accent) 18%,transparent))!important;
@@ -714,12 +715,12 @@ html[data-theme="light"] #themeBtn:active .knob{transform:translateX(-30px) scal
  <div class="container nav">
   <a class="brand" href="index.html" aria-label="Filo">
    <span class="brand-avatar"><img src="assets/images/profile.webp" alt="" width="300" height="400" decoding="async" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="brand-fallback" aria-hidden="true" hidden>F</span></span>
-   <span class="brand-text"><b>Filo</b><small data-ar="شبكات • كاميرات • تقنية معلومات" data-en="NETWORKS • CCTV • IT">شبكات • كاميرات • تقنية معلومات</small></span>
+   <span class="brand-text"><b>Filo</b><small data-ar="شبكات • كاميرات • IT" data-en="NETWORKS • CCTV • IT">شبكات • كاميرات • IT</small></span>
   </a>
   <nav class="nav-links" id="navLinks" aria-label="Sections">
    <span class="nav-pill" id="navPill" aria-hidden="true"></span>
-   <a href="index.html" data-ar="القائمة الرئيسية" data-en="Home">القائمة الرئيسية</a>
-   <a href="services.html" data-ar="ما نقدمه" data-en="What I offer">ما نقدمه</a>
+   <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+   <a href="services.html" class="active" data-ar="ما نقدمه" data-en="What I offer">ما نقدمه</a>
    <a href="index.html#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
    <a href="index.html#how" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
    <a href="index.html#quotes" data-ar="الآراء" data-en="Reviews">الآراء</a>
@@ -735,7 +736,7 @@ html[data-theme="light"] #themeBtn:active .knob{transform:translateX(-30px) scal
  </div>
  <div class="nav-strip" id="navStrip" aria-label="Sections">
   <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-  <a href="services.html" data-ar="ما نقدمه" data-en="What I offer">ما نقدمه</a>
+  <a href="services.html" class="active" data-ar="ما نقدمه" data-en="What I offer">ما نقدمه</a>
   <a href="index.html#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
   <a href="index.html#how" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
   <a href="index.html#quotes" data-ar="الآراء" data-en="Reviews">الآراء</a>
@@ -743,7 +744,7 @@ html[data-theme="light"] #themeBtn:active .knob{transform:translateX(-30px) scal
   <a href="index.html#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
  </div>
  <nav class="mobile-panel" id="mobilePanel" aria-label="Sections">
-  <a href="services.html" data-ar="ما نقدمه" data-en="What I offer">ما نقدمه</a>
+  <a href="services.html" class="active" data-ar="ما نقدمه" data-en="What I offer">ما نقدمه</a>
   <a href="index.html#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
   <a href="index.html#how" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
   <a href="index.html#quotes" data-ar="الآراء" data-en="Reviews">الآراء</a>
@@ -1025,6 +1026,40 @@ if(document.readyState!=='loading')run();
   if(document.readyState!=='loading') sync(); else document.addEventListener('DOMContentLoaded',sync);
   try{ new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']}); }catch(e){}
   document.addEventListener('click',function(){ setTimeout(sync,60); },true);
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var lang=document.getElementById('langBtn'), theme=document.getElementById('themeBtn');
+  if(lang&&theme&&!document.querySelector('.glass-seg')){
+    var seg=document.createElement('div'); seg.className='glass-seg';
+    theme.parentNode.insertBefore(seg, theme);
+    seg.appendChild(theme); seg.appendChild(lang);
+  }
+});
+</script>
+<script>document.addEventListener('DOMContentLoaded',function(){
+ var nav=document.getElementById('navLinks'),pill=document.getElementById('navPill');
+ if(!nav||!pill)return;
+ function pos(){var a=nav.querySelector('a.active');if(!a){pill.style.opacity=0;return;}
+  var cr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();
+  pill.style.width=ar.width+'px';pill.style.transform='translateX('+(ar.left-cr.left)+'px)';pill.style.opacity=1;}
+ pos();setTimeout(pos,250);setTimeout(pos,900);addEventListener('resize',pos);
+});</script>
+<script>
+(function(){
+  var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>';
+  var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.2 14.6A8.4 8.4 0 1 1 9.4 3.8a6.7 6.7 0 0 0 10.8 10.8z"/></svg>';
+  function paint(){
+    var b=document.getElementById('themeBtn'); if(!b) return;
+    b.textContent='';
+    b.innerHTML='<span class="ic a">'+MOON+'</span><span class="ic b">'+SUN+'</span><span class="knob"></span>';
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    paint();
+    var b=document.getElementById('themeBtn');
+    if(b) b.addEventListener('click',function(){ setTimeout(paint,0); });
+  });
 })();
 </script>
 </body>

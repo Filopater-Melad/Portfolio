@@ -460,7 +460,7 @@ html[lang="en"] .back-link span:first-child{display:inline-block;transform:scale
 @media(max-width:980px){html[lang="en"] .hero-copy h1{font-size:clamp(25px,6.6vw,30px);line-height:1.14}}
 /* الشريط العلوي يفضل زي العربي بالظبط في النسخة الإنجليزية */
 html[lang="en"] .topbar,html[lang="en"] .mobile-panel{direction:rtl}
-html[lang="en"] .brand,html[lang="en"] .nav-actions,html[lang="en"] .nav-links{direction:rtl}
+html[lang="en"] .brand,html[lang="en"] .nav-links{direction:rtl}
 /* الكلمة الكبيرة تبان من جنب الصورة مش مستخبية وراها */
 </style>
 <style id="wa-float-scroll">
@@ -488,6 +488,7 @@ html[dir="ltr"].lang-swap .hero-cut .cut-img{animation-name:langSwapImgL}
 <link rel="stylesheet" href="src/css/split/desktop.css">
 <link rel="stylesheet" href="src/css/split/large.css">
 <link rel="stylesheet" href="src/css/split/tv.css">
+<link rel="stylesheet" href="src/css/split/topbar.css">
 
 <style id="glass-demo2">
 .topbar.is-stuck,.topbar.is-compact{background:color-mix(in srgb,var(--bg) 40%,transparent)!important;backdrop-filter:blur(34px) saturate(230%)!important;-webkit-backdrop-filter:blur(34px) saturate(230%)!important;border-bottom-color:rgba(255,255,255,.22)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.12),0 24px 54px rgba(0,0,0,.45)!important}
@@ -526,28 +527,6 @@ document.addEventListener('DOMContentLoaded',function(){
 .btn-primary{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.14),0 16px 34px color-mix(in srgb,var(--accent) 42%,transparent)!important}
 .promise{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),0 18px 40px color-mix(in srgb,var(--accent) 22%,rgba(0,0,0,.30))!important}
 .nav-links{box-shadow:inset 0 2px 0 rgba(255,255,255,.50),inset 0 -2px 6px rgba(0,0,0,.18),0 12px 30px color-mix(in srgb,var(--accent) 26%,rgba(0,0,0,.35))!important}
-/* two separate glass buttons: theme switch + language */
-#themeBtn{width:66px!important;height:36px!important;min-width:66px!important;border-radius:999px!important;position:relative!important;padding:0!important;overflow:hidden;
-background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 34%,transparent),color-mix(in srgb,var(--accent) 12%,transparent))!important;
-border:1px solid rgba(255,255,255,.26)!important;display:block!important;
-box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),0 8px 20px color-mix(in srgb,var(--accent) 32%,transparent)!important;
-backdrop-filter:blur(18px) saturate(200%)!important}
-#themeBtn .knob{position:absolute;top:3px;inset-inline-end:3px;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;
-background:linear-gradient(180deg,#ffffff,#efe9ff);color:#6a3cf0;box-shadow:0 3px 9px rgba(0,0,0,.38),inset 0 1px 0 #fff;
-transition:transform .34s cubic-bezier(.34,1.25,.4,1),background .3s,color .3s}
-html[data-theme="light"] #themeBtn .knob{transform:translateX(-30px);background:linear-gradient(180deg,#fffdf5,#ffe9b5);color:#a97516}
-#themeBtn .ic{position:absolute;top:50%;transform:translateY(-50%);width:15px;height:15px;opacity:.55;color:#fff}
-#themeBtn .ic.off-end{inset-inline-start:9px}
-#themeBtn .ic.off-start{inset-inline-end:9px}
-#themeBtn .knob svg{width:15px;height:15px}
-#langBtn{width:44px!important;height:36px!important;min-width:44px!important;border-radius:999px!important;
-background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;
-border:1px solid rgba(255,255,255,.26)!important;color:var(--text)!important;font-weight:700;font-size:12px;
-box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 8px 20px rgba(0,0,0,.30)!important;backdrop-filter:blur(18px) saturate(200%)!important;
-transition:transform .16s,filter .16s}
-#langBtn:active{transform:scale(.92)!important;filter:brightness(.8)!important}
-#themeBtn:active .knob{transform:scale(.9)}
-html[data-theme="light"] #themeBtn:active .knob{transform:translateX(-30px) scale(.9)}
 </style>
 <script>
 (function(){
@@ -567,27 +546,6 @@ html[data-theme="light"] #themeBtn:active .knob{transform:translateX(-30px) scal
   });
 })();
 </script>
-<style id="toggle4">
-#themeBtn{width:70px!important;height:38px!important;min-width:70px!important;border-radius:999px!important;position:relative!important;padding:0!important;overflow:hidden;
-background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 40%,transparent),color-mix(in srgb,var(--accent) 18%,transparent))!important;
-border:1px solid color-mix(in srgb,var(--accent) 55%,rgba(255,255,255,.30))!important;display:block!important;
-box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 8px 22px color-mix(in srgb,var(--accent) 38%,transparent)!important;
-backdrop-filter:blur(18px) saturate(200%)!important;-webkit-backdrop-filter:blur(18px) saturate(200%)!important}
-#themeBtn .ic{position:absolute;top:50%;transform:translateY(-50%);width:16px;height:16px;display:grid;place-items:center;color:#fff;opacity:.85;z-index:1}
-#themeBtn .ic.a{inset-inline-start:11px}
-#themeBtn .ic.b{inset-inline-end:11px}
-#themeBtn .knob{position:absolute;top:4px;inset-inline-start:4px;width:28px;height:28px;border-radius:999px;z-index:2;
-background:linear-gradient(180deg,#ffffff,#ece5ff);box-shadow:0 3px 10px rgba(0,0,0,.42),inset 0 1px 0 #fff;
-transition:transform .34s cubic-bezier(.34,1.25,.4,1)}
-html[data-theme="light"] #themeBtn{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 55%,#fff),color-mix(in srgb,var(--accent) 30%,#fff))!important;border-color:color-mix(in srgb,var(--accent) 65%,#8a6a12)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),0 8px 22px color-mix(in srgb,var(--accent) 45%,transparent)!important}
-html[data-theme="light"] #themeBtn .ic{color:#5c4708;opacity:.95}
-html[data-theme="light"] #themeBtn .knob{background:linear-gradient(180deg,#fffdf6,#ffe9b3);transform:translateX(32px);box-shadow:0 3px 10px rgba(120,90,10,.38),inset 0 1px 0 #fff}
-#langBtn{width:46px!important;height:38px!important;min-width:46px!important;border-radius:999px!important;
-background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06))!important;
-border:1px solid rgba(255,255,255,.30)!important;color:var(--text)!important;font-weight:700;font-size:12px;
-box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 8px 20px rgba(0,0,0,.32)!important;backdrop-filter:blur(18px) saturate(200%)!important}
-html[data-theme="light"] #langBtn{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 26%,#fff),color-mix(in srgb,var(--accent) 12%,#fff))!important;border-color:color-mix(in srgb,var(--accent) 45%,#b99a4a)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 8px 20px rgba(140,105,20,.22)!important}
-</style>
 <script>
 (function(){
   var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>';
@@ -628,24 +586,7 @@ top:-24%;inset-inline-end:-22%;z-index:0;pointer-events:none;
 background:radial-gradient(circle,color-mix(in srgb,var(--accent) 46%,transparent) 0%,transparent 68%);
 filter:blur(60px);opacity:.85}
 .hero::after{opacity:.22!important;width:min(560px,90vw)!important;height:min(560px,90vw)!important}
-</style><style id="tog5">
-#themeBtn .ic{z-index:3!important}
-#themeBtn .knob{width:32px!important;height:30px!important;top:3px!important;inset-inline-start:3px!important}
-html[data-theme="light"] #themeBtn .knob{transform:translateX(31px)!important}
-html[data-theme="dark"] #themeBtn .ic.a{color:#3a1d7a!important;opacity:1!important}
-html[data-theme="light"] #themeBtn .ic.b{color:#6b5210!important;opacity:1!important}
-#themeBtn .ic.a{inset-inline-start:11px!important}
-#themeBtn .ic.b{inset-inline-end:11px!important}
-</style><style id="tog6">
-html[data-theme="light"] #themeBtn .knob{background:#ffffff!important;box-shadow:0 3px 10px rgba(120,90,10,.45),inset 0 1px 0 #fff!important}
-html[data-theme="dark"] #themeBtn .knob{background:#ffffff!important;box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 #fff!important}
-</style><style id="tog7">
-html[dir="rtl"][data-theme="light"] #themeBtn .knob{transform:translateX(-31px)!important}
-html[dir="ltr"][data-theme="light"] #themeBtn .knob{transform:translateX(31px)!important}
-html[data-theme="light"] #themeBtn .ic.b{color:#6b5210!important}
-html[data-theme="dark"] #themeBtn .ic.a{color:#3a1d7a!important}
-</style>
-<style id="fix-m">
+</style><style id="fix-m">
 /* ── 1) الزرار: القرص في الإنجليزي كان بيتزح للناحية الغلط ويطلع بره الزرار ── */
 html[dir="ltr"][data-theme="light"] #themeBtn .knob{transform:translateX(-31px)!important}
 html[dir="ltr"][data-theme="light"] #themeBtn:active .knob{transform:translateX(-31px) scale(.92)!important}
@@ -836,11 +777,11 @@ footer{border-top:0!important}
  <div class="container nav">
   <a class="brand" href="#home" aria-label="Filo">
    <span class="brand-avatar"><img src="assets/images/profile.webp" alt="" width="300" height="400" decoding="async" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="brand-fallback" aria-hidden="true" hidden>F</span></span>
-   <span class="brand-text"><b>Filo</b><small data-ar="شبكات • كاميرات • تقنية معلومات" data-en="NETWORKS • CCTV • IT">شبكات • كاميرات • تقنية معلومات</small></span>
+   <span class="brand-text"><b>Filo</b><small data-ar="شبكات • كاميرات • IT" data-en="NETWORKS • CCTV • IT">شبكات • كاميرات • IT</small></span>
   </a>
   <nav class="nav-links" id="navLinks" aria-label="Sections">
    <span class="nav-pill" id="navPill" aria-hidden="true"></span>
-   <a href="index.html" data-ar="القائمة الرئيسية" data-en="Home">القائمة الرئيسية</a>
+   <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
    <a href="services.html" data-ar="ما نقدمه" data-en="What I offer">ما نقدمه</a>
    <a href="#projects" data-ar="الأعمال" data-en="Work">الأعمال</a>
    <a href="#how" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
@@ -885,7 +826,7 @@ footer{border-top:0!important}
   <div class="hero-copy reveal">
    <div class="kicker"><i></i><span data-ar="شبكات • كاميرات • IT" data-en="NETWORKS • CCTV • IT">شبكات • كاميرات • IT</span></div>
    <h1 data-ar="أمانة في العمل&lt;br&gt;&lt;span class=&quot;gradient-text&quot;&gt;وإتقان في التفاصيل&lt;/span&gt;" data-en="Honest work,&lt;br&gt;&lt;span class=&quot;gradient-text&quot;&gt;precision in every detail&lt;/span&gt;">أمانة في العمل<br><span class="gradient-text">وإتقان في التفاصيل</span></h1>
-   <p data-ar="حلول متكاملة للشبكات وكاميرات المراقبة وتقنية المعلومات — من التخطيط والتركيب إلى التشغيل والدعم." data-en="Complete solutions for networking, CCTV and IT — from planning and installation to configuration and support.">حلول متكاملة للشبكات وكاميرات المراقبة وتقنية المعلومات — من التخطيط والتركيب إلى التشغيل والدعم.</p>
+   <p data-ar="حلول متكاملة للشبكات وكاميرات المراقبة و IT — من التخطيط والتركيب إلى التشغيل والدعم." data-en="Complete solutions for networking, CCTV and IT — from planning and installation to configuration and support.">حلول متكاملة للشبكات وكاميرات المراقبة و IT — من التخطيط والتركيب إلى التشغيل والدعم.</p>
    <div class="hero-buttons">
     <a class="btn btn-primary" href="#" data-wa="السلام عليكم، عايز أعرف تكلفة تركيب أو صيانة." data-ar="تواصل عبر واتساب" data-en="Message me on WhatsApp">تواصل عبر واتساب</a>
    </div>
@@ -912,7 +853,7 @@ footer{border-top:0!important}
  <div class="section-head reveal"><div class="eyebrow" data-ar="تصفّح الموقع" data-en="EXPLORE">تصفّح الموقع</div><h2 data-ar="كل قسم في صفحة مستقلة." data-en="Every section on its own page.">كل قسم في صفحة مستقلة.</h2><p data-ar="اختار اللي يهمك وافتحه على طول — من غير ما تنزل في صفحة طويلة على الموبايل." data-en="Pick what matters and open it directly — no long scrolling on mobile.">اختار اللي يهمك وافتحه على طول — من غير ما تنزل في صفحة طويلة على الموبايل.</p></div>
  <div class="xcards">
   <a class="xcard reveal" href="services.html">
-   <div><span class="xcard-ico">◈</span><h3 data-ar="الخدمات" data-en="Services">الخدمات</h3><p data-ar="الشبكات، كاميرات المراقبة، وتقنية المعلومات — كل خدمة بتفصيلها." data-en="Networking, CCTV and IT — each service in detail.">الشبكات، كاميرات المراقبة، وتقنية المعلومات — كل خدمة بتفصيلها.</p></div>
+   <div><span class="xcard-ico">◈</span><h3 data-ar="الخدمات" data-en="Services">الخدمات</h3><p data-ar="الشبكات، كاميرات المراقبة، و IT — كل خدمة بتفصيلها." data-en="Networking, CCTV and IT — each service in detail.">الشبكات، كاميرات المراقبة، و IT — كل خدمة بتفصيلها.</p></div>
    <span class="xcard-go"><span data-ar="افتح الصفحة" data-en="Open the page">افتح الصفحة</span><i>←</i></span>
   </a>
   <a class="xcard reveal" href="devices.html">
@@ -938,7 +879,7 @@ footer{border-top:0!important}
     <div class="pcard-label" data-ar="بنية شبكات&lt;small&gt;تأسيس • تنظيم&lt;/small&gt;" data-en="Network infrastructure&lt;small&gt;Setup • Organization&lt;/small&gt;">بنية شبكات<small>تأسيس • تنظيم</small></div>
    </article>
    <article class="pcard project" data-i="2">
-    <div class="pcard-media"><div class="pcard-ph"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="22" rx="3"/><path d="M18 40h12M24 32v8"/></svg></div><img data-src="assets/images/work-3.webp" data-srcset="assets/images/work-3-600.webp 600w, assets/images/work-3.webp 1000w" sizes="(max-width:700px) 92vw, 560px" alt="تجهيزات تقنية المعلومات" data-ar-alt="تجهيزات تقنية المعلومات" data-en-alt="IT equipment" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+    <div class="pcard-media"><div class="pcard-ph"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="22" rx="3"/><path d="M18 40h12M24 32v8"/></svg></div><img data-src="assets/images/work-3.webp" data-srcset="assets/images/work-3-600.webp 600w, assets/images/work-3.webp 1000w" sizes="(max-width:700px) 92vw, 560px" alt="تجهيزات الشبكات" data-ar-alt="تجهيزات الشبكات" data-en-alt="Network equipment" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
     <div class="pcard-shade"></div>
     <div class="pcard-label" data-ar="تجهيزات IT&lt;small&gt;أجهزة • صيانة&lt;/small&gt;" data-en="IT solutions&lt;small&gt;Devices • Maintenance&lt;/small&gt;">تجهيزات IT<small>أجهزة • صيانة</small></div>
    </article>
@@ -1060,7 +1001,7 @@ footer{border-top:0!important}
 
 <section class="section" id="about"><div class="container about-grid">
  <div class="about-photo reveal"><img src="assets/images/about.webp" alt="فيلو في أثناء العمل" data-ar-alt="فيلو في أثناء العمل" data-en-alt="Filo at work" loading="lazy" decoding="async" onerror="this.style.display='none'"><div class="photo-placeholder"><div><div class="avatar">ف</div><strong data-ar="صورتك الشخصية أو صورة أثناء العمل" data-en="Your portrait or a photo at work">صورتك الشخصية أو صورة أثناء العمل</strong><small data-ar="حط ملف اسمه assets/images/about.webp" data-en="Add a file named assets/images/about.webp">حط ملف اسمه assets/images/about.webp</small></div></div></div>
- <div class="about-copy reveal"><div class="eyebrow" data-ar="نبذة عني" data-en="A LITTLE ABOUT ME">نبذة عني</div><h2 data-ar="أنا فيلو.&lt;br&gt;دقة في التنفيذ، ووضوح في كل خطوة." data-en="I'm Filo.&lt;br&gt;Precise execution, clarity at every step.">أنا فيلو.<br>دقة في التنفيذ، ووضوح في كل خطوة.</h2><p data-ar="أعمل في الشبكات وكاميرات المراقبة وتقنية المعلومات، مع تركيز على تنفيذ منظم وواضح وسهل الاستخدام والصيانة." data-en="I work in networking, CCTV and IT, with a focus on installations that are organized, clear, easy to use and easy to maintain.">أعمل في الشبكات وكاميرات المراقبة وتقنية المعلومات، مع تركيز على تنفيذ منظم وواضح وسهل الاستخدام والصيانة.</p><p data-ar="هدفي أن يؤدي كل جزء في النظام وظيفته بكفاءة، وأن تعرف بالضبط ما تم تنفيذه وكيف تستفيد منه." data-en="My goal is for every part of the system to do its job reliably, and for you to know exactly what was installed and how to use it.">هدفي أن يؤدي كل جزء في النظام وظيفته بكفاءة، وأن تعرف بالضبط ما تم تنفيذه وكيف تستفيد منه.</p><div class="tags"><span class="tag">Networking</span><span class="tag">CCTV</span><span class="tag">IT Support</span><span class="tag">Infrastructure</span></div></div>
+ <div class="about-copy reveal"><div class="eyebrow" data-ar="نبذة عني" data-en="A LITTLE ABOUT ME">نبذة عني</div><h2 data-ar="أنا فيلو.&lt;br&gt;دقة في التنفيذ، ووضوح في كل خطوة." data-en="I'm Filo.&lt;br&gt;Precise execution, clarity at every step.">أنا فيلو.<br>دقة في التنفيذ، ووضوح في كل خطوة.</h2><p data-ar="أعمل في الشبكات وكاميرات المراقبة و IT، مع تركيز على تنفيذ منظم وواضح وسهل الاستخدام والصيانة." data-en="I work in networking, CCTV and IT, with a focus on installations that are organized, clear, easy to use and easy to maintain.">أعمل في الشبكات وكاميرات المراقبة و IT، مع تركيز على تنفيذ منظم وواضح وسهل الاستخدام والصيانة.</p><p data-ar="هدفي أن يؤدي كل جزء في النظام وظيفته بكفاءة، وأن تعرف بالضبط ما تم تنفيذه وكيف تستفيد منه." data-en="My goal is for every part of the system to do its job reliably, and for you to know exactly what was installed and how to use it.">هدفي أن يؤدي كل جزء في النظام وظيفته بكفاءة، وأن تعرف بالضبط ما تم تنفيذه وكيف تستفيد منه.</p><div class="tags"><span class="tag">Networking</span><span class="tag">CCTV</span><span class="tag">IT Support</span><span class="tag">Infrastructure</span></div></div>
 </div></section>
 
 <section class="section" id="faq"><div class="container">
@@ -2138,24 +2079,34 @@ html[dir="ltr"] .hero-cut .cut-img{margin-inline-end:0}
   function size(){var d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);ctx.setTransform(d,0,0,d,0,0);}
   size(); addEventListener('resize',size,{passive:true});
 
-  var pts=[], raf=0, LIFE=430, MAXLEN=170, last=0;
+  var pts=[], raf=0, LIFE=250, MAXLEN=95, last=0;
+  /* خط ناعم: منحنيات بين نص المسافات بدل زوايا حادة */
+  function trace(a,b){
+    ctx.beginPath();
+    ctx.moveTo(a[0].x,a[0].y);
+    if(a.length===2){ ctx.lineTo(a[1].x,a[1].y); }
+    else{
+      for(var i=1;i<a.length-1;i++){
+        var mx=(a[i].x+a[i+1].x)/2, my=(a[i].y+a[i+1].y)/2;
+        ctx.quadraticCurveTo(a[i].x,a[i].y,mx,my);
+      }
+      var L=a[a.length-1]; ctx.quadraticCurveTo(L.x,L.y,L.x,L.y);
+    }
+    ctx.stroke();
+  }
   function loop(){
     var now=performance.now();
     ctx.clearRect(0,0,innerWidth,innerHeight);
     while(pts.length && now-pts[0].t>LIFE) pts.shift();
     if(pts.length>1){
       ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=col;
-      /* soft glow: whole path, wide, blurred */
-      ctx.filter='blur(4px)'; ctx.globalAlpha=0.16; ctx.lineWidth=7;
-      ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
-      for(var i=1;i<pts.length;i++) ctx.lineTo(pts[i].x,pts[i].y);
-      ctx.stroke();
-      /* bright head: newest part, gently blurred */
-      var s0=Math.max(1,Math.floor(pts.length*0.55));
-      ctx.filter='blur(1.6px)'; ctx.globalAlpha=0.34; ctx.lineWidth=2.6;
-      ctx.beginPath(); ctx.moveTo(pts[s0-1].x,pts[s0-1].y);
-      for(var j=s0;j<pts.length;j++) ctx.lineTo(pts[j].x,pts[j].y);
-      ctx.stroke();
+      /* هالة خفيفة: كل المسار، عريضة، مموّهة */
+      ctx.filter='blur(5px)'; ctx.globalAlpha=0.10; ctx.lineWidth=6;
+      trace(pts);
+      /* الرأس: آخر جزء، أفتح شوية */
+      var s0=Math.max(1,Math.floor(pts.length*0.6));
+      ctx.filter='blur(1.8px)'; ctx.globalAlpha=0.26; ctx.lineWidth=2;
+      trace(pts.slice(s0-1));
       ctx.filter='none'; ctx.globalAlpha=1;
     }
     raf = pts.length ? requestAnimationFrame(loop) : 0;
@@ -2163,10 +2114,10 @@ html[dir="ltr"] .hero-cut .cut-img{margin-inline-end:0}
   addEventListener('pointermove',function(e){
     if(e.pointerType!=='mouse') return;
     var now=performance.now();
-    if(now-last<12) return;
+    if(now-last<16) return;
     last=now;
     pts.push({x:e.clientX,y:e.clientY,t:now});
-    if(pts.length>64) pts.shift();
+    if(pts.length>40) pts.shift();
     /* اقصى طول للخط: مهما حرّكت بسرعة ما يطولش */
     var acc=0;
     for(var k=pts.length-1;k>0;k--){
@@ -2208,5 +2159,35 @@ html[dir="ltr"] .hero-cut .cut-img{margin-inline-end:0}
 
 
 
+<script>document.addEventListener('DOMContentLoaded',function(){
+ var nav=document.getElementById('navLinks'),pill=document.getElementById('navPill');
+ if(!nav||!pill)return;
+ function pos(){var a=nav.querySelector('a.active');if(!a){pill.style.opacity=0;return;}
+  var cr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();
+  pill.style.width=ar.width+'px';pill.style.transform='translateX('+(ar.left-cr.left)+'px)';pill.style.opacity=1;}
+ pos();setTimeout(pos,250);setTimeout(pos,900);addEventListener('resize',pos);
+});</script>
+<script>
+/* اللينك يفضل زي ما هو: مفيش # في العنوان */
+(function(){
+  function clean(){ try{ if(location.hash) history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+  var deep=(location.hash&&location.hash.length>1)?document.querySelector(location.hash):null;
+  clean();
+  if(deep){ setTimeout(function(){ deep.scrollIntoView({block:'start'}); },80); setTimeout(function(){ deep.scrollIntoView({block:'start'}); },400); }
+  addEventListener('hashchange',clean);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a) return;
+    var h=a.getAttribute('href');
+    if(!h||h.length<2) return;
+    var t=document.querySelector(h);
+    if(!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+    clean(); setTimeout(clean,30); setTimeout(clean,250);
+  },true);
+})();
+</script>
 </body>
 </html>
